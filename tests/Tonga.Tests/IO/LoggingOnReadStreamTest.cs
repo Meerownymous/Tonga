@@ -18,7 +18,7 @@ namespace Tonga.Tests.IO
                     ""
                 );
             Assert.Equal(
-                0,
+                -1,
                 stream.ReadByte()
             );
         }
@@ -47,7 +47,7 @@ namespace Tonga.Tests.IO
                 stream.ReadByte()
             );
             Assert.Equal(
-                0,
+                -1,
                 stream.ReadByte()
             );
         }
@@ -73,7 +73,7 @@ namespace Tonga.Tests.IO
                 stream.ReadByte()
             );
             Assert.Equal(
-                0,
+                -1,
                 stream.ReadByte()
             );
         }

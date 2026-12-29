@@ -19,6 +19,10 @@
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
 
+  <ItemGroup>
+    <PackageReference Include="Snippers.Tolerant" Version="0.1.0-preview.13" PrivateAssets="all" />
+  </ItemGroup>
+
   <ItemGroup Condition="'$(Configuration)' == 'ReleaseSources'">
     <Content Include="Assets\_._">
       <PackagePath>lib\netstandard2.0\</PackagePath>

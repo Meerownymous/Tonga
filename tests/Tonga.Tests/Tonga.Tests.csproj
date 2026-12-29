@@ -40,6 +40,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="Snippers.Tolerant" Version="0.1.0-preview.13" PrivateAssets="all" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.console" Version="2.9.3" />
     <PackageReference Include="xunit.extensibility.core" Version="2.9.3" />

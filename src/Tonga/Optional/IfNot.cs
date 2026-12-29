@@ -13,7 +13,7 @@ public sealed class IfNot<TValue>(
 ) : AsyncOptEnvelope<TValue>(origin.IfNot(then))
 {
     /// <summary>
-    /// Async optional that acts when it has no value.
+    /// Async optional that awaits an act without cancellation.
     /// </summary>
     public IfNot(IAsyncOptional<TValue> origin, Func<ValueTask> then) : this(
         origin, _ => then()
@@ -21,7 +21,7 @@ public sealed class IfNot<TValue>(
     { }
 
     /// <summary>
-    /// Async optional that acts when it has no value.
+    /// Async optional that acts without a wait.
     /// </summary>
     public IfNot(IAsyncOptional<TValue> origin, Action then) : this(
         origin,

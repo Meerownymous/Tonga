@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Tonga.Scalar;
@@ -107,6 +108,7 @@ public sealed class FirstOne<T>(
     /// <summary>
     /// First matching element, or what the fallback makes of the source.
     /// </summary>
+    [OverloadResolutionPriority(-1)]
     public FirstOne(Func<T, bool> condition, IAsyncEnumerable<T> src, Func<IAsyncEnumerable<T>, T> fallback) : this(
         condition, src, (_, source) => fallback(source)
     )

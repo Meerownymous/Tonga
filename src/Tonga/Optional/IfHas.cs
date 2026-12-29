@@ -13,7 +13,7 @@ public sealed class IfHas<TValue>(
 ) : AsyncOptEnvelope<TValue>(origin.IfHas(then))
 {
     /// <summary>
-    /// Async optional that acts on its value when it is there.
+    /// Async optional that awaits an act without cancellation.
     /// </summary>
     public IfHas(IAsyncOptional<TValue> origin, Func<TValue, ValueTask> then) : this(
         origin, (item, _) => then(item)
@@ -21,7 +21,7 @@ public sealed class IfHas<TValue>(
     { }
 
     /// <summary>
-    /// Async optional that acts on its value when it is there.
+    /// Async optional that acts without a wait.
     /// </summary>
     public IfHas(IAsyncOptional<TValue> origin, Action<TValue> then) : this(
         origin,

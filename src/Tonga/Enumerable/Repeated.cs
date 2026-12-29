@@ -3,6 +3,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Tonga.Scalar;
 
 namespace Tonga.Enumerable;
@@ -56,6 +57,7 @@ public sealed class Repeated<T>(Func<T> elm, Func<int> cnt) : IEnumerable<T>
     /// <summary>
     /// One element as often as the function says.
     /// </summary>
+    [OverloadResolutionPriority(-1)]
     public Repeated(T elm, Func<int> cnt) : this(() => elm, cnt)
     { }
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using Tonga.Scalar;
 
 namespace Tonga.Enumerable
@@ -120,6 +121,7 @@ namespace Tonga.Enumerable
         /// <summary>
         /// First matching element, or what the fallback makes of the source.
         /// </summary>
+        [OverloadResolutionPriority(-1)]
         public FirstOne(Func<T, bool> condition, IEnumerable<T> src, Func<IEnumerable<T>, T> fallback) : this(
             condition, src, (_, source) => fallback(source)
         )

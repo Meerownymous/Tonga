@@ -29,16 +29,15 @@ namespace Tonga.Tests.Scalar
         public void RetriesUntilExitMatches()
         {
             var attempts = 0;
-            Assert.Equal(
-                3,
+            var scalar =
                 new AsScalar<int>(() =>
                 {
                     attempts++;
-                    return attempts < 3 ? throw new ArgumentException("Too early") : attempts;
-                })
-                .AsRetrying(attempt => attempt >= 5)
-                .Value()
-            );
+                    throw new ArgumentException("Fails each time");
+                }).AsRetrying(attempt => attempt >= 2);
+            Record.Exception(() => scalar.Value());
+
+            Assert.Equal(2, attempts);
         }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -20,8 +21,9 @@ public sealed class Distinct<T>(IAsyncEnumerable<IAsyncEnumerable<T>> enumerable
     { }
 
     /// <summary>
-    /// The elements of several async enumerables that differ by the given function.
+    /// Distinct elements of several async enumerables, compared by a function.
     /// </summary>
+    [OverloadResolutionPriority(-1)]
     public Distinct(IAsyncEnumerable<T>[] enumerables, Func<T, T, bool> comparison) : this(
         enumerables.AsAsyncEnumerable(), comparison
     )

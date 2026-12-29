@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -17,8 +18,9 @@ public class Divergency<T>(IEnumerable<IAsyncEnumerable<T>> sources, Func<T, boo
     { }
 
     /// <summary>
-    /// Items that only one of the async enumerables holds.
+    /// Unfiltered items that only one of the async enumerables holds.
     /// </summary>
+    [OverloadResolutionPriority(-1)]
     public Divergency(IEnumerable<IAsyncEnumerable<T>> sources) : this(sources, _ => true)
     { }
 

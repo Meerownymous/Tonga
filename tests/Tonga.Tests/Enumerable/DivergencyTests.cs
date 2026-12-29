@@ -75,4 +75,12 @@ public sealed class DivergencyTests
                 .AsDivergency()
         );
     }
+
+    [Fact]
+    public void TakesListOfListsAsOneSourceOfObjects()
+    {
+        var lists = new List<List<string>> { new() { "a", "b" }, new() { "b", "c" } };
+
+        Assert.Equal<object>(lists, new Divergency<object>(lists));
+    }
 }

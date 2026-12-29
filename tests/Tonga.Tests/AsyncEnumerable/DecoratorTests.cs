@@ -254,6 +254,17 @@ public sealed class DecoratorTests
     [Fact]
     public async Task HandsSourceToFallbackOfFirstOne()
     {
-        Assert.Equal(9, await (1, 2).AsAsyncEnumerable().FirstOne(number => number > 5, _ => 9).Value());
+        var source = (1, 2).AsAsyncEnumerable();
+        IAsyncEnumerable<int> handed = new Empty<int>();
+        await source.FirstOne(
+            number => number > 5,
+            origin =>
+            {
+                handed = origin;
+                return 0;
+            }
+        ).Value();
+
+        Assert.Same(source, handed);
     }
 }

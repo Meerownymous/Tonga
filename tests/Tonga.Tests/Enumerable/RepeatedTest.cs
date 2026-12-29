@@ -1,3 +1,4 @@
+using System;
 using Tonga.Enumerable;
 using Xunit;
 
@@ -36,6 +37,12 @@ namespace Tonga.Tests.Enumerable
         public void AsksFunctionHowOften()
         {
             Assert.Equal([7, 7, 7], 7.AsRepeated(() => 3));
+        }
+
+        [Fact]
+        public void TakesFunctionThatAnswersNull()
+        {
+            Assert.Equal([null, null], new Repeated<Func<string>>(() => null, () => 2));
         }
     }
 }

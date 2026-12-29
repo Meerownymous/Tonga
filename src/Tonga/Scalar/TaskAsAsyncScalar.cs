@@ -12,7 +12,7 @@ public sealed class TaskAsAsyncScalar<T>(Func<CancellationToken, Task<T>> origin
 )
 {
     /// <summary>
-    /// Result of a task that starts each time the value is awaited.
+    /// Result of a task that takes no cancellation.
     /// </summary>
     public TaskAsAsyncScalar(Func<Task<T>> origin) : this(_ => origin())
     { }

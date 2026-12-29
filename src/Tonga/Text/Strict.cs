@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http.Headers;
+using System.Runtime.CompilerServices;
 using Tonga.Enumerable;
 using Tonga.Scalar;
 
@@ -144,6 +145,7 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
     /// <summary>
     /// Text that equals one of the valid texts by the given comparison.
     /// </summary>
+    [OverloadResolutionPriority(-1)]
     public Strict(IText candidate, IEnumerable<IText> valid, StringComparison stringComparer) : this(
         candidate, valid, () => stringComparer
     )

@@ -33,7 +33,7 @@ public sealed class Lines(Func<CancellationToken, ValueTask<TextReader>> source,
     { }
 
     /// <summary>
-    /// Lines of a reader, which is disposed once they are read.
+    /// Lines of a reader that is disposed after the first read.
     /// </summary>
     public Lines(TextReader source, bool skipEmpty = false) : this(
         _ => new ValueTask<TextReader>(source), skipEmpty

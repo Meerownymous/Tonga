@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Tonga.Enumerable;
 
@@ -20,8 +21,9 @@ public class Divergency<T>(IEnumerable<IEnumerable<T>> sources, Func<T, bool> ma
     public Divergency(params IEnumerable<T>[] sources) : this(sources, _ => true) { }
 
     /// <summary>
-    /// Items that only one of the enumerables holds.
+    /// Unfiltered items that only one of the enumerables holds.
     /// </summary>
+    [OverloadResolutionPriority(-1)]
     public Divergency(IEnumerable<IEnumerable<T>> sources) : this(sources, _ => true)
     { }
 

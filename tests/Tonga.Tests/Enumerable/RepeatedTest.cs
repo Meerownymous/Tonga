@@ -31,5 +31,11 @@ namespace Tonga.Tests.Enumerable
                     .Value()
             );
         }
+
+        [Fact]
+        public void AsksFunctionHowOften()
+        {
+            Assert.Equal([7, 7, 7], 7.AsRepeated(() => 3));
+        }
     }
 }

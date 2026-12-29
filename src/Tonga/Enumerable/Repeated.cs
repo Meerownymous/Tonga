@@ -53,6 +53,12 @@ public sealed class Repeated<T>(Func<T> elm, Func<int> cnt) : IEnumerable<T>
     )
     { }
 
+    /// <summary>
+    /// One element as often as the function says.
+    /// </summary>
+    public Repeated(T elm, Func<int> cnt) : this(() => elm, cnt)
+    { }
+
     public IEnumerator<T> GetEnumerator()
     {
         var times = cnt();
@@ -94,7 +100,7 @@ public static partial class EnumerableSmarts
     /// </summary>
     /// <param name="elm">element to repeat</param>
     /// <param name="repeats">how often to repeat</param>
-    public static IEnumerable<T> AsRepeated<T>(this T elm, Func<int> repeats) => new Repeated<T>(() => elm, repeats);
+    public static IEnumerable<T> AsRepeated<T>(this T elm, Func<int> repeats) => new Repeated<T>(elm, repeats);
 
     /// <summary>
     /// ctor

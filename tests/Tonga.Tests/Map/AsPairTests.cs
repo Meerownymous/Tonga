@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using Tonga.Map;
 using Xunit;
@@ -46,5 +47,35 @@ public sealed class AsPairTests
                 .AsPair()
                 .IsLazy()
         );
+    }
+
+    [Fact]
+    public void RunsActionForValue()
+    {
+        var acted = false;
+        var pair = "key".AsPair(() => { acted = true; });
+        Record.Exception(() => pair.Value());
+
+        Assert.True(acted);
+    }
+
+    [Fact]
+    public void ThrowsAfterActionForValue()
+    {
+        Assert.Throws<ArgumentException>(() => "key".AsPair(() => { }).Value());
+    }
+
+    [Fact]
+    public void KeepsActionAsValue()
+    {
+        Action act = () => { };
+
+        Assert.Same(act, new AsPair<string, Action>("key", act).Value());
+    }
+
+    [Fact]
+    public void TakesValueOfKeyValuePair()
+    {
+        Assert.Equal("value", new KeyValuePair<string, string>("key", "value").AsPair().Value());
     }
 }

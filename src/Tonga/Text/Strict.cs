@@ -140,12 +140,20 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
         () => ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal
     )
     { }
+
+    /// <summary>
+    /// Text that equals one of the valid texts by the given comparison.
+    /// </summary>
+    public Strict(IText candidate, IEnumerable<IText> valid, StringComparison stringComparer) : this(
+        candidate, valid, () => stringComparer
+    )
+    { }
 }
 
 public static partial class TextSmarts
 {
     public static IText AsStrict(this IText candidate, IEnumerable<IText> valid, StringComparison stringComparer)
-        => new Strict(candidate, valid, () => stringComparer);
+        => new Strict(candidate, valid, stringComparer);
 
     public static IText AsStrict(this IText candidate, IEnumerable<IText> valid, Func<StringComparison> stringComparer)
         => new Strict(candidate, valid, stringComparer);

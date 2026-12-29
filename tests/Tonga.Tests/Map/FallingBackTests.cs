@@ -49,4 +49,22 @@ public class FallbackMapTests
 
         Assert.Throws<ArgumentException>(() => map[666]);
     }
+
+    [Fact]
+    public void HandsMissingKeyToAction()
+    {
+        var missing = 0;
+        var map = new Empty<int, int>().AsBackFalling(key => { missing = key; });
+        Record.Exception(() => map[666]);
+
+        Assert.Equal(666, missing);
+    }
+
+    [Fact]
+    public void ThrowsAfterActionForMissingKey()
+    {
+        var map = new Empty<int, int>().AsBackFalling(_ => { });
+
+        Assert.Throws<ArgumentException>(() => map[666]);
+    }
 }

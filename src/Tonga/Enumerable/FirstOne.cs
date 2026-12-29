@@ -113,7 +113,15 @@ namespace Tonga.Enumerable
         /// <param name="src">source enumerable</param>
         /// <param name="fallback">fallback if no match</param>
         public FirstOne(IEnumerable<T> src, Func<IEnumerable<T>, T> fallback) : this(
-            _ => true, src, (_, e) => fallback(e)
+            _ => true, src, fallback
+        )
+        { }
+
+        /// <summary>
+        /// First matching element, or what the fallback makes of the source.
+        /// </summary>
+        public FirstOne(Func<T, bool> condition, IEnumerable<T> src, Func<IEnumerable<T>, T> fallback) : this(
+            condition, src, (_, source) => fallback(source)
         )
         { }
 
@@ -184,7 +192,7 @@ namespace Tonga.Enumerable
         /// </see>
         /// </summary>
         public static IScalar<T> FirstOne<T>(this IEnumerable<T> src, Func<T, bool> condition, Func<IEnumerable<T>, T> fallback)
-            => new FirstOne<T>(condition, src, (_, e) => fallback(e));
+            => new FirstOne<T>(condition, src, fallback);
 
         /// <summary>
         /// First element in a <see cref="IEnumerable{T}"/> fallback function <see>

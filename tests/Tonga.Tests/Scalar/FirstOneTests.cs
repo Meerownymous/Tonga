@@ -50,4 +50,13 @@ public sealed class FirstOneTests
                 .Value()
         );
     }
+
+    [Fact]
+    public void HandsSourceToFallbackWhenNothingMatches()
+    {
+        Assert.Equal(
+            2,
+            new[] { 1, 2 }.FirstOne(number => number > 5, source => System.Linq.Enumerable.Count(source)).Value()
+        );
+    }
 }

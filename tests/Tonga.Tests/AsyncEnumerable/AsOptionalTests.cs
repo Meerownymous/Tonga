@@ -143,4 +143,26 @@ public sealed class AsOptionalTests
     [Fact]
     public async Task SyncOptionalBecomesAsync() =>
         Assert.Equal("a", await new OptFull<string>("a").AsAsyncOptional().Value());
+
+    [Fact]
+    public async Task ActsWhenNothingIsThere()
+    {
+        var acted = false;
+        await new Empty<int>().AsOptional().IfNot(() => { acted = true; }).Has();
+
+        Assert.True(acted);
+    }
+
+    [Fact]
+    public async Task AwaitsActWhenNothingIsThere()
+    {
+        var acted = false;
+        await new Empty<int>().AsOptional().IfNot(async () =>
+        {
+            await Task.Yield();
+            acted = true;
+        }).Has();
+
+        Assert.True(acted);
+    }
 }

@@ -19,7 +19,7 @@ public sealed class Single<T>(T item) : IEnumerable<T>
 
 public static partial class EnumerableSmarts
 {
-    public static IEnumerable<T> AsSingle<T>(this T item) => new AsEnumerable<T>(item);
+    public static IEnumerable<T> AsSingle<T>(this T item) => new Single<T>(item);
 }
 
 

@@ -16,6 +16,12 @@ public class Divergency<T>(IEnumerable<IAsyncEnumerable<T>> sources, Func<T, boo
     public Divergency(params IAsyncEnumerable<T>[] sources) : this(sources, _ => true)
     { }
 
+    /// <summary>
+    /// Items that only one of the async enumerables holds.
+    /// </summary>
+    public Divergency(IEnumerable<IAsyncEnumerable<T>> sources) : this(sources, _ => true)
+    { }
+
     public async IAsyncEnumerator<T> GetAsyncEnumerator(CancellationToken cancellation = default)
     {
         var all = new List<T>();
@@ -68,7 +74,7 @@ public static partial class AsyncEnumerableSmarts
     /// Items which do only exist in only one of the async enumerables.
     /// </summary>
     public static IAsyncEnumerable<TItem> AsDivergency<TItem>(this IEnumerable<IAsyncEnumerable<TItem>> sources) =>
-        new Divergency<TItem>(sources, _ => true);
+        new Divergency<TItem>(sources);
 
     /// <summary>
     /// Items which do only exist in only one of the async enumerables.

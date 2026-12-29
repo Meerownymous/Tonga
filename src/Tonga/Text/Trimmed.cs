@@ -180,7 +180,7 @@ public static partial class TextSmarts
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="removeText">text that is removed from the text</param>
-    public static IText AsTrimmed(this IText text, string removeText) => new Trimmed(text, removeText.AsText());
+    public static IText AsTrimmed(this IText text, string removeText) => new Trimmed(text, removeText);
 
     /// <summary>
     /// An <see cref="IText"/> from which an IScalar&lt;<see cref="IText"/>&gt; is removed on both sides.

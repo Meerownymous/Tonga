@@ -20,6 +20,14 @@ public sealed class Distinct<T>(IAsyncEnumerable<IAsyncEnumerable<T>> enumerable
     { }
 
     /// <summary>
+    /// The elements of several async enumerables that differ by the given function.
+    /// </summary>
+    public Distinct(IAsyncEnumerable<T>[] enumerables, Func<T, T, bool> comparison) : this(
+        enumerables.AsAsyncEnumerable(), comparison
+    )
+    { }
+
+    /// <summary>
     /// The distinct elements of one or multiple async enumerables.
     /// </summary>
     public Distinct(params IAsyncEnumerable<T>[] enumerables) : this(enumerables.AsAsyncEnumerable())
@@ -69,5 +77,5 @@ public static partial class AsyncEnumerableSmarts
     /// The distinct elements of multiple async enumerables.
     /// </summary>
     public static IAsyncEnumerable<T> AsDistinct<T>(this IAsyncEnumerable<T>[] enumerables, Func<T, T, bool> comparison) =>
-        new Distinct<T>(enumerables.AsAsyncEnumerable(), comparison);
+        new Distinct<T>(enumerables, comparison);
 }

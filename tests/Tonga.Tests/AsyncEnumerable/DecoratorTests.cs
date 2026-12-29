@@ -232,4 +232,28 @@ public sealed class DecoratorTests
             ["a", "b"],
             await new Lines("a\n\nb", true).AsList().Value()
         );
+
+    [Fact]
+    public async Task ReadsLinesOfReader()
+    {
+        Assert.Equal(["a", "b"], await new System.IO.StringReader("a\nb").AsAsyncLines().AsList().Value());
+    }
+
+    [Fact]
+    public async Task DistinguishesByFunction()
+    {
+        Assert.Equal(
+            ["a", "b"],
+            await new[] { ("a", "A").AsAsyncEnumerable(), ("b", "B").AsAsyncEnumerable() }
+                .AsDistinct((left, right) => left.Equals(right, StringComparison.OrdinalIgnoreCase))
+                .AsList()
+                .Value()
+        );
+    }
+
+    [Fact]
+    public async Task HandsSourceToFallbackOfFirstOne()
+    {
+        Assert.Equal(9, await (1, 2).AsAsyncEnumerable().FirstOne(number => number > 5, _ => 9).Value());
+    }
 }

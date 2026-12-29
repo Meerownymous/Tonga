@@ -68,6 +68,20 @@ namespace Tonga.Map
         public bool IsLazy() => this.isLazy;
     }
 
+    /// <summary>
+    /// Pair that runs an action for its value and then throws an <see cref="ArgumentException"/>.
+    /// </summary>
+    public sealed class AsPair<TKey>(TKey key, Action act) : PairEnvelope<TKey, TKey>(
+        new AsPair<TKey, TKey>(
+            key,
+            () =>
+            {
+                act();
+                throw new ArgumentException("An action has been performed which returned no value.");
+            }
+        )
+    );
+
     public static partial class MapSmarts
     {
         /// <summary>
@@ -92,11 +106,7 @@ namespace Tonga.Map
         /// Key-value pair matching a key type to specified type value.
         /// </summary>
         public static IPair<TKey, TKey> AsPair<TKey>(this TKey key, Action act)
-            => new AsPair<TKey, TKey>(key, () =>
-            {
-                act();
-                throw new ArgumentException("An action has been performed which returned no value.");
-            });
+            => new AsPair<TKey>(key, act);
 
         /// <summary>
         /// Key-value pair matching a key type to specified type value.

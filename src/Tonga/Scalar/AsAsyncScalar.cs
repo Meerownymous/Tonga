@@ -55,11 +55,11 @@ public static partial class ScalarSmarts
     /// A <see cref="Task{T}"/> producing function as a <see cref="IAsyncScalar{T}"/>.
     /// </summary>
     public static IAsyncScalar<T> AsScalar<T>(this Func<Task<T>> origin) =>
-        new AsAsyncScalar<T>(async () => await origin());
+        new TaskAsAsyncScalar<T>(origin);
 
     /// <summary>
     /// A <see cref="Task{T}"/> producing function as a <see cref="IAsyncScalar{T}"/>.
     /// </summary>
     public static IAsyncScalar<T> AsScalar<T>(this Func<CancellationToken, Task<T>> origin) =>
-        new AsAsyncScalar<T>(async cancellation => await origin(cancellation));
+        new TaskAsAsyncScalar<T>(origin);
 }

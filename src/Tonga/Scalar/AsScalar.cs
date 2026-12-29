@@ -2,7 +2,6 @@
 
 using System;
 using System.Collections.Generic;
-using Tonga.Enumerable;
 
 namespace Tonga.Scalar;
 
@@ -46,12 +45,12 @@ public static partial class ScalarSmarts
     /// </summary>
     /// <param name="src">func to cache result from</param>
     public static IEnumerable<IScalar<T>> AsScalars<T>(this IEnumerable<T> src) =>
-        src.AsMapped(item => item.AsScalar());
+        new AsScalars<T>(src);
 
     /// <summary>
     /// A s<see cref="IScalar{T}"/> that will return the same value from a cache always.
     /// </summary>
     /// <param name="src">func to cache result from</param>
     public static IEnumerable<IScalar<T>> AsScalars<T>(this IEnumerable<Func<T>> src) =>
-        src.AsMapped(item => item.AsScalar());
+        new AsScalars<T>(src);
 }

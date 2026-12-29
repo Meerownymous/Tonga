@@ -39,4 +39,40 @@ public sealed class DivergencyTests
             new Divergency<int>(a, b)
         );
     }
+
+    [Fact]
+    public void ReadsSourcesOnlyWhenEnumerated()
+    {
+        var reads = 0;
+        new AsEnumerable<IEnumerable<int>>(() =>
+        {
+            reads++;
+            return new[] { new[] { 1 } };
+        }).AsDivergency();
+
+        Assert.Equal(0, reads);
+    }
+
+    [Fact]
+    public void ReadsMatchedSourcesOnlyWhenEnumerated()
+    {
+        var reads = 0;
+        new AsEnumerable<IEnumerable<int>>(() =>
+        {
+            reads++;
+            return new[] { new[] { 1 } };
+        }).AsDivergency(number => number > 0);
+
+        Assert.Equal(0, reads);
+    }
+
+    [Fact]
+    public void FindsSingleItemsOfEnumeratedSources()
+    {
+        Assert.Equal(
+            [1, 3],
+            new List<IEnumerable<int>> { new[] { 1, 2 }, new[] { 2, 3 } }
+                .AsDivergency()
+        );
+    }
 }

@@ -19,6 +19,12 @@ public class Divergency<T>(IEnumerable<IEnumerable<T>> sources, Func<T, bool> ma
     /// </summary>
     public Divergency(params IEnumerable<T>[] sources) : this(sources, _ => true) { }
 
+    /// <summary>
+    /// Items that only one of the enumerables holds.
+    /// </summary>
+    public Divergency(IEnumerable<IEnumerable<T>> sources) : this(sources, _ => true)
+    { }
+
     public IEnumerator<T> GetEnumerator() => result.GetEnumerator();
 
     IEnumerator IEnumerable.GetEnumerator() => this.GetEnumerator();
@@ -74,7 +80,7 @@ public static partial class EnumerableSmarts
     public static IEnumerable<TItem> AsDivergency<TItem>(
         this IEnumerable<IEnumerable<TItem>> sources
     ) =>
-        new Divergency<TItem>(sources.ToArray());
+        new Divergency<TItem>(sources);
 
     /// <summary>
     /// Items which do only exist in only one of the enumerables.
@@ -83,5 +89,5 @@ public static partial class EnumerableSmarts
         this IEnumerable<IEnumerable<TItem>> sources,
         Func<TItem, bool> match
     ) =>
-        new Divergency<TItem>(sources.ToArray(), match);
+        new Divergency<TItem>(sources, match);
 }

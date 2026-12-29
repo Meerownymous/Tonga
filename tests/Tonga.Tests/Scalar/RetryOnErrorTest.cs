@@ -25,5 +25,20 @@ namespace Tonga.Tests.Scalar
             );
         }
 
+        [Fact]
+        public void RetriesUntilExitMatches()
+        {
+            var attempts = 0;
+            Assert.Equal(
+                3,
+                new AsScalar<int>(() =>
+                {
+                    attempts++;
+                    return attempts < 3 ? throw new ArgumentException("Too early") : attempts;
+                })
+                .AsRetrying(attempt => attempt >= 5)
+                .Value()
+            );
+        }
     }
 }

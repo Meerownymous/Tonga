@@ -5,8 +5,7 @@ using Tonga.Fact;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// Tells if an async enumerable source has no elements.
-/// Reads at most one item.
+/// Tells if an async enumerable is empty. Reads at most one item.
 /// </summary>
 public sealed class IsEmpty<T>(IAsyncEnumerable<T> origin) : AsyncFactEnvelope(
     async cancellation =>
@@ -26,7 +25,7 @@ public sealed class IsEmpty<T>(IAsyncEnumerable<T> origin) : AsyncFactEnvelope(
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// Tells if an async enumerable source has no elements.
+    /// Tells if an async enumerable is empty.
     /// </summary>
     public static IAsyncFact IsEmpty<T>(this IAsyncEnumerable<T> origin) => new IsEmpty<T>(origin);
 }

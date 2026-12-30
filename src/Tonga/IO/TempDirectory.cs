@@ -6,14 +6,14 @@ using System.IO;
 namespace Tonga.IO;
 
 /// <summary>
-/// A directory that cleans up when disposed.
+/// A directory that is deleted when the object is disposed.
 /// </summary>
 public sealed class TempDirectory(Func<string> path) : IScalar<DirectoryInfo>, IDisposable
 {
     private readonly Lazy<string> path = new(path);
 
     /// <summary>
-    /// A directory that cleans up when disposed.
+    /// A directory that is deleted when the object is disposed.
     /// </summary>
     public TempDirectory() : this(
         () => Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString())
@@ -21,7 +21,7 @@ public sealed class TempDirectory(Func<string> path) : IScalar<DirectoryInfo>, I
     { }
 
     /// <summary>
-    /// A directory that cleans up when disposed.
+    /// A directory that is deleted when the object is disposed.
     /// </summary>
     public TempDirectory(string path) : this(() => path)
     { }

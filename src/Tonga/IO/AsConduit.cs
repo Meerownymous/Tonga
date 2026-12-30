@@ -47,14 +47,14 @@ public sealed class AsConduit : IConduit, IDisposable
     { }
 
     /// <summary>
-    /// Input out of a file Uri.
+    /// Input out of a <see cref="FileInfo"/>.
     /// </summary>
     /// <param name="file">uri of a file, get with Path.GetFullPath(relativePath) or prefix with file://...</param>
     public AsConduit(FileInfo file) : this(() => file)
     { }
 
     /// <summary>
-    /// Input out of a scalar of a file Uri.
+    /// Input out of a function that returns a <see cref="FileInfo"/>.
     /// </summary>
     /// <param name="file">scalar of a uri of a file, get with Path.GetFullPath(relativePath) or prefix with file://...</param>
     public AsConduit(Func<FileInfo> file) : this(
@@ -249,13 +249,13 @@ public static partial class IOSmarts
     /// <param name="uri">uri of a file, get with Path.GetFullPath(relativePath) or prefix with file://...</param>
     public static IConduit AsConduit(this Uri uri) => new AsConduit(uri);
     /// <summary>
-    /// Input out of a file Uri.
+    /// Input out of a <see cref="FileInfo"/>.
     /// </summary>
     /// <param name="file">uri of a file, get with Path.GetFullPath(relativePath) or prefix with file://...</param>
     public static IConduit AsConduit(this FileInfo file) => new AsConduit(file);
 
     /// <summary>
-    /// Input out of a scalar of a file Uri.
+    /// Input out of a function that returns a <see cref="FileInfo"/>.
     /// </summary>
     /// <param name="file">scalar of a uri of a file, get with Path.GetFullPath(relativePath) or prefix with file://...</param>
     public static IConduit AsConduit(this Func<FileInfo> file) => new AsConduit(file);

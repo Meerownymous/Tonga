@@ -5,7 +5,7 @@ using Tonga.Fact;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Lookup if an item is in a enumerable.
+/// Tells if an item is in an enumerable.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public sealed class Contains<T>(IEnumerable<T> src, Func<T, bool> match) : FactEnvelope(
@@ -22,7 +22,7 @@ public sealed class Contains<T>(IEnumerable<T> src, Func<T, bool> match) : FactE
     )
 {
     /// <summary>
-    /// Lookup if an item is in a enumerable by calling .Equals(...) of the item.
+    /// Tells if an item is in an enumerable, by calling .Equals(...) of the item.
     /// </summary>
     /// <param name="item">item to lookup</param>
     /// <param name="src">enumerable to test</param>

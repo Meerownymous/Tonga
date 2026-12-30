@@ -6,18 +6,18 @@ using System.IO;
 namespace Tonga.IO;
 
 /// <summary>
-/// Conduit which returns an alternate value if it fails.
+/// Conduit which returns an alternative if it fails.
 /// </summary>
 public sealed class BackFalling(IConduit origin, Func<Exception, IConduit> fbk) : IConduit, IDisposable
 {
     /// <summary>
-    /// Conduit which returns an alternate value if it fails.
+    /// Conduit which returns an alternative if it fails.
     /// </summary>
     public BackFalling(IConduit origin) : this(origin, new DeadConduit())
     { }
 
     /// <summary>
-    /// Conduit which returns an alternate value if it fails.
+    /// Conduit which returns an alternative if it fails.
     /// </summary>
     public BackFalling(IConduit origin, IConduit alt) : this(origin, _ => alt)
     { }
@@ -49,17 +49,17 @@ public sealed class BackFalling(IConduit origin, Func<Exception, IConduit> fbk) 
 public static partial class IOSmarts
 {
     /// <summary>
-    /// Conduit which returns an alternate value if it fails.
+    /// Conduit which returns an alternative if it fails.
     /// </summary>
     public static IConduit AsBackFalling(this IConduit origin) => new BackFalling(origin);
 
     /// <summary>
-    /// Conduit which returns an alternate value if it fails.
+    /// Conduit which returns an alternative if it fails.
     /// </summary>
     public static IConduit AsBackFalling(this IConduit origin, IConduit alt) => new BackFalling(origin, alt);
 
     /// <summary>
-    /// Conduit which returns an alternate value from the given <see cref="Func{IOException, IInput}"/>if it fails.
+    /// Conduit which returns an alternative from the given <see cref="Func{IOException, IInput}"/> if it fails.
     /// </summary>
     public static IConduit AsBackFalling(this IConduit origin, Func<Exception, IConduit> alt) =>
         new BackFalling(origin, alt);

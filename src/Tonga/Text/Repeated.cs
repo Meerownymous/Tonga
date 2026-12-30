@@ -6,7 +6,7 @@ using System.Text;
 namespace Tonga.Text;
 
 /// <summary>
-/// A <see cref="IText"/> repeated multiple times.
+/// An <see cref="IText"/> repeated multiple times.
 /// </summary>
 public sealed class Repeated(IText text, int count) : TextEnvelope(
     () =>
@@ -21,7 +21,7 @@ public sealed class Repeated(IText text, int count) : TextEnvelope(
 )
 {
     /// <summary>
-    /// A <see cref="IText"/>  repeated multiple times.
+    /// An <see cref="IText"/> repeated multiple times.
     /// </summary>
     /// <param name="text">text to repeat</param>
     /// <param name="count">how often to repeat</param>
@@ -35,12 +35,12 @@ public sealed class Repeated(IText text, int count) : TextEnvelope(
 public static partial class TextSmarts
 {
     /// <summary>
-    /// A <see cref="IText"/> repeated multiple times.
+    /// An <see cref="IText"/> repeated multiple times.
     /// </summary>
     public static IText AsRepeated(this IText text, int count) => new Repeated(text, count);
 
     /// <summary>
-    /// A <see cref="IText"/>  repeated multiple times.
+    /// An <see cref="IText"/> repeated multiple times.
     /// </summary>
     public static IText AsRepeated(this string text, int count) => new Repeated(text, count);
 }

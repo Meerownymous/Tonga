@@ -8,7 +8,7 @@ using Tonga.Scalar;
 namespace Tonga.Bytes
 {
     /// <summary>
-    /// Input as bytes. Disposes input.
+    /// Input as bytes. Disposes the input.
     /// </summary>
     public sealed class ConduitAsBytes : IBytes
     {
@@ -34,7 +34,7 @@ namespace Tonga.Bytes
         }
 
         /// <summary>
-        /// Get the content as byte array. (Self-Disposing)
+        /// Get the content as a byte array. Disposes the input.
         /// </summary>
         /// <returns>content as byte array</returns>
         public byte[] Raw()=> this.bytes();

@@ -25,16 +25,14 @@ public sealed class Or(IEnumerable<IFact> src) : FactEnvelope(
 )
 {
     /// <summary>
-    /// Logical or. Returns true if any calls to <see cref="Func{In, Out}"/>
-    /// were true.
+    /// Logical OR. True if any <see cref="Func{In, Out}"/> returns true.
     /// </summary>
     /// <param name="funcs">the conditions to apply</param>
     public Or(params Func<bool>[] funcs) : this(funcs.AsEnumerable())
     { }
 
     /// <summary>
-    /// Logical or. Returns true if any calls to <see cref="Func{Out}"/> were
-    /// true.
+    /// Logical OR. True if any <see cref="Func{Out}"/> returns true.
     /// </summary>
     /// <param name="funcs">the conditions to apply</param>
     public Or(IEnumerable<Func<bool>> funcs) : this(

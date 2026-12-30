@@ -3,7 +3,7 @@ using System;
 namespace Tonga.Map;
 
 /// <summary>
-/// Fake Pair
+/// Fake pair.
 /// </summary>
 public sealed class FkPair<TKey, TValue>(Func<TKey> key, Func<TValue> value, Func<bool> isLazy) : IPair<TKey, TValue>
 {

@@ -5,12 +5,12 @@ using System.Threading.Tasks;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// Delivers contents from a fallback source in case the original source is empty.
+/// Async enumerable that uses a fallback source if the original source is empty.
 /// </summary>
 public sealed class BackFalling<T>(IAsyncEnumerable<T> origin, IAsyncEnumerable<T> fallback) : IAsyncEnumerable<T>
 {
     /// <summary>
-    /// Delivers contents from a fallback source in case the original source is empty.
+    /// Async enumerable that uses a fallback source if the original source is empty.
     /// </summary>
     public BackFalling(IAsyncEnumerable<T> origin, params T[] fallback) : this(
         origin, new AsAsyncEnumerable<T>(fallback)
@@ -43,7 +43,7 @@ public sealed class BackFalling<T>(IAsyncEnumerable<T> origin, IAsyncEnumerable<
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// Delivers contents from a fallback source in case the original source is empty.
+    /// Async enumerable that uses a fallback source if the original source is empty.
     /// </summary>
     public static IAsyncEnumerable<T> AsBackFalling<T>(
         this IAsyncEnumerable<T> origin, IAsyncEnumerable<T> fallback

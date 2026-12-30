@@ -7,9 +7,7 @@ using Tonga.Text;
 namespace Tonga.Map;
 
 /// <summary>
-/// A map which matches a version.
-/// It matches the version range, not the exact version.
-/// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+/// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
 /// </summary>
 public sealed class VersionMap<Value>(IEnumerable<IPair<Version, Value>> pairs, bool openEnd) : IMap<Version, Value>
 {
@@ -26,25 +24,19 @@ public sealed class VersionMap<Value>(IEnumerable<IPair<Version, Value>> pairs, 
         );
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public VersionMap(params IPair<Version, Value>[] pairs) : this(false, pairs)
     { }
 
     /// <summary>
-    /// A dictionary which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public VersionMap(bool openEnd, params IPair<Version, Value>[] pairs) : this(pairs.AsEnumerable(), openEnd)
     { }
 
     /// <summary>
-    /// A dictionary which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public VersionMap(bool openEnd, params (Version version, Value value)[] pairs) : this(
         pairs.AsMapped(p => p.AsPair()), openEnd
@@ -106,33 +98,25 @@ public sealed class VersionMap<Value>(IEnumerable<IPair<Version, Value>> pairs, 
 public static partial class MapSmarts
 {
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this IEnumerable<IPair<Version, Value>> pairs, bool openEnd = true) =>
         new VersionMap<Value>(pairs, openEnd);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this IPair<Version, Value>[] pairs, bool openEnd = true) =>
         new VersionMap<Value>(pairs, openEnd);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this (Version version, Value value) pair, bool openEnd = true) =>
         new VersionMap<Value>(openEnd, pair);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
         (
@@ -143,9 +127,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
         (
@@ -157,9 +139,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2, pairs.p3);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
         (
@@ -172,9 +152,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2, pairs.p3, pairs.p4);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
         (
@@ -188,9 +166,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2, pairs.p3, pairs.p4, pairs.p5);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
         (
@@ -205,9 +181,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2, pairs.p3, pairs.p4, pairs.p5, pairs.p6);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
         (
@@ -223,9 +197,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2, pairs.p3, pairs.p4, pairs.p5, pairs.p6 ,pairs.p7);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
         (
@@ -242,9 +214,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2, pairs.p3, pairs.p4, pairs.p5, pairs.p6 ,pairs.p7, pairs.p8);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
         (IPair<Version,Value> p1, IPair<Version,Value> p2) pairs,
@@ -252,9 +222,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
             (IPair<Version,Value> p1, IPair<Version,Value> p2, IPair<Version,Value> p3) pairs,
@@ -262,9 +230,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2, pairs.p3);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
             (IPair<Version,Value> p1, IPair<Version,Value> p2, IPair<Version,Value> p3, IPair<Version,Value> p4) pairs,
@@ -272,9 +238,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2, pairs.p3, pairs.p4);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
             (IPair<Version,Value> p1, IPair<Version,Value> p2, IPair<Version,Value> p3, IPair<Version,Value> p4,
@@ -283,9 +247,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2, pairs.p3, pairs.p4, pairs.p5);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
             (IPair<Version,Value> p1, IPair<Version,Value> p2, IPair<Version,Value> p3, IPair<Version,Value> p4,
@@ -294,9 +256,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2, pairs.p3, pairs.p4, pairs.p5, pairs.p6);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
             (IPair<Version,Value> p1, IPair<Version,Value> p2, IPair<Version,Value> p3, IPair<Version,Value> p4,
@@ -305,9 +265,7 @@ public static partial class MapSmarts
     ) => new VersionMap<Value>(openEnd, pairs.p1, pairs.p2, pairs.p3, pairs.p4, pairs.p5, pairs.p6 ,pairs.p7);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// Map that finds a value by version range. With entries for 1.0 and 3.0, the key 2.0 returns the value of 1.0.
     /// </summary>
     public static IMap<Version,Value> AsVersionMap<Value>(this
             (IPair<Version,Value> p1, IPair<Version,Value> p2, IPair<Version,Value> p3, IPair<Version,Value> p4,

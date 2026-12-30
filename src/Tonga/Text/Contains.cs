@@ -6,7 +6,7 @@ using Tonga.Scalar;
 
 namespace Tonga.Text;
 
-/// <summary> Check if a text contains a pattern </summary>
+/// <summary>Checks if a text contains a pattern.</summary>
 public sealed class Contains(
     Func<string> str,
     Func<string> strToSearch,
@@ -15,7 +15,7 @@ public sealed class Contains(
     () => str().IndexOf(strToSearch(), stringComparison()) >= 0
 )
 {
-    /// <summary> Checks if a text contains a pattern using strings </summary>
+    /// <summary>Checks if a text contains a pattern, both given as strings.</summary>
     /// <param name="inputStr"> text as string </param>
     /// <param name="patternStr"> pattern as string </param>
     /// <param name="ignoreCase"> Enables case sensitivity </param>
@@ -26,7 +26,7 @@ public sealed class Contains(
     )
     { }
 
-    /// <summary> Checks if a text contains a pattern using strings </summary>
+    /// <summary>Checks if a text contains a pattern, both given as strings.</summary>
     public Contains(string inputStr, string patternStr, StringComparison comparison) : this(
         () => inputStr,
         () => patternStr,
@@ -34,7 +34,7 @@ public sealed class Contains(
     )
     { }
 
-    /// <summary> Checks if a text contains a pattern using IText </summary>
+    /// <summary>Checks if a text contains a pattern, both given as IText.</summary>
     /// <param name="inputText"> text as IText </param>
     /// <param name="patternText"> pattern as IText </param>
     /// <param name="ignoreCase"> Enables case sensitivity </param>
@@ -45,7 +45,7 @@ public sealed class Contains(
     )
     { }
 
-    /// <summary> Checks if a text contains a pattern using IText </summary>
+    /// <summary>Checks if a text contains a pattern, both given as IText.</summary>
     public Contains(IText inputText, IText patternText, StringComparison comparison) : this(
         inputText.Str,
         patternText.Str,
@@ -53,7 +53,7 @@ public sealed class Contains(
     )
     { }
 
-    /// <summary> Checks if a text contains a pattern using IScalar </summary>
+    /// <summary>Checks if a text contains a pattern, both given as IScalar.</summary>
     /// <param name="text"> text as IScalar of string </param>
     /// <param name="textToSearch"> pattern as IScalar of string </param>
     public Contains(IScalar<string> text, IScalar<string> textToSearch) : this(
@@ -63,7 +63,7 @@ public sealed class Contains(
     )
     { }
 
-    /// <summary> Checks if a text contains a pattern using IScalar </summary>
+    /// <summary>Checks if a text contains a pattern, both given as IScalar.</summary>
     /// <param name="text"> text as IScalar of string </param>
     /// <param name="textToSearch"> pattern as IScalar of string </param>
     /// <param name="stringComparison"> Enables case sensitivity (as IScalar of bool) </param>
@@ -74,7 +74,7 @@ public sealed class Contains(
     )
     { }
 
-    /// <summary> Checks if a text contains a pattern using IScalar </summary>
+    /// <summary>Checks if a text contains a pattern, both given as IScalar.</summary>
     /// <param name="text"> text as IScalar of string </param>
     /// <param name="textToSearch"> pattern as IScalar of string </param>
     /// <param name="stringComparison"> Enables case sensitivity (as IScalar of bool) </param>
@@ -86,29 +86,29 @@ public sealed class Contains(
     { }
 }
 
-/// <summary> Check if a text contains a pattern </summary>
+/// <summary>Checks if a text contains a pattern.</summary>
 public static partial class TextSmarts
 {
-    /// <summary> Checks if a text contains a pattern using strings </summary>
+    /// <summary>Checks if a text contains a pattern, both given as strings.</summary>
     public static IFact AsContains(this string inputStr, string patternStr, bool ignoreCase = false) =>
         new Contains(inputStr, patternStr, ignoreCase
         );
 
 
-    /// <summary> Checks if a text contains a pattern using IText </summary>
+    /// <summary>Checks if a text contains a pattern, both given as IText.</summary>
     /// <param name="inputText"> text as IText </param>
     /// <param name="patternText"> pattern as IText </param>
     /// <param name="ignoreCase"> Enables case sensitivity </param>
     public static IFact AsContains(this IText inputText, IText patternText, bool ignoreCase = false) =>
         new Contains(inputText, patternText, ignoreCase);
 
-    /// <summary> Checks if a text contains a pattern using IScalar </summary>
+    /// <summary>Checks if a text contains a pattern, both given as IScalar.</summary>
     /// <param name="inputValue"> text as IScalar of string </param>
     /// <param name="pattern"> pattern as IScalar of string </param>
     public static IFact AsContains(this IScalar<string> inputValue, IScalar<string> pattern) =>
         new Contains(inputValue, pattern);
 
-    /// <summary> Checks if a text contains a pattern using IScalar </summary>
+    /// <summary>Checks if a text contains a pattern, both given as IScalar.</summary>
     /// <param name="inputValue"> text as IScalar of string </param>
     /// <param name="pattern"> pattern as IScalar of string </param>
     /// <param name="stringComparison"> Enables case sensitivity (as IScalar of bool) </param>
@@ -116,7 +116,7 @@ public static partial class TextSmarts
         IScalar<StringComparison> stringComparison) =>
         new Contains(inputValue, pattern, stringComparison);
 
-    /// <summary> Checks if a text contains a pattern using IScalar </summary>
+    /// <summary>Checks if a text contains a pattern, both given as IScalar.</summary>
     /// <param name="inputValue"> text as IScalar of string </param>
     /// <param name="pattern"> pattern as IScalar of string </param>
     /// <param name="stringComparison"> Enables case sensitivity (as IScalar of bool) </param>

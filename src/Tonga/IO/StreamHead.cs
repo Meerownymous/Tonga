@@ -7,7 +7,7 @@ using System.IO;
 namespace Tonga.IO;
 
 /// <summary>
-/// Rhe first N bytes of the original stream.
+/// The first N bytes of the original stream.
 /// </summary>
 public sealed class StreamHead(Stream stream, int length) : Stream
 {

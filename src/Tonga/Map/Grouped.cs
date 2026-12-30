@@ -6,7 +6,7 @@ using Tonga.List;
 namespace Tonga.Map
 {
     /// <summary>
-    /// Groups a list to Keys and Lists of Values according to the given Functions
+    /// Groups a list into keys and lists of values with the given functions.
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <typeparam name="Key"></typeparam>

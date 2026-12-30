@@ -4,7 +4,7 @@ using Tonga.Fact;
 namespace Tonga.Tap;
 
 /// <summary>
-/// Tap that does something if condition is true.
+/// Tap that does something if the condition is true.
 /// </summary>
 public sealed class IfYes(Func<bool> condition, Action act) : TapEnvelope(
     new Conditional(condition, act, () => { })

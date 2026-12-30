@@ -18,7 +18,7 @@ namespace Tonga.List
         private readonly InvalidOperationException readOnlyError = new("The list is readonly.");
 
         /// <summary>
-        /// Access items.
+        /// Access an item by its index.
         /// </summary>
         public T this[int index]
         {
@@ -27,7 +27,7 @@ namespace Tonga.List
         }
 
         /// <summary>
-        /// Count elements.
+        /// Number of elements.
         /// </summary>
         public int Count
         {
@@ -35,14 +35,14 @@ namespace Tonga.List
         }
 
         /// <summary>
-        /// Test if containing the given item.
+        /// Test if the list contains the given item.
         /// </summary>
         /// <param name="item">Item to find</param>
         /// <returns>true if item is found</returns>
         public bool Contains(T item) => origin.Contains(item);
 
         /// <summary>
-        /// Copy to a target array.
+        /// Copies the items to a target array.
         /// </summary>
         /// <param name="array">target array</param>
         /// <param name="arrayIndex">write start index</param>
@@ -60,12 +60,12 @@ namespace Tonga.List
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
 
         /// <summary>
-        /// Index of given item.
+        /// Index of the given item.
         /// </summary>
         public int IndexOf(T item) => origin.IndexOf(item);
 
         /// <summary>
-        /// This is a readonly collection, always true.
+        /// Always true, because this collection is read-only.
         /// </summary>
         public bool IsReadOnly => true;
 
@@ -75,22 +75,22 @@ namespace Tonga.List
         public void Add(T item) { throw this.readOnlyError; }
 
         /// <summary>
-        /// Unsupported.
+        /// Not supported.
         /// </summary>
         public void Clear() => throw this.readOnlyError;
 
         /// <summary>
-        /// Unsupported.
+        /// Not supported.
         /// </summary>
         public void Insert(int index, T item) => throw this.readOnlyError;
 
         /// <summary>
-        /// Unsupported.
+        /// Not supported.
         /// </summary>
         public bool Remove(T item) => throw readOnlyError;
 
         /// <summary>
-        /// Unsupported.
+        /// Not supported.
         /// </summary>
         public void RemoveAt(int index) => throw this.readOnlyError;
     }

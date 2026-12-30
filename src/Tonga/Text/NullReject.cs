@@ -5,7 +5,7 @@ using System.IO;
 namespace Tonga.Text;
 
 /// <summary>
-/// A <see cref="IText"/> that can't accept null.
+/// An <see cref="IText"/> that rejects null.
 /// </summary>
 public sealed class NullReject(IText text) : TextEnvelope(
     () =>

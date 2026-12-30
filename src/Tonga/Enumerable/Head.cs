@@ -5,7 +5,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable
 {
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> limited to an item maximum.
+    /// An <see cref="IEnumerable{T}"/> limited to a maximum number of items.
     /// </summary>
     /// <typeparam name="T">type of elements</typeparam>
     public sealed class Head<T>(IEnumerable<T> source, Func<int> limit) : IEnumerable<T>
@@ -64,7 +64,7 @@ namespace Tonga.Enumerable
         public static IEnumerable<T> AsHead<T>(this IEnumerable<T> enumerable, int limit) => new Head<T>(enumerable, limit);
 
         /// <summary>
-        /// A <see cref="IEnumerable{T}"/> limited to an item maximum.
+        /// An <see cref="IEnumerable{T}"/> limited to a maximum number of items.
         /// </summary>
         /// <param name="enumerable">enumerable to limit</param>
         /// <param name="limit">maximum item count</param>

@@ -5,7 +5,7 @@ using Tonga.Scalar;
 namespace Tonga.Enumerable
 {
     /// <summary>
-    /// First element in <see cref="IEnumerable{T}"/>.
+    /// First element in an <see cref="IEnumerable{T}"/>.
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public sealed class FirstOne<T>(
@@ -33,7 +33,7 @@ namespace Tonga.Enumerable
         })
     {
         /// <summary>
-        /// First element in a <see cref="IEnumerable{T}"/>.
+        /// First element in an <see cref="IEnumerable{T}"/>.
         /// </summary>
         public FirstOne(IEnumerable<T> source, Exception ex) : this(
             _ => true,
@@ -50,7 +50,7 @@ namespace Tonga.Enumerable
         { }
 
         /// <summary>
-        /// First element in a <see cref="IEnumerable{T}"/>.
+        /// First element in an <see cref="IEnumerable{T}"/>.
         /// </summary>
         public FirstOne(Func<T, bool> condition, IEnumerable<T> source) : this(
             condition,
@@ -60,7 +60,7 @@ namespace Tonga.Enumerable
         { }
 
         /// <summary>
-        /// First element in a <see cref="IEnumerable{T}"/>.
+        /// First element in an <see cref="IEnumerable{T}"/>.
         /// </summary>
         public FirstOne(Func<T, bool> condition, IEnumerable<T> source, Exception ex) : this(
             condition,
@@ -70,7 +70,7 @@ namespace Tonga.Enumerable
         { }
 
         /// <summary>
-        /// First element in a <see cref="IEnumerable{T}"/> with a fallback value.
+        /// First element in an <see cref="IEnumerable{T}"/> with a fallback value.
         /// </summary>
         /// <param name="source">source enum</param>
         /// <param name="fallback">fallback func</param>
@@ -82,7 +82,7 @@ namespace Tonga.Enumerable
         { }
 
         /// <summary>
-        /// First element in a <see cref="IEnumerable{T}"/> with a fallback value.
+        /// First element in an <see cref="IEnumerable{T}"/> with a fallback value.
         /// </summary>
         /// <param name="source">source enum</param>
         /// <param name="fallback">fallback func</param>
@@ -133,7 +133,7 @@ namespace Tonga.Enumerable
     public static partial class EnumerableSmarts
     {
         /// <summary>
-        /// Element from position in a <see cref="IEnumerable{T}"/>.
+        /// First element in an <see cref="IEnumerable{T}"/>.
         /// </summary>
         public static IScalar<T> FirstOne<T>(this IEnumerable<T> source, Exception ex)
             => new FirstOne<T>(source, ex);
@@ -142,25 +142,25 @@ namespace Tonga.Enumerable
             => new FirstOne<T>(source);
 
         /// <summary>
-        /// Element from position in a <see cref="IEnumerable{T}"/>.
+        /// First matching element in an <see cref="IEnumerable{T}"/>.
         /// </summary>
         public static IScalar<T> FirstOne<T>(this IEnumerable<T> source, Func<T, bool> condition)
             => new FirstOne<T>(condition, source);
 
         /// <summary>
-        /// Element from position in a <see cref="IEnumerable{T}"/>.
+        /// First matching element in an <see cref="IEnumerable{T}"/>.
         /// </summary>
         public static IScalar<T> FirstOne<T>(this IEnumerable<T> source, Func<T, bool> condition, Exception ex)
             => new FirstOne<T>(condition, source, ex);
 
         /// <summary>
-        /// First element in a <see cref="IEnumerable{T}"/> with a fallback value.
+        /// First element in an <see cref="IEnumerable{T}"/> with a fallback value.
         /// </summary>
         public static IScalar<T> FirstOne<T>(this IEnumerable<T> source, T fallback)
             => new FirstOne<T>(source, fallback);
 
         /// <summary>
-        /// First element in a <see cref="IEnumerable{T}"/> with a fallback value.
+        /// First element in an <see cref="IEnumerable{T}"/> with a fallback value.
         /// </summary>
         public static IScalar<T> FirstOne<T>(this IEnumerable<T> source, Func<T, bool> condition, T fallback)
             => new FirstOne<T>(condition, source, fallback);

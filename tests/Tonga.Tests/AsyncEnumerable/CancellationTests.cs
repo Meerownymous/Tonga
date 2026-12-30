@@ -58,7 +58,7 @@ public sealed class CancellationTests
             }
         });
 
-        // cancelled on the second item, so the source never produced a third
+        // Cancelled on the second item, so the source never produced a third one.
         Assert.Equal(2, read);
     }
 

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Tonga.Map
 {
     /// <summary>
-    /// A map whose keys and values are sticky per value once retrieved for the first time time.
+    /// A map that reads all its keys and values on first access and then remembers them.
     /// </summary>
     public sealed class Sticky<Key, Value>(Func<IMap<Key, Value>> source) : IMap<Key, Value>
     {
@@ -96,13 +96,13 @@ namespace Tonga.Map
     public static partial class MapSmarts
     {
         /// <summary>
-        /// A map whose keys and values are sticky per value once retrieved for the first time time.
+        /// A map that reads all its keys and values on first access and then remembers them.
         /// </summary>
         public static IMap<Key,Value> AsSticky<Key, Value>(this IMap<Key, Value> origin) =>
             new Sticky<Key, Value>(origin);
 
         /// <summary>
-        /// A map whose keys and values are sticky per value once retrieved for the first time time.
+        /// A map that reads all its keys and values on first access and then remembers them.
         /// </summary>
         public static IMap<Key, Value> AsSticky<Key, Value>(this Func<IMap<Key, Value>> origin) =>
             new Sticky<Key, Value>(origin);

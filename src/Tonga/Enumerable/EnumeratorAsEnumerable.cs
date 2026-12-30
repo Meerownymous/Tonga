@@ -5,13 +5,13 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// A given enumerator as enumerable.
+/// A given enumerator as an enumerable.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public sealed class EnumeratorAsEnumerable<T>(Func<IEnumerator<T>> enumerator) : IEnumerable<T>
 {
     /// <summary>
-    /// A given enumerator as enumerable.
+    /// A given enumerator as an enumerable.
     /// </summary>
     public EnumeratorAsEnumerable(IEnumerator<T> enumerator) : this(() => enumerator)
     { }

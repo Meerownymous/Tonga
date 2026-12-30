@@ -100,8 +100,7 @@ namespace Tonga.IO
         }
 
         /// <summary>
-        /// Replace all occurence of '.' by "._"
-        /// Example: "_version8.1" -> "_version8._1"
+        /// Replaces each '.' by "._" Example: "_version8.1" -> "_version8._1"
         /// </summary>
         /// <param name="path">The path to translate</param>
         /// <returns>Result</returns>
@@ -120,8 +119,7 @@ namespace Tonga.IO
         }
 
         /// <summary>
-        /// When the folder begins with a digit it will be amended by a leading '_'.
-        /// Example: "7text7" -> "_7text7"
+        /// If the folder begins with a digit, it gets a leading '_'. Example: "7text7" -> "_7text7"
         /// </summary>
         /// <param name="path">The path to translate</param>
         /// <returns>Result</returns>
@@ -139,10 +137,8 @@ namespace Tonga.IO
         }
 
         /// <summary>
-        /// Replaces all symbols by '_'.
-        /// When the path is equal to that symbol is will be replaced by "__".
-        /// Example: "unique-name" -> "unique_name"
-        /// Example: "{" -> "__"
+        /// Replaces all symbols by '_'. If the path is just that symbol, it is replaced by "__". Example: "unique-name" ->
+        /// "unique_name" Example: "{" -> "__"
         /// </summary>
         /// <param name="path">The path to translate</param>
         /// <returns>Result</returns>

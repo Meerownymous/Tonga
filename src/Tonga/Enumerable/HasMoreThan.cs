@@ -5,7 +5,7 @@ using Tonga.Fact;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Tells if an enumerable has more than the specified items.
+/// Tells if an enumerable has more items than the given number.
 /// </summary>
 public sealed class HasMoreThan(int amount, IEnumerable source) : FactEnvelope(
     () =>
@@ -29,7 +29,7 @@ public sealed class HasMoreThan(int amount, IEnumerable source) : FactEnvelope(
 public static partial class EnumerableSmarts
 {
     /// <summary>
-    /// Tells if an enumerable has more than the specified items.
+    /// Tells if an enumerable has more items than the given number.
     /// </summary>
     public static IFact HasMoreThan(this IEnumerable source, int amount) => new HasMoreThan(amount, source);
 }

@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// A <see cref="IAsyncEnumerable{T}"/> which skips a given count of items.
+/// An <see cref="IAsyncEnumerable{T}"/> which skips a given number of items.
 /// </summary>
 public sealed class Skipped<T>(IAsyncEnumerable<T> enumerable, int skip) : IAsyncEnumerable<T>
 {
@@ -26,7 +26,7 @@ public sealed class Skipped<T>(IAsyncEnumerable<T> enumerable, int skip) : IAsyn
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> which skips a given count of items.
+    /// An <see cref="IAsyncEnumerable{T}"/> which skips a given number of items.
     /// </summary>
     public static IAsyncEnumerable<T> AsSkipped<T>(this IAsyncEnumerable<T> enumerable, int skip) =>
         new Skipped<T>(enumerable, skip);

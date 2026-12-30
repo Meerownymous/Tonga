@@ -6,16 +6,14 @@ using System.Diagnostics.CodeAnalysis;
 namespace Tonga.Map
 {
     /// <summary>
-    /// Map as read/write dictionary.
-    /// Lazy pairs are finalized and copied on first access.
+    /// Map as a read/write dictionary. Lazy pairs are evaluated and copied on first access.
     /// </summary>
     public sealed class AsDictionary<Key, Value> : IDictionary<Key, Value>
     {
         private readonly Lazy<IDictionary<Key, Value>> memory;
 
         /// <summary>
-        /// Map as read/write dictionary.
-        /// Lazy pairs are finalized and copied on first access.
+        /// Map as a read/write dictionary. Lazy pairs are evaluated and copied on first access.
         /// </summary>
         public AsDictionary(IMap<Key, Value> origin)
         {
@@ -59,14 +57,12 @@ namespace Tonga.Map
     }
 
     /// <summary>
-    /// Map as read/write dictionary.
-    /// Lazy pairs are finalized and copied on first access.
+    /// Map as a read/write dictionary. Lazy pairs are evaluated and copied on first access.
     /// </summary>
     public static partial class MapSmarts
     {
         /// <summary>
-        /// Map as read/write dictionary.
-        /// Lazy pairs are finalized and copied on first access.
+        /// Map as a read/write dictionary. Lazy pairs are evaluated and copied on first access.
         /// </summary>
         public static IDictionary<Key,Value> AsDictionary<Key, Value>(this IMap<Key, Value> map) =>
             new AsDictionary<Key, Value>(map);

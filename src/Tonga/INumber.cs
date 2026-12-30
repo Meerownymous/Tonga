@@ -8,25 +8,25 @@ namespace Tonga;
 public interface INumber
 {
     /// <summary>
-    /// The number represented as LONG
+    /// The number as a long.
     /// </summary>
     /// <returns>the long</returns>
     long Long();
 
     /// <summary>
-    /// The number represented as INTEGER
+    /// The number as an int.
     /// </summary>
     /// <returns>the integer</returns>
     int Int();
 
     /// <summary>
-    /// The number represented as DOUBLE
+    /// The number as a double.
     /// </summary>
     /// <returns>the double</returns>
     double Double();
 
     /// <summary>
-    /// The number represented as FLOAT
+    /// The number as a float.
     /// </summary>
     /// <returns>the float</returns>
     float Float();

@@ -56,7 +56,7 @@ public sealed class ItemAt<T>(
 )
 {
     /// <summary>
-    /// Element at a position with a given exception thrown on fallback.
+    /// Element at a position. Throws the given exception if that fails.
     /// </summary>
     public ItemAt(IAsyncEnumerable<T> source, int position, Exception ex) : this(
         source, position, (_, _) => throw ex
@@ -105,7 +105,7 @@ public static partial class AsyncEnumerableSmarts
         new ItemAt<T>(source, position);
 
     /// <summary>
-    /// Element at a position with a given exception thrown on fallback.
+    /// Element at a position. Throws the given exception if that fails.
     /// </summary>
     public static IAsyncScalar<T> ItemAt<T>(this IAsyncEnumerable<T> source, int position, Exception ex) =>
         new ItemAt<T>(source, position, ex);

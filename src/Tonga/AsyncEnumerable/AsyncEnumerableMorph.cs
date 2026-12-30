@@ -4,7 +4,7 @@ using System.Threading;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// Implicitly morph from various sources to an async enumerable.
+/// Implicitly turns various sources into an async enumerable.
 /// </summary>
 public sealed class AsyncEnumerableMorph<T>(IAsyncEnumerable<T> seed) : IAsyncEnumerable<T>
 {

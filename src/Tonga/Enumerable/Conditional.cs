@@ -5,13 +5,13 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable
 {
     /// <summary>
-    /// Enumerable sourced depending on a given condition.
+    /// Enumerable whose source depends on a given condition.
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public sealed class Conditional<T>(IEnumerable<T> whenMatching, IEnumerable<T> whenNotMatching, Func<bool> condition) : IEnumerable<T>
     {
         /// <summary>
-        /// Enumerable sourced depending on a given condition.
+        /// Enumerable whose source depends on a given condition.
         /// </summary>
         public Conditional(IEnumerable<T> whenMatching, IEnumerable<T> whenNotMatching, bool condition) : this(
             whenMatching,
@@ -36,7 +36,7 @@ namespace Tonga.Enumerable
     public static partial class EnumerableSmarts
     {
         /// <summary>
-        /// Enumerable sourced depending on a given condition.
+        /// Enumerable whose source depends on a given condition.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         public static IEnumerable<T> AsConditional<T>(
@@ -45,7 +45,7 @@ namespace Tonga.Enumerable
             new Conditional<T>(whenMatching, whenNotMatching, condition);
 
         /// <summary>
-        /// Enumerable sourced depending on a given condition.
+        /// Enumerable whose source depends on a given condition.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         public static IEnumerable AsConditional<T>(

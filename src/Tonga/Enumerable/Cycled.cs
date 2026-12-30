@@ -6,7 +6,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable
 {
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> that starts from the beginning when ended.
+    /// An <see cref="IEnumerable{T}"/> that starts again from the beginning when it has ended.
     /// </summary>
     /// <typeparam name="T">type of the contents</typeparam>
     public sealed class Cycled<T>(IEnumerable<T> enumerable) : IEnumerable<T>

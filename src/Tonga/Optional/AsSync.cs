@@ -6,8 +6,8 @@ namespace Tonga.Optional;
 /// <summary>
 /// An <see cref="IAsyncOptional{TValue}"/> as a plain <see cref="IOptional{TValue}"/>.
 /// <para>
-/// Every question blocks the calling thread until the source answers. On a thread with a
-/// synchronization context that runs continuations on that same thread, this deadlocks.
+/// Every question blocks the calling thread until the source answers. This deadlocks if a synchronization context runs
+/// continuations on that same thread.
 /// </para>
 /// </summary>
 public sealed class AsSync<TValue>(IAsyncOptional<TValue> origin, CancellationToken cancellation) :

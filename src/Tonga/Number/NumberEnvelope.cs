@@ -7,41 +7,41 @@ using Tonga.Text;
 namespace Tonga.Number
 {
     /// <summary>
-    /// Wraps up Conversions to <see cref="INumber"/>
+    /// Envelope for an <see cref="INumber"/>.
     /// </summary>
     public abstract class NumberEnvelope(
         Func<double> dbl, Func<int> itg, Func<long> lng, Func<float> flt) : INumber
     {
         /// <summary>
-        /// A <see cref="INumber"/> from a <see cref="double"/>
+        /// An <see cref="INumber"/> from a <see cref="double"/>
         /// </summary>
         /// <param name="dbl">the double</param>
         public NumberEnvelope(double dbl) : this(() => dbl)
         { }
 
         /// <summary>
-        /// A <see cref="INumber"/> from a <see cref="int"/>
+        /// An <see cref="INumber"/> from an <see cref="int"/>
         /// </summary>
         /// <param name="itg">the int</param>
         public NumberEnvelope(int itg) : this(() => itg)
         { }
 
         /// <summary>
-        /// A <see cref="INumber"/> from a <see cref="long"/>
+        /// An <see cref="INumber"/> from a <see cref="long"/>
         /// </summary>
         /// <param name="lng">the long</param>
         public NumberEnvelope(long lng) : this(() => lng)
         { }
 
         /// <summary>
-        /// A <see cref="INumber"/> from a <see cref="float"/>
+        /// An <see cref="INumber"/> from a <see cref="float"/>
         /// </summary>
         /// <param name="flt">the float</param>
         public NumberEnvelope(float flt) : this(() => flt)
         { }
 
         /// <summary>
-        /// A <see cref="INumber"/> from a <see cref="float"/>
+        /// An <see cref="INumber"/> from a <see cref="float"/>
         /// </summary>
         /// <param name="flt">the float</param>
         public NumberEnvelope(Func<float> flt) : this(
@@ -53,7 +53,7 @@ namespace Tonga.Number
         { }
 
         /// <summary>
-        /// A <see cref="INumber"/> from a <see cref="int"/>
+        /// An <see cref="INumber"/> from an <see cref="int"/>
         /// </summary>
         /// <param name="itg">the int</param>
         public NumberEnvelope(Func<int> itg) : this(
@@ -65,7 +65,7 @@ namespace Tonga.Number
         { }
 
         /// <summary>
-        /// A <see cref="INumber"/> from a <see cref="long"/>
+        /// An <see cref="INumber"/> from a <see cref="long"/>
         /// </summary>
         /// <param name="lng">the long</param>
         public NumberEnvelope(Func<long> lng) : this(
@@ -77,7 +77,7 @@ namespace Tonga.Number
         { }
 
         /// <summary>
-        /// A <see cref="INumber"/> from a <see cref="double"/>
+        /// An <see cref="INumber"/> from a <see cref="double"/>
         /// </summary>
         /// <param name="dbl"></param>
         public NumberEnvelope(Func<double> dbl) : this(
@@ -89,7 +89,7 @@ namespace Tonga.Number
         { }
 
         /// <summary>
-        /// A <see cref="INumber"/> from a <see cref="double"/>
+        /// An <see cref="INumber"/> from a <see cref="double"/>
         /// </summary>
         public NumberEnvelope(
             IScalar<double> dbl,

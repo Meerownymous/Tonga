@@ -8,7 +8,7 @@ using Tonga.Text;
 namespace Tonga.IO;
 
 /// <summary>
-/// Decoded url from a string.
+/// Decoded URL from a string.
 /// </summary>
 public sealed class DecodedUrl(Func<string> source) : TextEnvelope(
     () => WebUtility.UrlDecode(source())
@@ -22,7 +22,7 @@ public sealed class DecodedUrl(Func<string> source) : TextEnvelope(
     { }
 
     /// <summary>
-    /// Decoded url from a string.
+    /// Decoded URL from a string.
     /// </summary>
     /// <param name="url">url as string</param>
     /// <param name="enc">encoding of the string</param>
@@ -30,7 +30,7 @@ public sealed class DecodedUrl(Func<string> source) : TextEnvelope(
     { }
 
     /// <summary>
-    /// Decoded url from a string.
+    /// Decoded URL from a string.
     /// </summary>
     /// <param name="url">url as text</param>
     public DecodedUrl(IText url) : this(url.Str)

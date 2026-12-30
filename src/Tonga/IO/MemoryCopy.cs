@@ -6,18 +6,18 @@ using System.IO;
 namespace Tonga.IO;
 
 /// <summary>
-/// Input copied to and then returning from memory.
+/// Input that is copied to memory and then read from there.
 /// </summary>
 public sealed class MemoryCopy(Func<Stream> origin) : IConduit
 {
     /// <summary>
-    /// Input copied to and then returning from memory.
+    /// Input that is copied to memory and then read from there.
     /// </summary>
     public MemoryCopy(Stream origin) : this(() => origin)
     { }
 
     /// <summary>
-    /// Input copied to and then returning from memory.
+    /// Input that is copied to memory and then read from there.
     /// </summary>
     public MemoryCopy(IConduit origin) : this(origin.Stream)
     { }

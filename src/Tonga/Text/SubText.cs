@@ -6,7 +6,7 @@ using Tonga.Scalar;
 namespace Tonga.Text;
 
 /// <summary>
-/// Extracted subtext from a <see cref="IText"/>.
+/// Part of an <see cref="IText"/>.
 /// </summary>
 public sealed class SubText(IText text, Func<int> start, Func<int> length) : TextEnvelope(
     () =>
@@ -18,13 +18,13 @@ public sealed class SubText(IText text, Func<int> start, Func<int> length) : Tex
 )
 {
     /// <summary>
-    /// Extracted subtext from a <see cref="string"/>.
+    /// Part of a <see cref="string"/>.
     /// </summary>
     public SubText(String str, int start) : this(str.AsText(), start)
     { }
 
     /// <summary>
-    /// Extracted subtext from a <see cref="string"/>.
+    /// Part of a <see cref="string"/>.
     /// </summary>
     public SubText(String str, int start, int length) : this(
         str.AsText(),
@@ -34,7 +34,7 @@ public sealed class SubText(IText text, Func<int> start, Func<int> length) : Tex
     { }
 
     /// <summary>
-    /// Extracted subtext from a <see cref="IText"/>.
+    /// Part of an <see cref="IText"/>.
     /// </summary>
     public SubText(IText text, int start) : this(
         text,
@@ -44,7 +44,7 @@ public sealed class SubText(IText text, Func<int> start, Func<int> length) : Tex
     { }
 
     /// <summary>
-    /// Extracted subtext from a <see cref="IText"/>.
+    /// Part of an <see cref="IText"/>.
     /// </summary>
     public SubText(IText text, int start, int length) : this(
         text,
@@ -54,7 +54,7 @@ public sealed class SubText(IText text, Func<int> start, Func<int> length) : Tex
     { }
 
     /// <summary>
-    /// Extracted subtext from a <see cref="IText"/>.
+    /// Part of an <see cref="IText"/>.
     /// </summary>
     public SubText(IText text, IScalar<Int32> start, IScalar<Int32> length) : this(
         text,
@@ -67,31 +67,31 @@ public sealed class SubText(IText text, Func<int> start, Func<int> length) : Tex
 public static partial class TextSmarts
 {
     /// <summary>
-    /// Extracted subtext from a <see cref="string"/>.
+    /// Part of a <see cref="string"/>.
     /// </summary>
     public static IText AsSubText(this String str, int start) =>
         new SubText(str, start);
 
     /// <summary>
-    /// Extracted subtext from a <see cref="string"/>.
+    /// Part of a <see cref="string"/>.
     /// </summary>
     public static IText AsSubText(this String str, int start, int length) =>
         new SubText(str, start, length);
 
     /// <summary>
-    /// Extracted subtext from a <see cref="IText"/>.
+    /// Part of an <see cref="IText"/>.
     /// </summary>
     public static IText AsSubText(this IText text, int start) =>
         new SubText(text, start);
 
     /// <summary>
-    /// Extracted subtext from a <see cref="IText"/>.
+    /// Part of an <see cref="IText"/>.
     /// </summary>
     public static IText AsSubText(this IText text, int start, int length) =>
         new SubText(text, start, length);
 
     /// <summary>
-    /// Extracted subtext from a <see cref="IText"/>.
+    /// Part of an <see cref="IText"/>.
     /// </summary>
     public static IText AsSubText(this IText text, Func<Int32> start, Func<Int32> length) =>
         new SubText(text, start, length);

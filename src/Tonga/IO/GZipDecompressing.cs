@@ -11,7 +11,7 @@ namespace Tonga.IO;
 public sealed class GZipDecompressing(IConduit origin) : IConduit
 {
     /// <summary>
-    /// A stream which is decompressing.
+    /// A stream that decompresses.
     /// </summary>
     /// <returns></returns>
     public Stream Stream() => new GZipStream(origin.Stream(), CompressionMode.Decompress);

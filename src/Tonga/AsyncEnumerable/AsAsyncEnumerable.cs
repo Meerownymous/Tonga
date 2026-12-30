@@ -6,7 +6,7 @@ using System.Threading;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// A <see cref="IAsyncEnumerable{T}"/> out of other objects.
+/// An <see cref="IAsyncEnumerable{T}"/> out of other objects.
 /// </summary>
 public sealed class AsAsyncEnumerable<T> : IAsyncEnumerable<T>
 {
@@ -14,8 +14,8 @@ public sealed class AsAsyncEnumerable<T> : IAsyncEnumerable<T>
     private readonly bool owned;
 
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> out of a function which retrieves an enumerator.
-    /// The enumerator is created here, so it is disposed here.
+    /// An <see cref="IAsyncEnumerable{T}"/> out of a function which retrieves an enumerator. The enumerator is created here,
+    /// so it is also disposed here.
     /// </summary>
     public AsAsyncEnumerable(Func<CancellationToken, IAsyncEnumerator<T>> source) : this(source, true)
     { }
@@ -27,7 +27,7 @@ public sealed class AsAsyncEnumerable<T> : IAsyncEnumerable<T>
     }
 
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> out of an array.
+    /// An <see cref="IAsyncEnumerable{T}"/> out of an array.
     /// </summary>
     public AsAsyncEnumerable(params T[] items) : this(
         cancellation => Produced(items, cancellation)
@@ -35,7 +35,7 @@ public sealed class AsAsyncEnumerable<T> : IAsyncEnumerable<T>
     { }
 
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> out of a sync <see cref="IEnumerable{T}"/>.
+    /// An <see cref="IAsyncEnumerable{T}"/> out of a sync <see cref="IEnumerable{T}"/>.
     /// </summary>
     public AsAsyncEnumerable(IEnumerable<T> origin) : this(
         cancellation => Produced(origin, cancellation)
@@ -43,13 +43,13 @@ public sealed class AsAsyncEnumerable<T> : IAsyncEnumerable<T>
     { }
 
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> out of another one.
+    /// An <see cref="IAsyncEnumerable{T}"/> out of another one.
     /// </summary>
     public AsAsyncEnumerable(IAsyncEnumerable<T> origin) : this(origin.GetAsyncEnumerator)
     { }
 
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> out of a function which retrieves one.
+    /// An <see cref="IAsyncEnumerable{T}"/> out of a function which retrieves one.
     /// </summary>
     public AsAsyncEnumerable(Func<IAsyncEnumerable<T>> origin) : this(
         cancellation => origin().GetAsyncEnumerator(cancellation)
@@ -57,8 +57,8 @@ public sealed class AsAsyncEnumerable<T> : IAsyncEnumerable<T>
     { }
 
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> out of a <see cref="IAsyncEnumerator{T}"/>.
-    /// The enumerator belongs to the caller, so it is not disposed here.
+    /// An <see cref="IAsyncEnumerable{T}"/> out of an <see cref="IAsyncEnumerator{T}"/>. The enumerator belongs to the
+    /// caller, so it is not disposed here.
     /// </summary>
     public AsAsyncEnumerable(IAsyncEnumerator<T> origin) : this(_ => origin, false)
     { }

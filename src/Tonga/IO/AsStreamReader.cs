@@ -53,28 +53,28 @@ public sealed class AsStreamReader : StreamReader
     { }
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a file <see cref="Uri"/> array.
+    /// A <see cref="StreamReader"/> out of a file <see cref="Uri"/>.
     /// </summary>
     /// <param name="uri">a file Uri, create with Path.GetFullPath(absOrRelativePath) or prefix with file:/// </param>
     public AsStreamReader(Uri uri) : this(new AsStream(uri))
     { }
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a <see cref="IBytes"/> object.
+    /// A <see cref="StreamReader"/> out of an <see cref="IBytes"/> object.
     /// </summary>
     /// <param name="bytes">a <see cref="IBytes"/> object</param>
     public AsStreamReader(IBytes bytes) : this(new AsStream(bytes))
     { }
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a <see cref="IText"/> object.
+    /// A <see cref="StreamReader"/> out of an <see cref="IText"/> object.
     /// </summary>
     /// <param name="text">some <see cref="IText"/></param>
     public AsStreamReader(IText text) : this(new AsStream(text))
     { }
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a <see cref="IText"/> object.
+    /// A <see cref="StreamReader"/> out of an <see cref="IText"/> object.
     /// </summary>
     /// <param name="text">some <see cref="IText"/></param>
     /// <param name="enc">encoding of the text</param>
@@ -97,13 +97,13 @@ public sealed class AsStreamReader : StreamReader
     { }
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a <see cref="Stream"/> object.
+    /// A <see cref="StreamReader"/> out of an <see cref="IConduit"/> object.
     /// </summary>
     public AsStreamReader(IConduit conduit, Encoding enc) : this(new AsStream(conduit), enc)
     { }
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a <see cref="Stream"/> object.
+    /// A <see cref="StreamReader"/> out of an <see cref="IConduit"/> object.
     /// </summary>
     public AsStreamReader(IConduit conduit) : this(new AsStream(conduit), Encoding.UTF8)
     { }
@@ -115,7 +115,7 @@ public sealed class AsStreamReader : StreamReader
     { }
 
     /// <summary>
-    /// A <see cref="StreamReader"/> encapsulated in a <see cref="IScalar{T}"/>.
+    /// A <see cref="StreamReader"/> encapsulated in an <see cref="IScalar{T}"/>.
     /// </summary>
     private AsStreamReader(Func<StreamReader> src, Stream baseStream) : base(baseStream)
     {
@@ -193,38 +193,38 @@ public static partial class IOSmarts
     public static StreamReader AsStreamReader(this string content) => new AsStreamReader(content);
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a file <see cref="Uri"/> array.
+    /// A <see cref="StreamReader"/> out of a file <see cref="Uri"/>.
     /// </summary>
     /// <param name="uri">a file Uri, create with Path.GetFullPath(absOrRelativePath) or prefix with file:/// </param>
     public static StreamReader AsStreamReader(this Uri uri) => new AsStreamReader(uri);
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a <see cref="IBytes"/> object.
+    /// A <see cref="StreamReader"/> out of an <see cref="IBytes"/> object.
     /// </summary>
     /// <param name="bytes">a <see cref="IBytes"/> object</param>
     public static StreamReader AsStreamReader(this IBytes bytes) => new AsStreamReader(bytes);
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a <see cref="IText"/> object.
+    /// A <see cref="StreamReader"/> out of an <see cref="IText"/> object.
     /// </summary>
     /// <param name="text">some <see cref="IText"/></param>
     public static StreamReader AsStreamReader(this IText text) => new AsStreamReader(text);
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a <see cref="IText"/> object.
+    /// A <see cref="StreamReader"/> out of an <see cref="IText"/> object.
     /// </summary>
     /// <param name="text">some <see cref="IText"/></param>
     /// <param name="enc">encoding of the text</param>
     public static StreamReader AsStreamReader(this IText text, Encoding enc) => new AsStreamReader(text, enc);
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a <see cref="IConduit"/> object.
+    /// A <see cref="StreamReader"/> out of an <see cref="IConduit"/> object.
     /// </summary>
     /// <param name="source">a input</param>
     public static StreamReader AsStreamReader(this IConduit source) => new AsStreamReader(source);
 
     /// <summary>
-    /// A <see cref="StreamReader"/> out of a <see cref="IConduit"/> object.
+    /// A <see cref="StreamReader"/> out of an <see cref="IConduit"/> object.
     /// </summary>
     /// <param name="source">a input</param>
     /// <param name="enc">encoding of the input</param>

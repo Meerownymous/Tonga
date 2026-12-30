@@ -7,14 +7,14 @@ using Tonga.Scalar;
 namespace Tonga.Bytes;
 
 /// <summary>
-/// Encodes all origin bytes using the Base64 encoding scheme.
+/// Origin bytes, encoded with the Base64 encoding scheme.
 /// </summary>
 public sealed class Base64Encoded : IBytes
 {
     private readonly Func<byte[]> bytes;
 
     /// <summary>
-    /// Encoded origin bytes using the Base64 encoding scheme.
+    /// Origin bytes encoded with the Base64 encoding scheme.
     /// </summary>
     /// <param name="bytes"></param>
     public Base64Encoded(IBytes bytes)

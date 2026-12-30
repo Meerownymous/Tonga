@@ -10,9 +10,7 @@ namespace Tonga.Map
     public sealed class OneToMany<TKey, TValue> : PairEnvelope<TKey, IEnumerable<TValue>>
     {
         /// <summary>
-        /// A key to many values.
-        /// The functions are executed only when the value is requested.
-        /// The result is sticky.
+        /// A key to many values. The functions are executed only when the value is requested.
         /// </summary>
         public OneToMany(TKey key, params Func<TValue>[] many) : this(key, () =>
         {
@@ -27,9 +25,7 @@ namespace Tonga.Map
         { }
 
         /// <summary>
-        /// A key to many values.
-        /// The functions are executed only when the value is requested.
-        /// The result is sticky.
+        /// A key to many values. The functions are executed only when the value is requested.
         /// </summary>
         public OneToMany(TKey key, params TValue[] many) : this(
             key,
@@ -60,17 +56,13 @@ namespace Tonga.Map
     public static class OneToMany
     {
         /// <summary>
-        /// A key to many values.
-        /// The functions are executed only when the value is requested.
-        /// The result is sticky.
+        /// A key to many values. The functions are executed only when the value is requested.
         /// </summary>
         public static IPair<TKey, IEnumerable<TValue>> _<TKey, TValue>(TKey key, params Func<TValue>[] many)
             => new OneToMany<TKey, TValue>(key, many);
 
         /// <summary>
-        /// A key to many values.
-        /// The functions are executed only when the value is requested.
-        /// The result is sticky.
+        /// A key to many values. The functions are executed only when the value is requested.
         /// </summary>
         public static IPair<TKey, IEnumerable<TValue>> _<TKey, TValue>(TKey key, params TValue[] many)
             => new OneToMany<TKey, TValue>(key, many);

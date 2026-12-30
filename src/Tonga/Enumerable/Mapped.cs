@@ -10,7 +10,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Mapped content of an <see cref="IEnumerable{T}"/> to another type using the given function.
+/// Content of an <see cref="IEnumerable{T}"/>, mapped to another type with the given function.
 /// </summary>
 /// <typeparam name="In">type of input elements</typeparam>
 /// <typeparam name="Out">type of mapped elements</typeparam>
@@ -54,12 +54,13 @@ public sealed class Mapped<In, Out>(Func<In, int, Out> fnc, IEnumerable<In> src)
 }
 
 /// <summary>
-/// Mapped content of an <see cref="IEnumerable{T}"/> to another type using the given function.
+/// Content of an <see cref="IEnumerable{T}"/>, mapped to another type with the given function.
 /// </summary>
 public static partial class EnumerableSmarts
 {
     /// <summary>
-    /// Mapped content of an <see cref="IEnumerable{T}"/> to another type using the given <see cref="Func{In, Out}"/> function.
+    /// Content of an <see cref="IEnumerable{T}"/>, mapped to another type with the given <see cref="Func{In, Out}"/>
+    /// function.
     /// </summary>
     /// <param name="src">enumerable to map</param>
     /// <param name="fnc">function used to map</param>
@@ -67,7 +68,8 @@ public static partial class EnumerableSmarts
         new Mapped<In, Out>(fnc, src);
 
     /// <summary>
-    /// Mapped content of an <see cref="IEnumerable{T}"/> to another type using the given <see cref="Func{In, Index, Out}"/> function with index.
+    /// Content of an <see cref="IEnumerable{T}"/>, mapped to another type with the given <see cref="Func{In, Index, Out}"/>
+    /// function, with index.
     /// </summary>
     /// <param name="src">enumerable to map</param>
     /// <param name="fnc">function used to map</param>

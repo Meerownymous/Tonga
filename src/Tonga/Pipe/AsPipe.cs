@@ -1,7 +1,7 @@
 namespace Tonga.Pipe;
 
 /// <summary>
-/// input to output
+/// A function as a pipe.
 /// </summary>
 public sealed class AsPipe<In, Out>(System.Func<In,Out> forge) : IPipe<In, Out>
 {
@@ -9,7 +9,7 @@ public sealed class AsPipe<In, Out>(System.Func<In,Out> forge) : IPipe<In, Out>
     { }
 
     /// <summary>
-    /// Retrieve piped Gem
+    /// Returns the output for the input.
     /// </summary>
     public Out Yield(In input) => forge(input);
 }
@@ -17,13 +17,13 @@ public sealed class AsPipe<In, Out>(System.Func<In,Out> forge) : IPipe<In, Out>
 public static partial class PipeSmarts
 {
     /// <summary>
-    /// Swap an input to one output.
+    /// A function as a pipe.
     /// </summary>
     public static IPipe<In, Out> AsPipe<In, Out>(this System.Func<In, Out> yield) =>
         new AsPipe<In, Out>(yield);
 
     /// <summary>
-    /// Swap an input to one output.
+    /// A function as a pipe.
     /// </summary>
     public static IPipe<In, In> AsPipe<In>(this System.Func<In, In> yield) =>
         new AsPipe<In, In>(yield);

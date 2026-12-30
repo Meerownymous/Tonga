@@ -6,14 +6,14 @@ using System.Collections.Generic;
 namespace Tonga.Map
 {
     /// <summary>
-    /// Sorts the given map with the given comparer
+    /// Sorts the given map with the given comparer.
     /// </summary>
     /// <typeparam name="Key">Key Type of the Map</typeparam>
     /// <typeparam name="Value">Value Type of the Map</typeparam>
     public sealed class Sorted<Key, Value> : MapEnvelope<Key, Value>
     {
         /// <summary>
-        /// Sorts the given map with the default comparator of the key
+        /// Sorts the given map with the default comparer of the key.
         /// </summary>
         /// <param name="map">Map to be sorted</param>
         public Sorted(IMap<Key, Value> map) : this(
@@ -22,7 +22,7 @@ namespace Tonga.Map
         { }
 
         /// <summary>
-        /// Sorts the given map with the given compare function
+        /// Sorts the given map with the given compare function.
         /// </summary>
         /// <param name="map">Map to be sorted</param>
         /// <param name="compare">Function to compare two keys</param>
@@ -32,7 +32,7 @@ namespace Tonga.Map
         { }
 
         /// <summary>
-        /// Sorts the given map with the default comparator of the key
+        /// Sorts the given map with the default comparer of the key.
         /// </summary>
         /// <param name="pairs">Map elements to be sorted</param>
         public Sorted(IEnumerable<IPair<Key, Value>> pairs) : this(
@@ -41,7 +41,7 @@ namespace Tonga.Map
         { }
 
         /// <summary>
-        /// Sorts the given map with the given key compare function
+        /// Sorts the given map with the given compare function for keys.
         /// </summary>
         /// <param name="pairs">Map elements to be sorted</param>
         /// <param name="compare">Function to compare two keys</param>
@@ -55,7 +55,7 @@ namespace Tonga.Map
         { }
 
         /// <summary>
-        /// Sorts the given map with the given compare function
+        /// Sorts the given map with the given compare function.
         /// </summary>
         /// <param name="pairs">Map elements to be sorted</param>
         /// <param name="compare">Function to compare two elements</param>
@@ -69,7 +69,7 @@ namespace Tonga.Map
         { }
 
         /// <summary>
-        /// Sorts the given map with the given key comparer
+        /// Sorts the given map with the given comparer for keys.
         /// </summary>
         /// <param name="pairs">Map elements to be sorted</param>
         /// <param name="cmp">Comparer comparing keys</param>
@@ -83,7 +83,7 @@ namespace Tonga.Map
         { }
 
         /// <summary>
-        /// Sorts the given map with the given comparer
+        /// Sorts the given map with the given comparer.
         /// </summary>
         /// <param name="pairs">Map elements to be sorted</param>
         /// <param name="cmp">Comparer comparing elements</param>
@@ -102,7 +102,7 @@ namespace Tonga.Map
         { }
 
         /// <summary>
-        /// Sorts the given map with the given comparer
+        /// Sorts the given map with the given comparer.
         /// </summary>
         /// <param name="map">Map to be sorted</param>
         /// <param name="cmp">Comparer comparing keys</param>
@@ -118,7 +118,7 @@ namespace Tonga.Map
     }
 
     /// <summary>
-    /// Simple Comparer comparing two elements
+    /// Simple comparer for two elements.
     /// </summary>
     /// <typeparam name="T">Type of the elements</typeparam>
     internal sealed class SimpleComparer<T>(Func<T, T, int> compare) : IComparer<T>
@@ -127,7 +127,7 @@ namespace Tonga.Map
     }
 
     /// <summary>
-    /// Comparer comparing two KeyValuePairs by key
+    /// Comparer for two key-value pairs that compares their keys.
     /// </summary>
     /// <typeparam name="Key">Key Type</typeparam>
     /// <typeparam name="Value">Value Type</typeparam>
@@ -138,19 +138,19 @@ namespace Tonga.Map
     }
 
     /// <summary>
-    /// Sorts the given map with the given comparer
+    /// Sorts the given map with the given comparer.
     /// </summary>
     public static partial class MapSmarts
     {
         /// <summary>
-        /// Sorts the given map with the default comparator of the key
+        /// Sorts the given map with the default comparer of the key.
         /// </summary>
         /// <param name="map">Map to be sorted</param>
         public static IMap<Key, Value> AsSorted<Key, Value>(this IMap<Key, Value> map)
             => new Sorted<Key, Value>(map);
 
         /// <summary>
-        /// Sorts the given map with the given compare function
+        /// Sorts the given map with the given compare function.
         /// </summary>
         /// <param name="dict">Map to be sorted</param>
         /// <param name="compare">Function to compare two keys</param>
@@ -158,14 +158,14 @@ namespace Tonga.Map
             => new Sorted<Key, Value>(dict, compare);
 
         /// <summary>
-        /// Sorts the given map with the default comparator of the key
+        /// Sorts the given map with the default comparer of the key.
         /// </summary>
         /// <param name="pairs">Map elements to be sorted</param>
         public static IMap<Key, Value> AsSorted<Key, Value>(this IEnumerable<IPair<Key, Value>> pairs)
             => new Sorted<Key, Value>(pairs);
 
         /// <summary>
-        /// Sorts the given map with the given comparer
+        /// Sorts the given map with the given comparer.
         /// </summary>
         /// <param name="map">Map to be sorted</param>
         /// <param name="cmp">Comparer comparing keys</param>

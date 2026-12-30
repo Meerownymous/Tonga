@@ -13,34 +13,34 @@ public sealed class DateAsText(Func<DateTime> date, Func<string> format, IFormat
         () => date().ToString(format(), provider);
 
     /// <summary>
-    /// Current Datetime as ISO
+    /// The current date and time in ISO format.
     /// </summary>
     public DateAsText() : this(() => DateTime.Now)
     { }
 
     /// <summary>
-    /// A date formatted as ISO
+    /// A date in ISO format.
     /// </summary>
     /// <param name="date"></param>
     public DateAsText(Func<DateTime> date) : this(date, () => "o", CultureInfo.CurrentCulture)
     { }
 
     /// <summary>
-    /// A date formatted as ISO
+    /// A date in ISO format.
     /// </summary>
     /// <param name="date"></param>
     public DateAsText(DateTime date) : this(() => date, () => "o", CultureInfo.CurrentCulture)
     { }
 
     /// <summary>
-    /// A date formatted as ISO
+    /// A date in ISO format.
     /// </summary>
     /// <param name="date"></param>
     public DateAsText(IScalar<DateTime> date) : this(date.Value, () => "o", CultureInfo.CurrentCulture)
     { }
 
     /// <summary>
-    /// A date formatted by using a format-string and <see cref="CultureInfo.CurrentCulture"/>
+    /// A date formatted with a format string and <see cref="CultureInfo.CurrentCulture"/>.
     /// </summary>
     /// <param name="date">a date</param>
     /// <param name="format">a format pattern</param>
@@ -52,7 +52,7 @@ public sealed class DateAsText(Func<DateTime> date, Func<string> format, IFormat
     { }
 
     /// <summary>
-    /// A date formatted by using a format-string and <see cref="CultureInfo.CurrentCulture"/>
+    /// A date formatted with a format string and <see cref="CultureInfo.CurrentCulture"/>.
     /// </summary>
     /// <param name="date">a date</param>
     /// <param name="format">a format pattern</param>
@@ -64,7 +64,7 @@ public sealed class DateAsText(Func<DateTime> date, Func<string> format, IFormat
     { }
 
     /// <summary>
-    /// A date formatted by using a format-string and <see cref="CultureInfo.CurrentCulture"/>
+    /// A date formatted with a format string and <see cref="CultureInfo.CurrentCulture"/>.
     /// </summary>
     /// <param name="date">a date</param>
     /// <param name="format">a format pattern</param>
@@ -76,7 +76,7 @@ public sealed class DateAsText(Func<DateTime> date, Func<string> format, IFormat
     { }
 
     /// <summary>
-    /// A date formatted by using a format-string and <see cref="CultureInfo.CurrentCulture"/>
+    /// A date formatted with a format string and <see cref="CultureInfo.CurrentCulture"/>.
     /// </summary>
     /// <param name="date">a date</param>
     /// <param name="format">a format pattern</param>

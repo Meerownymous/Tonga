@@ -5,7 +5,7 @@ using System.Collections.Generic;
 namespace Tonga.List;
 
 /// <summary>
-/// List which only advances to the necessary item but remembers it once it has seen it once.
+/// List which only reads as far as needed and remembers the items it has already read.
 /// </summary>
 public class Sticky<T>(Func<IEnumerator<T>> enumerator) : IList<T>
 {
@@ -13,8 +13,7 @@ public class Sticky<T>(Func<IEnumerator<T>> enumerator) : IList<T>
     private readonly List<T> memory = new();
 
     /// <summary>
-    /// List which only advances to the necessary item but remembers it once it has ssen it once.
-    /// smart constructor.
+    /// List which only reads as far as needed and remembers the items it has already read. Smart constructor.
     /// </summary>
     public Sticky(IEnumerable<T> enumerable) : this(enumerable.GetEnumerator)
     {
@@ -131,7 +130,7 @@ public class Sticky<T>(Func<IEnumerator<T>> enumerator) : IList<T>
 public static partial class ListSmarts
 {
     /// <summary>
-    /// List which only advances to the necessary item but remembers it once it has ssen it once.
+    /// List which only reads as far as needed and remembers items it has already read.
     /// </summary>
     public static IList<T> AsSticky<T>(this IList<T> origin) => new Sticky<T>(origin);
 }

@@ -8,8 +8,8 @@ using Tonga.Enumerable;
 namespace Tonga.Text;
 
 /// <summary>
-/// A <see cref="IText"/> formatted with arguments.
-/// Use C# formatting syntax: new FormattedText("{0} is {1}", "OOP", "great").AsString() will be "OOP is great"
+/// An <see cref="IText"/> formatted with arguments. Uses C# formatting syntax: new FormattedText("{0} is {1}", "OOP",
+/// "great").AsString() will be "OOP is great"
 /// </summary>
 public sealed class Formatted(
     IText ptn,
@@ -20,7 +20,7 @@ public sealed class Formatted(
 )
 {
     /// <summary>
-    /// A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern to put arguments in</param>
     /// <param name="arguments">arguments to apply</param>
@@ -29,7 +29,7 @@ public sealed class Formatted(
     { }
 
     /// <summary>
-    /// A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern to put arguments in</param>
     /// <param name="arguments">arguments to apply</param>
@@ -41,7 +41,7 @@ public sealed class Formatted(
     { }
 
     /// <summary>
-    /// A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern</param>
     /// <param name="local">CultureInfo</param>
@@ -52,7 +52,7 @@ public sealed class Formatted(
     { }
 
     /// <summary>
-    /// A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern to put arguments in</param>
     /// <param name="locale">a specific culture</param>
@@ -62,7 +62,7 @@ public sealed class Formatted(
     { }
 
     /// <summary>
-    ///  A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern to put arguments in</param>
     /// <param name="arguments">arguments as <see cref="IText"/> to apply</param>
@@ -82,7 +82,7 @@ public sealed class Formatted(
     { }
 
     /// <summary>
-    ///  A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern to put arguments in</param>
     /// <param name="locale">a specific culture</param>
@@ -99,7 +99,7 @@ public sealed class Formatted(
 public static partial class TextSmarts
 {
     /// <summary>
-    /// A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern to put arguments in</param>
     /// <param name="arguments">arguments to apply</param>
@@ -107,7 +107,7 @@ public static partial class TextSmarts
         new(ptn, arguments);
 
     /// <summary>
-    /// A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern to put arguments in</param>
     /// <param name="arguments">arguments to apply</param>
@@ -115,7 +115,7 @@ public static partial class TextSmarts
         new(ptn, arguments);
 
     /// <summary>
-    /// A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern</param>
     /// <param name="local">CultureInfo</param>
@@ -124,7 +124,7 @@ public static partial class TextSmarts
         new(ptn, local, arguments);
 
     /// <summary>
-    /// A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern to put arguments in</param>
     /// <param name="locale">a specific culture</param>
@@ -133,7 +133,7 @@ public static partial class TextSmarts
         new(ptn, locale, arguments);
 
     /// <summary>
-    ///  A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern to put arguments in</param>
     /// <param name="locale">a specific culture</param>
@@ -142,7 +142,7 @@ public static partial class TextSmarts
         new(ptn, locale, arguments);
 
     /// <summary>
-    /// A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern to put arguments in</param>
     /// <param name="locale">a specific culture</param>
@@ -151,7 +151,7 @@ public static partial class TextSmarts
         new(ptn, locale, arguments);
 
     /// <summary>
-    /// A <see cref="IText"/> formatted with arguments.
+    /// An <see cref="IText"/> formatted with arguments.
     /// </summary>
     /// <param name="ptn">pattern to put arguments in</param>
     /// <param name="locale">a specific culture</param>

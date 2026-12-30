@@ -3,7 +3,7 @@
 namespace Tonga.Text;
 
 /// <summary>
-/// A <see cref="IText"/> as lowercase.
+/// An <see cref="IText"/> as lowercase.
 /// </summary>
 public sealed class Lower(IText text) : TextEnvelope(
     () => text.Str().ToLower()

@@ -7,7 +7,7 @@ using Tonga.Number;
 namespace Tonga.IO;
 
 /// <summary>
-/// Input showing only last N bytes of the stream.
+/// Input that only shows the last N bytes of the stream.
 /// </summary>
 public sealed class Tail(IConduit origin, int howMuch, int max = 16384) : IConduit, IDisposable
 {

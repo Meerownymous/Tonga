@@ -9,7 +9,7 @@ using Tonga.Scalar;
 namespace Tonga.Collection;
 
 /// <summary>
-/// Envelope for Collections. It enables ICollection classes from .Net to accept scalars.
+/// Envelope for collections. It lets ICollection classes from .NET accept scalars.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public abstract class CollectionEnvelope<T>(Func<ICollection<T>> origin) : ICollection<T>
@@ -48,14 +48,14 @@ public abstract class CollectionEnvelope<T>(Func<ICollection<T>> origin) : IColl
     public bool Contains(T item) => origin().Contains(item);
 
     /// <summary>
-    /// Copies items from given index to target array
+    /// Copies the items to the target array, starting at the given index.
     /// </summary>
     /// <param name="array">Target array</param>
     /// <param name="arrayIndex">Index to start</param>
     public void CopyTo(T[] array, int arrayIndex) => origin().CopyTo(array, arrayIndex);
 
     /// <summary>
-    /// A enumerator to iterate through the items.
+    /// An enumerator to iterate through the items.
     /// </summary>
     /// <returns></returns>
     public IEnumerator<T> GetEnumerator() => origin().GetEnumerator();
@@ -68,7 +68,7 @@ public abstract class CollectionEnvelope<T>(Func<ICollection<T>> origin) : IColl
     public bool Remove(T item) => throw this.readonlyError;
 
     /// <summary>
-    /// Get the enumerator to iterate through the items
+    /// Get the enumerator to iterate through the items.
     /// </summary>
     /// <returns></returns>
     IEnumerator IEnumerable.GetEnumerator() => this.GetEnumerator();

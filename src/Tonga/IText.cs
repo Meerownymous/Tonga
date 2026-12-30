@@ -10,7 +10,7 @@ namespace Tonga;
 public interface IText
 {
     /// <summary>
-    /// Get content as a string.
+    /// Get the content as a string.
     /// </summary>
     /// <returns>the content as a string</returns>
     String Str();

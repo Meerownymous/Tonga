@@ -11,7 +11,7 @@ public sealed class EndsWith(IText text, IText tail) : FactEnvelope(
 )
 {
     /// <summary>
-    /// Checks if a <see cref="IText"/> ends with a given <see cref="string"/>
+    /// Checks if an <see cref="IText"/> ends with a given <see cref="string"/>
     /// </summary>
     /// <param name="text">Text to test</param>
     /// <param name="tail">Ending content to use in the test</param>

@@ -4,26 +4,26 @@ using Tonga.Fact;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Tells if an enumerable source has any elements.
+/// Tells if an enumerable is empty. Reads at most one item.
 /// </summary>
 public sealed class IsEmpty<T> : FactEnvelope
 {
     /// <summary>
-    /// Tells if an enumerable source has any elements.
+    /// Tells if an enumerable is empty.
     /// </summary>
     public IsEmpty(IEnumerable<T> origin) : base(
         new AsFact(() =>
         {
             using var e = origin.GetEnumerator();
-            return e.MoveNext();
+            return !e.MoveNext();
         })
     ){ }
 
     /// <summary>
-    /// Tells if an enumerable source has any elements.
+    /// Tells if an array is empty.
     /// </summary>
     public IsEmpty(params T[] origin) : base(
-        new AsFact(origin.Length > 0)
+        new AsFact(origin.Length == 0)
     )
     { }
 }

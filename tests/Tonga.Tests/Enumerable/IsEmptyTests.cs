@@ -9,7 +9,7 @@ public sealed class IsEmptyTests
     public void KnowsTrue()
     {
         Assert.True(
-            1.AsSingle()
+            new Empty<int>()
                 .IsEmpty()
                 .IsTrue()
         );
@@ -19,9 +19,24 @@ public sealed class IsEmptyTests
     public void KnowsFalse()
     {
         Assert.False(
-            new Empty<int>()
+            1.AsSingle()
                 .IsEmpty()
                 .IsTrue()
         );
     }
+
+    [Fact]
+    public void KnowsEmptyArray() =>
+        Assert.True(
+            new IsEmpty<int>()
+                .IsTrue()
+        );
+
+    [Fact]
+    public void KnowsFilledArray() =>
+        Assert.False(
+            new[] { 1, 2 }
+                .IsEmpty()
+                .IsTrue()
+        );
 }

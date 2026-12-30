@@ -67,10 +67,6 @@ public sealed class FactTests
     public async Task HasMoreThanKnowsFalse() =>
         Assert.False(await (1, 2, 3).AsAsyncEnumerable().HasMoreThan(3).IsTrue());
 
-    /// <remarks>
-    /// The sync <see cref="Tonga.Enumerable.IsEmpty{T}"/> answers the opposite: it is true when the
-    /// source has items. The async branch answers what the name says.
-    /// </remarks>
     [Fact]
     public async Task IsEmptyKnowsEmpty() =>
         Assert.True(await new Empty<int>().IsEmpty().IsTrue());

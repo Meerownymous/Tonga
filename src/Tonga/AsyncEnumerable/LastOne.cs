@@ -22,7 +22,7 @@ public sealed class LastOne<T> : AsyncScalarEnvelope<T>
     { }
 
     /// <summary>
-    /// Last element in an <see cref="IAsyncEnumerable{T}"/> with a given exception thrown on fallback.
+    /// Last element in an <see cref="IAsyncEnumerable{T}"/>. Throws the given exception if that fails.
     /// </summary>
     public LastOne(IAsyncEnumerable<T> source, Exception ex) : this(source, (_, _) => throw ex)
     { }
@@ -50,7 +50,7 @@ public static partial class AsyncEnumerableSmarts
     public static IAsyncScalar<T> LastOne<T>(this IAsyncEnumerable<T> source) => new LastOne<T>(source);
 
     /// <summary>
-    /// Last element in an <see cref="IAsyncEnumerable{T}"/> with a given exception thrown on fallback.
+    /// Last element in an <see cref="IAsyncEnumerable{T}"/>. Throws the given exception if that fails.
     /// </summary>
     public static IAsyncScalar<T> LastOne<T>(this IAsyncEnumerable<T> source, Exception ex) =>
         new LastOne<T>(source, ex);

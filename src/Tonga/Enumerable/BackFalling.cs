@@ -4,12 +4,12 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Delivers contents from a fallback source in case the original source is empty.
+/// Async enumerable that uses a fallback source if the original source is empty.
 /// </summary>
 public sealed class BackFalling<T>(IEnumerable<T> origin, IEnumerable<T> fallback) : IEnumerable<T>
 {
     /// <summary>
-    /// Delivers contents from a fallback source in case the original source is empty.
+    /// Async enumerable that uses a fallback source if the original source is empty.
     /// </summary>
     public BackFalling(IEnumerable<T> origin, params T[] fallback) : this(
         origin, new AsEnumerable<T>(fallback)

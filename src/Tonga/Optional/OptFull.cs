@@ -4,7 +4,7 @@ using System;
 namespace Tonga.Optional;
 
 /// <summary>
-///     An optional that is filled with a vslue.
+/// An optional that is filled with a value.
 /// </summary>
 public sealed class OptFull<TValue>(Func<TValue> value) : IOptional<TValue>
 {

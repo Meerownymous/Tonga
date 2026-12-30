@@ -1,7 +1,7 @@
 namespace Tonga.Tap;
 
 /// <summary>
-/// Ternary pipe yielding based on a condition.
+/// Pipe whose output depends on a condition.
 /// </summary>
 public sealed class Conditional(
     System.Func<bool> condition,
@@ -16,7 +16,7 @@ public sealed class Conditional(
 })
 {
     /// <summary>
-    /// Ternary pipe yielding based on a condition.
+    /// Pipe whose output depends on a condition.
     /// </summary>
     public Conditional(
         IFact condition,
@@ -30,7 +30,7 @@ public sealed class Conditional(
     { }
 
     /// <summary>
-    /// Ternary pipe yielding based on a condition.
+    /// Pipe whose output depends on a condition.
     /// </summary>
     public Conditional(
         IFact condition,
@@ -44,7 +44,7 @@ public sealed class Conditional(
     { }
 
     /// <summary>
-    /// Ternary pipe yielding based on a condition.
+    /// Pipe whose output depends on a condition.
     /// </summary>
     public Conditional(
         System.Func<bool> condition,

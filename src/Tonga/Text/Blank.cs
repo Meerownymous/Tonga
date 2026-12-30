@@ -1,6 +1,6 @@
 namespace Tonga.Text;
 
 /// <summary>
-/// Space.
+/// A single space.
 /// </summary>
 public sealed class Blank() : TextEnvelope(" ".AsText());

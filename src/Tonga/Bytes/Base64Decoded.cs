@@ -6,12 +6,12 @@ using System.Text;
 namespace Tonga.Bytes;
 
 /// <summary>
-/// Origin bytes decoded using the Base64 encoding scheme.
+/// Origin bytes, decoded with the Base64 encoding scheme.
 /// </summary>
 public sealed class Base64Decoded(IBytes bytes) : IBytes
 {
     /// <summary>
-    /// The
+    /// The bytes decoded from Base64.
     /// </summary>
     /// <returns></returns>
     public byte[] Raw()

@@ -8,13 +8,13 @@ namespace Tonga;
 public interface IFact
 {
     /// <summary>
-    /// Is fact true?
+    /// Is the fact true?
     /// </summary>
     /// <returns></returns>
     bool IsTrue();
 
     /// <summary>
-    /// Is fact true?
+    /// Is the fact true?
     /// </summary>
     /// <returns></returns>
     bool IsFalse();

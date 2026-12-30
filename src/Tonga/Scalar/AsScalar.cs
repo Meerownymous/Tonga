@@ -7,13 +7,13 @@ using Tonga.Enumerable;
 namespace Tonga.Scalar;
 
 /// <summary>
-/// A s<see cref="IScalar{T}"/> that will return the same value from a cache always.
+/// An <see cref="IScalar{T}"/> that calls the given function on every request.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public sealed class AsScalar<T>(Func<T> origin) : IScalar<T>
 {
     /// <summary>
-    /// A s<see cref="IScalar{T}"/> that will return the same value from a cache always.
+    /// An <see cref="IScalar{T}"/> with the given value.
     /// </summary>
     /// <param name="src">func to cache result from</param>
     public AsScalar(T src) : this(() => src)
@@ -30,26 +30,26 @@ public sealed class AsScalar<T>(Func<T> origin) : IScalar<T>
 public static partial class ScalarSmarts
 {
     /// <summary>
-    /// A s<see cref="IScalar{T}"/> that will return the same value from a cache always.
+    /// An <see cref="IScalar{T}"/> that calls the given function on every request.
     /// </summary>
     /// <param name="src">func to cache result from</param>
     public static IScalar<T> AsScalar<T>(this Func<T> src) => new AsScalar<T>(src);
 
     /// <summary>
-    /// A s<see cref="IScalar{T}"/> that will return the same value from a cache always.
+    /// An <see cref="IScalar{T}"/> with the given value.
     /// </summary>
     /// <param name="src">func to cache result from</param>
     public static IScalar<T> AsScalar<T>(this T src) => new AsScalar<T>(src);
 
     /// <summary>
-    /// A s<see cref="IScalar{T}"/> that will return the same value from a cache always.
+    /// An <see cref="IScalar{T}"/> with the given value.
     /// </summary>
     /// <param name="src">func to cache result from</param>
     public static IEnumerable<IScalar<T>> AsScalars<T>(this IEnumerable<T> src) =>
         src.AsMapped(item => item.AsScalar());
 
     /// <summary>
-    /// A s<see cref="IScalar{T}"/> that will return the same value from a cache always.
+    /// An <see cref="IScalar{T}"/> that calls the given function on every request.
     /// </summary>
     /// <param name="src">func to cache result from</param>
     public static IEnumerable<IScalar<T>> AsScalars<T>(this IEnumerable<Func<T>> src) =>

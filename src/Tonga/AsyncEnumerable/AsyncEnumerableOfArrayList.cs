@@ -5,7 +5,7 @@ using System.Threading;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// A <see cref="ArrayList"/> converted to IAsyncEnumerable&lt;object&gt;
+/// An <see cref="ArrayList"/> converted to IAsyncEnumerable&lt;object&gt;
 /// </summary>
 public sealed class AsyncEnumerableOfArrayList(ArrayList src) : IAsyncEnumerable<object>
 {
@@ -20,7 +20,7 @@ public sealed class AsyncEnumerableOfArrayList(ArrayList src) : IAsyncEnumerable
 }
 
 /// <summary>
-/// A <see cref="ArrayList"/> converted to IAsyncEnumerable&lt;T&gt;
+/// An <see cref="ArrayList"/> converted to IAsyncEnumerable&lt;T&gt;
 /// </summary>
 public sealed class ArrayListAsAsyncEnumerable<T>(ArrayList src) : IAsyncEnumerable<T>
 {

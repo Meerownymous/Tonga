@@ -25,33 +25,33 @@ public sealed class AsStream(Func<Stream> src) : Stream, IDisposable
     { }
 
     /// <summary>
-    /// A stream out of Bytes.
+    /// A stream out of bytes.
     /// </summary>
     /// <param name="bytes">a <see cref="IBytes"/> object which will be copied to memory</param>
     public AsStream(IBytes bytes) : this(Streamified(bytes.Raw))
     { }
 
     /// <summary>
-    /// A stream out of a Byte array.
+    /// A stream out of a byte array.
     /// </summary>
     /// <param name="bytes">a <see cref="byte"/> array</param>
     public AsStream(byte[] bytes) : this(Streamified(() => bytes))
     { }
 
     /// <summary>
-    /// A stream out of a Byte array.
+    /// A stream out of a byte array.
     /// </summary>
     public AsStream(char[] chars) : this(Streamified(() => chars, Encoding.UTF8))
     { }
 
     /// <summary>
-    /// A stream out of a Byte array.
+    /// A stream out of a byte array.
     /// </summary>
     public AsStream(char[] chars, Encoding encoding) : this(Streamified(() => chars, encoding))
     { }
 
     /// <summary>
-    /// A stream out of a Text.
+    /// A stream out of a text.
     /// </summary>
     /// <param name="text">some <see cref="IText"/></param>
     public AsStream(IText text) : this(text, Encoding.UTF8)
@@ -76,7 +76,7 @@ public sealed class AsStream(Func<Stream> src) : Stream, IDisposable
     { }
 
     /// <summary>
-    /// A stream out of a <see cref="IText"/> with <see cref="Encoding"/>.
+    /// A stream out of an <see cref="IText"/> with <see cref="Encoding"/>.
     /// </summary>
     /// <param name="text">some <see cref="IText"/></param>
     /// <param name="enc"><see cref="Encoding"/> of the text</param>
@@ -91,7 +91,7 @@ public sealed class AsStream(Func<Stream> src) : Stream, IDisposable
     { }
 
     /// <summary>
-    /// A readable stream out of a <see cref="IConduit"/>.
+    /// A readable stream out of an <see cref="IConduit"/>.
     /// </summary>
     public AsStream(IConduit source) : this(source.Stream)
     { }
@@ -162,24 +162,24 @@ public static partial class IOSmarts
     public static Stream AsStream(this Uri path) => new AsStream(path);
 
     /// <summary>
-    /// A stream out of Bytes.
+    /// A stream out of bytes.
     /// </summary>
     public static Stream AsStream(this IConduit conduit) => new AsStream(conduit);
 
     /// <summary>
-    /// A stream out of Bytes.
+    /// A stream out of bytes.
     /// </summary>
     /// <param name="bytes">a <see cref="IBytes"/> object which will be copied to memory</param>
     public static Stream AsStream(this IBytes bytes) => new AsStream(bytes);
 
     /// <summary>
-    /// A stream out of a Byte array.
+    /// A stream out of a byte array.
     /// </summary>
     /// <param name="bytes">a <see cref="byte"/> array</param>
     public static Stream AsStream(this byte[] bytes) => new AsStream(bytes);
 
     /// <summary>
-    /// A stream out of a Text.
+    /// A stream out of a text.
     /// </summary>
     /// <param name="text">some <see cref="IText"/></param>
     public static Stream AsStream(this IText text) => new AsStream(text);
@@ -198,7 +198,7 @@ public static partial class IOSmarts
     public static Stream AsStream(this String text, Encoding enc) => new AsStream(text, enc);
 
     /// <summary>
-    /// A stream out of a <see cref="IText"/> with <see cref="Encoding"/>.
+    /// A stream out of an <see cref="IText"/> with <see cref="Encoding"/>.
     /// </summary>
     /// <param name="text">some <see cref="IText"/></param>
     /// <param name="enc"><see cref="Encoding"/> of the text</param>

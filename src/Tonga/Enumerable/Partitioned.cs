@@ -6,7 +6,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable
 {
     /// <summary>
-    /// Enumerable partitioned by a given size.
+    /// Enumerable split into partitions of a given size.
     /// <para>Is a IEnumerable</para>
     /// </summary>
     public sealed class Partitioned<T>(int size, IEnumerable<T> items) : IEnumerable<IEnumerable<T>>
@@ -37,7 +37,7 @@ namespace Tonga.Enumerable
     public static partial class EnumerableSmarts
     {
         /// <summary>
-        /// Enumerable partitioned by a given size.
+        /// Enumerable split into partitions of a given size.
         /// </summary>
         public static IEnumerable<IEnumerable<T>> AsPartitioned<T>(this IEnumerable<T> items, int size) =>
             new Partitioned<T>(size, items);

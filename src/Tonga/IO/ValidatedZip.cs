@@ -8,7 +8,7 @@ using Tonga.Scalar;
 namespace Tonga.IO
 {
     /// <summary>
-    /// A validated Zip archive which is either a Pkzip or a Gzip (checked via lead bytes)
+    /// A zip archive that is checked to be PKZIP or GZIP, by its first bytes.
     /// </summary>
     public sealed class ValidatedZip(IConduit zip) : IConduit
     {

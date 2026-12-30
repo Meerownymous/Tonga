@@ -7,12 +7,12 @@ using Tonga.Bytes;
 namespace Tonga.IO;
 
 /// <summary>
-/// <see cref="IConduit"/> which will be copied to another conduit while reading.
+/// <see cref="IConduit"/> which is copied to another conduit while reading.
 /// </summary>
 public sealed class TeeOnRead(IConduit source, IConduit output) : IConduit
 {
     /// <summary>
-    /// <see cref="IConduit"/> out of a file <see cref="Uri"/> which will be copied to <see cref="IConduit"/> while reading.
+    /// <see cref="IConduit"/> out of a file <see cref="Uri"/> which is copied to <see cref="IConduit"/> while reading.
     /// </summary>
     public TeeOnRead(Uri input, Uri output) : this(
         new AsConduit(input),
@@ -21,7 +21,7 @@ public sealed class TeeOnRead(IConduit source, IConduit output) : IConduit
     { }
 
     /// <summary>
-    /// <see cref="IConduit"/> out of a <see cref="string"/> which will be copied to <see cref="IConduit"/> while reading.
+    /// <see cref="IConduit"/> out of a <see cref="string"/> which is copied to <see cref="IConduit"/> while reading.
     /// </summary>
     public TeeOnRead(String input, Uri file) : this(
         new AsConduit(input), new AsConduit(file)
@@ -29,7 +29,7 @@ public sealed class TeeOnRead(IConduit source, IConduit output) : IConduit
     { }
 
     /// <summary>
-    /// <see cref="IConduit"/> out of a <see cref="byte"/> array which will be copied to <see cref="IConduit"/> while reading.
+    /// <see cref="IConduit"/> out of a <see cref="byte"/> array which is copied to <see cref="IConduit"/> while reading.
     /// </summary>
     public TeeOnRead(byte[] input, Uri file) : this(
         new AsConduit(input), new AsConduit(file)
@@ -37,7 +37,7 @@ public sealed class TeeOnRead(IConduit source, IConduit output) : IConduit
     { }
 
     /// <summary>
-    /// <see cref="IConduit"/> out of a <see cref="string"/>  which will be copied to <see cref="IConduit"/> while reading.
+    /// <see cref="IConduit"/> out of a <see cref="string"/> which is copied to <see cref="IConduit"/> while reading.
     /// </summary>
     public TeeOnRead(String input, IConduit output) : this(
         new AsConduit(input),

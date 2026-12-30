@@ -8,16 +8,14 @@ using Tonga.Enumerable;
 namespace Tonga.IO;
 
 /// <summary>
-/// The files in a ZIP archive.
-/// Note: Extraction is sticky.
+/// The names of the files in a ZIP archive. The archive is read again on each enumeration.
 /// </summary>
 public sealed class ZipFiles : IEnumerable<string>
 {
     private readonly Func<IEnumerable<string>> files;
 
     /// <summary>
-    /// The files in a ZIP archive.
-    /// Note: Extraction is sticky.
+    /// The names of the files in a ZIP archive. The archive is read again on each enumeration.
     /// </summary>
     /// <param name="conduit"></param>
     /// <param name="leaveOpen"></param>

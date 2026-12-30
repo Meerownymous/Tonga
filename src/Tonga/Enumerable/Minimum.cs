@@ -8,7 +8,7 @@ using Tonga.Scalar;
 namespace Tonga.Enumerable
 {
     /// <summary>
-    /// Find the smallest item in a <see cref="IEnumerable{T}"/>
+    /// The smallest item in the given <see cref="IEnumerable{T}"/>.
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public sealed class Minimum<T>(IEnumerable<Func<T>> items) : ScalarEnvelope<T>(() =>
@@ -32,35 +32,35 @@ namespace Tonga.Enumerable
     }) where T : IComparable<T>
     {
         /// <summary>
-        /// Find the smallest item in a <see cref="IEnumerable{T}"/>
+        /// The smallest item in the given <see cref="IEnumerable{T}"/>.
         /// </summary>
         /// <param name="items">scalars of items to compare</param>
         public Minimum(params IScalar<T>[] items) : this(items.AsMapped(item => item.Value()))
         { }
 
         /// <summary>
-        /// Find the smallest item in a <see cref="IEnumerable{T}"/>
+        /// The smallest item in the given <see cref="IEnumerable{T}"/>.
         /// </summary>
         /// <param name="items">items to compare</param>
         public Minimum(IEnumerable<T> items) : this(items.AsMapped<T,Func<T>>(item => () => item))
         { }
 
         /// <summary>
-        /// Find the smallest item in a <see cref="IEnumerable{T}"/>
+        /// The smallest item in the given <see cref="IEnumerable{T}"/>.
         /// </summary>
         /// <param name="items">items to compare</param>
         public Minimum(IEnumerable<IScalar<T>> items) : this(items.AsMapped(item => item.Value()))
         { }
 
         /// <summary>
-        /// Find the smallest item in the given items
+        /// The smallest of the given items.
         /// </summary>
         /// <param name="items">items to compare</param>
         public Minimum(params T[] items) : this(items.AsMapped<T,Func<T>>(item => () => item))
         { }
 
         /// <summary>
-        /// Find the smallest item in a <see cref="IEnumerable{T}"/>
+        /// The smallest item in the given <see cref="IEnumerable{T}"/>.
         /// </summary>
         /// <param name="items"><see cref="Func{TResult}"/> functions which retrieve items to compare</param>
         public Minimum(params Func<T>[] items) : this(items.AsEnumerable())
@@ -70,7 +70,7 @@ namespace Tonga.Enumerable
     public static partial class EnumerableSmarts
     {
         /// <summary>
-        /// Find the smallest item in a <see cref="IEnumerable{T}"/>
+        /// The smallest item in the given <see cref="IEnumerable{T}"/>.
         /// </summary>
         /// <param name="items"><see cref="Func{TResult}"/> functions which retrieve items to compare</param>
         public static IScalar<T> Minimum<T>(this Func<T>[] items)
@@ -78,7 +78,7 @@ namespace Tonga.Enumerable
             => new Minimum<T>(items);
 
         /// <summary>
-        /// Find the smallest item in a <see cref="IEnumerable{T}"/>
+        /// The smallest item in the given <see cref="IEnumerable{T}"/>.
         /// </summary>
         /// <param name="items">items to compare</param>
         public static IScalar<T> Minimum<T>(this IEnumerable<T> items)
@@ -86,7 +86,7 @@ namespace Tonga.Enumerable
             => new Minimum<T>(items);
 
         /// <summary>
-        /// Find the smallest item in the given items
+        /// The smallest of the given items.
         /// </summary>
         /// <param name="items">items to compare</param>
         public static IScalar<T> Minimum<T>(this T[] items)
@@ -94,7 +94,7 @@ namespace Tonga.Enumerable
             => new Minimum<T>(items);
 
         /// <summary>
-        /// Find the smallest item in the given scalars.
+        /// The smallest item in the given scalars.
         /// </summary>
         /// <param name="items">items to compare</param>
         public static IScalar<T> Minimum<T>(this IScalar<T>[] items)
@@ -102,7 +102,7 @@ namespace Tonga.Enumerable
             => new Minimum<T>(items);
 
         /// <summary>
-        /// Find the smallest item in a <see cref="IEnumerable{T}"/>
+        /// The smallest item in the given <see cref="IEnumerable{T}"/>.
         /// </summary>
         /// <param name="items">items to compare</param>
         public static IScalar<T> Minimum<T>(this IEnumerable<Func<T>> items)

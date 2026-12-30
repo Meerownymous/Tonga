@@ -5,8 +5,8 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable
 {
     /// <summary>
-    /// A filtered <see cref="IEnumerable{T}"/>.
-    /// Pass a filter function which will applied to all items, similar to List{T}.Where(...) in LinQ
+    /// A filtered <see cref="IEnumerable{T}"/>. The given filter function is applied to all items, similar to
+    /// List{T}.Where(...) in LINQ.
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public sealed class Filtered<T>(Func<T, Boolean> pass, IEnumerable<T> src) : IEnumerable<T>
@@ -15,7 +15,7 @@ namespace Tonga.Enumerable
             new AsEnumerable<T>(() => Produced(src, pass));
 
         /// <summary>
-        /// A filtered <see cref="IEnumerable{T}"/> which filters by the given condition <see cref="Func{In, Out}"/>.
+        /// An <see cref="IEnumerable{T}"/> filtered by the given condition <see cref="Func{In, Out}"/>.
         /// </summary>
         /// <param name="fnc">filter function</param>
         /// <param name="item1">first item to filter</param>
@@ -52,13 +52,13 @@ namespace Tonga.Enumerable
     public static partial class EnumerableSmarts
     {
         /// <summary>
-        /// A filtered <see cref="IEnumerable{T}"/> which filters by the given condition <see cref="Func{In, Out}"/>.
+        /// An <see cref="IEnumerable{T}"/> filtered by the given condition <see cref="Func{In, Out}"/>.
         /// </summary>
         public static IEnumerable<T> AsFiltered<T>(this T[] items, Func<T, Boolean> fnc) =>
             new Filtered<T>(fnc, items);
 
         /// <summary>
-        /// A filtered <see cref="IEnumerable{T}"/> which filters by the given condition <see cref="Func{In, Out}"/>.
+        /// An <see cref="IEnumerable{T}"/> filtered by the given condition <see cref="Func{In, Out}"/>.
         /// </summary>
         public static IEnumerable<T> AsFiltered<T>(this IEnumerable<T> src, Func<T, Boolean> fnc) =>
             new Filtered<T>(fnc, src);

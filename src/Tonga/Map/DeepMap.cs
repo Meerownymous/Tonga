@@ -5,7 +5,7 @@ using Tonga.Enumerable;
 namespace Tonga.Map;
 
 /// <summary>
-/// Maps a deeper level of a key to a value.
+/// Map that finds values by a deeper level of the key.
 /// </summary>
 public sealed class DeepMap<Surface, Deep, Value> : IMap<Surface, Value>
 {
@@ -14,7 +14,7 @@ public sealed class DeepMap<Surface, Deep, Value> : IMap<Surface, Value>
     private readonly IMap<Surface, Value> shallow;
 
     /// <summary>
-    /// Maps a deeper level of a key to a value.
+    /// Map that finds values by a deeper level of the key.
     /// </summary>
     public DeepMap(Func<Surface, Deep> digDown, IMap<Surface, Value> origin)
     {
@@ -37,12 +37,12 @@ public sealed class DeepMap<Surface, Deep, Value> : IMap<Surface, Value>
     }
 
     /// <summary>
-    /// Maps a deeper level of a key to a value.
+    /// Map that finds values by a deeper level of the key.
     /// </summary>
     public static partial class MapSmarts
     {
         /// <summary>
-        /// Maps a deeper level of a key to a value.
+        /// Map that finds values by a deeper level of the key.
         /// </summary>
         public static IMap<Surface, Value> AsDeepMap<Surface, Deep, Value>(
             Func<Surface, Deep> digDown, IMap<Surface, Value> origin

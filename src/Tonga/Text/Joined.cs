@@ -7,7 +7,7 @@ using Tonga.Enumerable;
 namespace Tonga.Text;
 
 /// <summary>
-/// A <see cref="IText"/> of texts joined together.
+/// Multiple texts joined together to one <see cref="IText"/>.
 /// </summary>
 public sealed class Joined(IText delimit, Func<IEnumerable<IText>> txts) : TextEnvelope(
     () =>
@@ -18,7 +18,7 @@ public sealed class Joined(IText delimit, Func<IEnumerable<IText>> txts) : TextE
 )
 {
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     /// <param name="delimit">delimiter</param>
     /// <param name="strs">texts to join</param>
@@ -29,7 +29,7 @@ public sealed class Joined(IText delimit, Func<IEnumerable<IText>> txts) : TextE
     { }
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     /// <param name="delimit">delimiter</param>
     /// <param name="strs">texts to join</param>
@@ -41,7 +41,7 @@ public sealed class Joined(IText delimit, Func<IEnumerable<IText>> txts) : TextE
     }
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     /// <param name="delimit">delimiter</param>
     /// <param name="txts">texts to join</param>
@@ -50,7 +50,7 @@ public sealed class Joined(IText delimit, Func<IEnumerable<IText>> txts) : TextE
     }
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     /// <param name="delimit">delimiter</param>
     /// <param name="txts">texts to join</param>
@@ -62,7 +62,7 @@ public sealed class Joined(IText delimit, Func<IEnumerable<IText>> txts) : TextE
     }
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     /// <param name="delimit">delimiter</param>
     /// <param name="txts">texts to join</param>
@@ -74,7 +74,7 @@ public sealed class Joined(IText delimit, Func<IEnumerable<IText>> txts) : TextE
     }
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     /// <param name="delimit">delimiter</param>
     /// <param name="txts">texts to join</param>
@@ -86,7 +86,7 @@ public sealed class Joined(IText delimit, Func<IEnumerable<IText>> txts) : TextE
     }
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     /// <param name="delimit">delimiter</param>
     /// <param name="txts">texts to join</param>
@@ -98,7 +98,7 @@ public sealed class Joined(IText delimit, Func<IEnumerable<IText>> txts) : TextE
     }
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     /// <param name="delimit">delimiter</param>
     /// <param name="txts">texts to join</param>
@@ -113,42 +113,42 @@ public sealed class Joined(IText delimit, Func<IEnumerable<IText>> txts) : TextE
 public static partial class TextSmarts
 {
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     public static Joined AsJoined(this IEnumerable<string> strs, string delimit) => new(delimit, strs);
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     public static Joined AsJoined(this string[] strs, String delimit) => new(delimit, strs);
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     public static Joined AsJoined(this IText[] txts, IText delimit) => new(delimit, txts);
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     public static Joined AsJoined(this IText[] txts, String delimit) => new(delimit, txts);
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     public static Joined AsJoined(this IEnumerable<IText> txts, String delimit) => new(delimit, txts);
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     public static Joined AsJoined(this Func<IEnumerable<IText>> txts, String delimit) => new(delimit, txts);
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     public static Joined AsJoined(this IScalar<IEnumerable<IText>> txts, IText delimit) => new(delimit, txts);
 
     /// <summary>
-    /// Joins texts together with the delimiter between them.
+    /// Joins texts together, with the delimiter between them.
     /// </summary>
     public static Joined AsJoined(this IEnumerable<IText> txts, IText delimit) => new(delimit, txts);
 }

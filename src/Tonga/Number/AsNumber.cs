@@ -13,7 +13,7 @@ namespace Tonga.Number;
 public sealed class AsNumber : NumberEnvelope
 {
     /// <summary>
-    /// A <see cref="IText"/> as a <see cref="INumber"/>
+    /// A <see cref="string"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="text">text to parse</param>
     /// <param name="blockSeperator">seperator for blocks, for example 1.000</param>
@@ -50,14 +50,14 @@ public sealed class AsNumber : NumberEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="int"/> as a <see cref="INumber"/>
+    /// A <see cref="string"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="str">The string</param>
     public AsNumber(string str) : this(str, CultureInfo.InvariantCulture)
     { }
 
     /// <summary>
-    /// A <see cref="string"/> as a <see cref="INumber"/>
+    /// A <see cref="string"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="str">The string</param>
     /// <param name="provider">a number format provider</param>
@@ -65,7 +65,7 @@ public sealed class AsNumber : NumberEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="string"/> as a <see cref="INumber"/>
+    /// A <see cref="string"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="str">The string</param>
     /// <param name="provider">a number format provider</param>
@@ -73,14 +73,14 @@ public sealed class AsNumber : NumberEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="int"/> as a <see cref="INumber"/>
+    /// An <see cref="IText"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="text">The text</param>
     public AsNumber(IText text) : this(text, CultureInfo.InvariantCulture)
     { }
 
     /// <summary>
-    /// A <see cref="IText"/> as a <see cref="INumber"/>
+    /// An <see cref="IText"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="text">The text</param>
     /// <param name="provider">a number format provider</param>
@@ -133,7 +133,7 @@ public sealed class AsNumber : NumberEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="int"/> as a <see cref="INumber"/>
+    /// An <see cref="int"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="integer">The integer</param>
     public AsNumber(int integer) : this(
@@ -145,7 +145,7 @@ public sealed class AsNumber : NumberEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="double"/> as a <see cref="INumber"/>
+    /// A <see cref="double"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="dbl">The double</param>
     public AsNumber(double dbl) : this(
@@ -157,7 +157,7 @@ public sealed class AsNumber : NumberEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="long"/> as a <see cref="INumber"/>
+    /// A <see cref="long"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="lng">The long</param>
     public AsNumber(long lng) : this(
@@ -169,7 +169,7 @@ public sealed class AsNumber : NumberEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="float"/> as a <see cref="INumber"/>
+    /// A <see cref="float"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="flt">The float</param>
     public AsNumber(float flt) : this(
@@ -181,7 +181,7 @@ public sealed class AsNumber : NumberEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="IText"/> as a <see cref="INumber"/>
+    /// An <see cref="IText"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="lng"></param>
     /// <param name="itg"></param>
@@ -196,7 +196,7 @@ public sealed class AsNumber : NumberEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="IText"/> as a <see cref="INumber"/>
+    /// An <see cref="IText"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="lng"></param>
     /// <param name="itg"></param>
@@ -209,7 +209,7 @@ public sealed class AsNumber : NumberEnvelope
 public static partial class NumberSmarts
 {
     /// <summary>
-    /// A <see cref="IText"/> as a <see cref="INumber"/>
+    /// A <see cref="string"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="text">text to parse</param>
     /// <param name="blockSeperator">seperator for blocks, for example 1.000</param>
@@ -218,13 +218,13 @@ public static partial class NumberSmarts
         new AsNumber(text, decimalSeperator, blockSeperator);
 
     /// <summary>
-    /// A <see cref="int"/> as a <see cref="INumber"/>
+    /// A <see cref="string"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="str">The string</param>
     public static INumber AsNumber(this string str) => new AsNumber(str);
 
     /// <summary>
-    /// A <see cref="string"/> as a <see cref="INumber"/>
+    /// A <see cref="string"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="str">The string</param>
     /// <param name="provider">a number format provider</param>
@@ -232,7 +232,7 @@ public static partial class NumberSmarts
         new AsNumber(str, provider);
 
     /// <summary>
-    /// A <see cref="string"/> as a <see cref="INumber"/>
+    /// A <see cref="string"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="str">The string</param>
     /// <param name="provider">a number format provider</param>
@@ -240,13 +240,13 @@ public static partial class NumberSmarts
         new AsNumber(str, provider);
 
     /// <summary>
-    /// A <see cref="int"/> as a <see cref="INumber"/>
+    /// An <see cref="IText"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="text">The text</param>
     public static INumber AsNumber(this IText text) => new AsNumber(text);
 
     /// <summary>
-    /// A <see cref="IText"/> as a <see cref="INumber"/>
+    /// An <see cref="IText"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="text">The text</param>
     /// <param name="provider">a number format provider</param>
@@ -254,31 +254,31 @@ public static partial class NumberSmarts
         new AsNumber(text, provider);
 
     /// <summary>
-    /// A <see cref="int"/> as a <see cref="INumber"/>
+    /// An <see cref="int"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="integer">The integer</param>
     public static INumber AsNumber(this int integer) => new AsNumber(integer);
 
     /// <summary>
-    /// A <see cref="double"/> as a <see cref="INumber"/>
+    /// A <see cref="double"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="dbl">The double</param>
     public static INumber AsNumber(this double dbl) => new AsNumber(dbl);
 
     /// <summary>
-    /// A <see cref="long"/> as a <see cref="INumber"/>
+    /// A <see cref="long"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="lng">The long</param>
     public static INumber AsNumber(long lng) => new AsNumber(lng);
 
     /// <summary>
-    /// A <see cref="float"/> as a <see cref="INumber"/>
+    /// A <see cref="float"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="flt">The float</param>
     public static INumber AsNumber(float flt) => new AsNumber(flt);
 
     /// <summary>
-    /// A <see cref="IText"/> as a <see cref="INumber"/>
+    /// An <see cref="IText"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="lng"></param>
     /// <param name="itg"></param>
@@ -292,7 +292,7 @@ public static partial class NumberSmarts
     ) => new AsNumber(lng, itg, flt, dbl);
 
     /// <summary>
-    /// A <see cref="IText"/> as a <see cref="INumber"/>
+    /// An <see cref="IText"/> as an <see cref="INumber"/>
     /// </summary>
     /// <param name="lng"></param>
     /// <param name="itg"></param>

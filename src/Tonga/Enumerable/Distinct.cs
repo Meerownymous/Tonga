@@ -5,7 +5,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Multiple enumerables merged together, so that every entry is unique.
+/// Multiple enumerables merged together, without duplicates.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public sealed class Distinct<T>(IEnumerable<IEnumerable<T>> enumerables, Func<T, T, bool> comparison) : IEnumerable<T>
@@ -19,7 +19,7 @@ public sealed class Distinct<T>(IEnumerable<IEnumerable<T>> enumerables, Func<T,
         ).AsEnumerable();
 
     /// <summary>
-    /// The distinct elements of one or multiple Enumerables.
+    /// The distinct elements of one or multiple enumerables.
     /// </summary>
     /// <param name="enumerables">enumerables to get distinct elements from</param>
     public Distinct(params IEnumerable<T>[] enumerables) : this(
@@ -28,7 +28,7 @@ public sealed class Distinct<T>(IEnumerable<IEnumerable<T>> enumerables, Func<T,
     { }
 
     /// <summary>
-    /// The distinct elements of one or multiple Enumerables.
+    /// The distinct elements of one or multiple enumerables.
     /// </summary>
     /// <param name="enumerables">enumerables to get distinct elements from</param>
     public Distinct(IEnumerable<IEnumerable<T>> enumerables) : this(
@@ -73,26 +73,26 @@ public sealed class Distinct<T>(IEnumerable<IEnumerable<T>> enumerables, Func<T,
 }
 
 /// <summary>
-/// Multiple enumerables merged together, so that every entry is unique.
+/// Multiple enumerables merged together, without duplicates.
 /// </summary>
 public static partial class EnumerableSmarts
 {
     /// <summary>
-    /// The distinct elements of one or multiple Enumerables.
+    /// The distinct elements of one or multiple enumerables.
     /// </summary>
     /// <param name="enumerable">enumerables to get distinct elements from</param>
     public static IEnumerable<T> AsDistinct<T>(this IEnumerable<T> enumerable) =>
         new Distinct<T>(enumerable);
 
     /// <summary>
-    /// The distinct elements of one or multiple Enumerables.
+    /// The distinct elements of one or multiple enumerables.
     /// </summary>
     /// <param name="enumerables">enumerables to get distinct elements from</param>
     public static IEnumerable<T> AsDistinct<T>(this IEnumerable<T>[] enumerables) =>
         new Distinct<T>(enumerables);
 
     /// <summary>
-    /// The distinct elements of one or multiple Enumerables.
+    /// The distinct elements of one or multiple enumerables.
     /// </summary>
     public static IEnumerable<T> AsDistinct<T>(this IEnumerable<T>[] enumerables, Func<T, T, bool> comparison) =>
         new Distinct<T>(enumerables, comparison);

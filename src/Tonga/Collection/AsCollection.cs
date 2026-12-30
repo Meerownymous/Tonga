@@ -10,7 +10,7 @@ using Tonga.Enumerable;
 namespace Tonga.Collection
 {
     /// <summary>
-    /// Collection out of other things.
+    /// A collection out of other things.
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public sealed class AsCollection<T>(Func<ICollection<T>> origin) : ICollection<T>

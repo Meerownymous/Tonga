@@ -32,14 +32,14 @@ public sealed class AsStreamWriter(Func<StreamWriter> tgt) : StreamWriter(new De
     { }
 
     /// <summary>
-    /// A <see cref="StreamWriter"/> to a <see cref="IConduit"/>.
+    /// A <see cref="StreamWriter"/> to an <see cref="IConduit"/>.
     /// </summary>
     /// <param name="output">the output</param>
     public AsStreamWriter(IConduit output) : this(output, Encoding.UTF8)
     { }
 
     /// <summary>
-    /// A <see cref="StreamWriter"/> to a <see cref="IConduit"/>.
+    /// A <see cref="StreamWriter"/> to an <see cref="IConduit"/>.
     /// </summary>
     /// <param name="output">the output</param>
     /// <param name="enc">encoding of the output</param>
@@ -48,7 +48,7 @@ public sealed class AsStreamWriter(Func<StreamWriter> tgt) : StreamWriter(new De
     { }
 
     /// <summary>
-    /// A <see cref="StreamWriter"/> to a <see cref="IConduit"/>.
+    /// A <see cref="StreamWriter"/> to an <see cref="IConduit"/>.
     /// </summary>
     /// <param name="output">the output</param>
     /// <param name="encoding">encoding of the output</param>

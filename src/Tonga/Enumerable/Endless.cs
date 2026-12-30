@@ -6,7 +6,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// A <see cref="IEnumerable{T}"/> that repeats one element infinitely.
+/// An <see cref="IEnumerable{T}"/> that repeats one element infinitely.
 /// </summary>
 /// <typeparam name="T">type of the elements</typeparam>
 public sealed class Endless<T>(T elm) : IEnumerable<T>

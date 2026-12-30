@@ -8,28 +8,28 @@ namespace Tonga.Number;
 public sealed class MinOf : NumberEnvelope
 {
     /// <summary>
-    /// The minimum of the source integers
+    /// The minimum of the given int values.
     /// </summary>
     /// <param name="src">integers to find max in</param>
     public MinOf(params int[] src) : this(ToDoubles(src))
     { }
 
     /// <summary>
-    /// The minimum of the source integers
+    /// The minimum of the given int values.
     /// </summary>
     /// <param name="src">integers to find max in</param>
     public MinOf(IEnumerable<int> src) : this(ToDoubles(src))
     { }
 
     /// <summary>
-    /// The minimum of the source integers
+    /// The minimum of the given int values.
     /// </summary>
     /// <param name="src">integers to find max in</param>
     public MinOf(params double[] src) : this((IEnumerable<double>)src)
     { }
 
     /// <summary>
-    /// The minimum of the source integers
+    /// The minimum of the given int values.
     /// </summary>
     /// <param name="src">integers to find max in</param>
     public MinOf(IEnumerable<double> src) : base(
@@ -77,28 +77,28 @@ public sealed class MinOf : NumberEnvelope
     { }
 
     /// <summary>
-    /// The minimum of the source integers
+    /// The minimum of the given int values.
     /// </summary>
     /// <param name="src">integers to find max in</param>
     public MinOf(params long[] src) : this(ToDoubles(src))
     { }
 
     /// <summary>
-    /// The minimum of the source integers
+    /// The minimum of the given int values.
     /// </summary>
     /// <param name="src">integers to find max in</param>
     public MinOf(IEnumerable<long> src) : this(ToDoubles(src))
     { }
 
     /// <summary>
-    /// The minimum of the source integers
+    /// The minimum of the given int values.
     /// </summary>
     /// <param name="src">integers to find max in</param>
     public MinOf(params float[] src) : this(ToDoubles(src))
     { }
 
     /// <summary>
-    /// The minimum of the source integers
+    /// The minimum of the given int values.
     /// </summary>
     /// <param name="src">integers to find max in</param>
     public MinOf(IEnumerable<float> src) : this(ToDoubles(src))

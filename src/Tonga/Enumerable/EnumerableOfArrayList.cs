@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable;
 
     /// <summary>
-    /// A <see cref="ArrayList"/> converted to IEnumerable&lt;object&gt;
+    /// An <see cref="ArrayList"/> converted to IEnumerable&lt;object&gt;
     /// </summary>
     public sealed class EnumerableOfArrayList(ArrayList src) : IEnumerable<object>
     {
@@ -20,7 +20,7 @@ namespace Tonga.Enumerable;
     }
 
     /// <summary>
-    /// A <see cref="ArrayList"/> converted to IEnumerable&lt;T&gt;
+    /// An <see cref="ArrayList"/> converted to IEnumerable&lt;T&gt;
     /// </summary>
     public sealed class ArrayListAsEnumerable<T>(ArrayList src) : IEnumerable<T>
     {

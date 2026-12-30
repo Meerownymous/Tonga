@@ -6,8 +6,7 @@ using Tonga.Fact;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// Tells if an async enumerable has at least the specified item count.
-/// Reads no more items than needed to decide.
+/// Tells if an async enumerable has at least the given number of items. Reads no more items than needed to decide.
 /// </summary>
 public sealed class HasAtLeast<T>(int amount, IAsyncEnumerable<T> source) : AsyncFactEnvelope(
     async cancellation =>
@@ -33,7 +32,7 @@ public sealed class HasAtLeast<T>(int amount, IAsyncEnumerable<T> source) : Asyn
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// Tells if an async enumerable has at least the specified item count.
+    /// Tells if an async enumerable has at least the given number of items.
     /// </summary>
     public static IAsyncFact HasAtLeast<T>(this IAsyncEnumerable<T> source, int amount) =>
         new HasAtLeast<T>(amount, source);

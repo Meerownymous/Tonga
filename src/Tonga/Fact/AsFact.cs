@@ -3,7 +3,7 @@ using System;
 namespace Tonga.Fact;
 
 /// <summary>
-/// Condition as fact.
+/// A condition as a fact.
 /// </summary>
 public sealed class AsFact(Func<bool> condition, Action ifTrue, Action ifFalse) : IFact
 {

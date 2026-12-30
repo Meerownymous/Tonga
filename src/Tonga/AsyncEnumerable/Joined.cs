@@ -16,7 +16,7 @@ public sealed class Joined<T>(IAsyncEnumerable<IAsyncEnumerable<T>> items) : IAs
     { }
 
     /// <summary>
-    /// Join a <see cref="IAsyncEnumerable{T}"/> with (multiple) single elements.
+    /// Joins an <see cref="IAsyncEnumerable{T}"/> with one or more single elements.
     /// </summary>
     public Joined(IAsyncEnumerable<T> lst, params T[] items) : this(
         lst, new AsAsyncEnumerable<T>(items)
@@ -30,7 +30,7 @@ public sealed class Joined<T>(IAsyncEnumerable<IAsyncEnumerable<T>> items) : IAs
     { }
 
     /// <summary>
-    /// Join a <see cref="IAsyncEnumerable{T}"/> behind a single leading element.
+    /// Joins an <see cref="IAsyncEnumerable{T}"/> behind a single leading element.
     /// </summary>
     public Joined(T first, IAsyncEnumerable<T> lst, params T[] items) : this(
         new AsAsyncEnumerable<T>(first),
@@ -40,7 +40,7 @@ public sealed class Joined<T>(IAsyncEnumerable<IAsyncEnumerable<T>> items) : IAs
     { }
 
     /// <summary>
-    /// Join a <see cref="IAsyncEnumerable{T}"/> behind two leading elements.
+    /// Joins an <see cref="IAsyncEnumerable{T}"/> behind two leading elements.
     /// </summary>
     public Joined(T first, T second, IAsyncEnumerable<T> lst, params T[] items) : this(
         new AsAsyncEnumerable<T>(first, second),
@@ -64,13 +64,13 @@ public sealed class Joined<T>(IAsyncEnumerable<IAsyncEnumerable<T>> items) : IAs
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// Join two <see cref="IAsyncEnumerable{T}"/>.
+    /// Joins two <see cref="IAsyncEnumerable{T}"/>.
     /// </summary>
     public static IAsyncEnumerable<T> AsJoined<T>(this IAsyncEnumerable<T> lst, IAsyncEnumerable<T> items) =>
         new Joined<T>(lst, items);
 
     /// <summary>
-    /// Join a <see cref="IAsyncEnumerable{T}"/> with (multiple) single elements.
+    /// Joins an <see cref="IAsyncEnumerable{T}"/> with one or more single elements.
     /// </summary>
     public static IAsyncEnumerable<T> AsJoined<T>(this IAsyncEnumerable<T> lst, params T[] items) =>
         new Joined<T>(lst, items);

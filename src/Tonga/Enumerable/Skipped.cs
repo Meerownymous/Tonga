@@ -6,7 +6,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// A <see cref="IEnumerable{Tests}"/> which skips a given count of items.
+/// An <see cref="IEnumerable{Tests}"/> which skips a given number of items.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public sealed class Skipped<T>(IEnumerable<T> enumerable, int skip) : IEnumerable<T>
@@ -28,12 +28,12 @@ public sealed class Skipped<T>(IEnumerable<T> enumerable, int skip) : IEnumerabl
 }
 
 /// <summary>
-/// A <see cref="IEnumerable{Tests}"/> which skips a given count of items.
+/// An <see cref="IEnumerable{Tests}"/> which skips a given number of items.
 /// </summary>
 public static partial class EnumerableSmarts
 {
     /// <summary>
-    /// A <see cref="IEnumerable{Tests}"/> which skips a given count of items.
+    /// An <see cref="IEnumerable{Tests}"/> which skips a given number of items.
     /// </summary>
     /// <param name="enumerable">enumerable to skip items in</param>
     /// <param name="skip">how many to skip</param>

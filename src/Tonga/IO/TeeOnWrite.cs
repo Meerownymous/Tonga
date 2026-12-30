@@ -6,12 +6,12 @@ using System.IO;
 namespace Tonga.IO
 {
     /// <summary>
-    /// A <see cref="IConduit"/> which will copy to another <see cref="IConduit"/> while writing.
+    /// An <see cref="IConduit"/> which copies to another <see cref="IConduit"/> while writing.
     /// </summary>
     public sealed class TeeOnWrite(IConduit target, IConduit copy) : IConduit, IDisposable
     {
         /// <summary>
-        /// A <see cref="IConduit"/> which will copy to another <see cref="IConduit"/> while writing.
+        /// An <see cref="IConduit"/> which copies to another <see cref="IConduit"/> while writing.
         /// </summary>
         /// <param name="tgt">the original target</param>
         /// <param name="cpy">the copy target</param>
@@ -19,7 +19,7 @@ namespace Tonga.IO
         { }
 
         /// <summary>
-        /// A <see cref="IConduit"/> which will copy to a file <see cref="Uri"/> while writing.
+        /// An <see cref="IConduit"/> which copies to a file <see cref="Uri"/> while writing.
         /// </summary>
         /// <param name="tgt">the original target</param>
         /// <param name="cpy">the copy target file <see cref="Uri"/></param>
@@ -27,7 +27,7 @@ namespace Tonga.IO
         { }
 
         /// <summary>
-        /// A <see cref="IConduit"/> which will copy to a <see cref="Stream"/> while writing.
+        /// An <see cref="IConduit"/> which copies to a <see cref="Stream"/> while writing.
         /// </summary>
         /// <param name="tgt">the original target</param>
         /// <param name="cpy">the copy target file <see cref="Uri"/></param>

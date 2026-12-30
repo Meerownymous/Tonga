@@ -89,8 +89,8 @@ public sealed class AsSyncTests
 public sealed class NamingTests
 {
     /// <remarks>
-    /// A source which is not async yet converts through an AsAsync smart. One which already is
-    /// carries no marker in the name.
+    /// A source which is not async yet is converted by an AsAsync smart. If it already is async, the name has no such
+    /// marker.
     /// </remarks>
     [Fact]
     public async Task NotYetAsyncSourcesConvertThroughAsAsync()

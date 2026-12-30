@@ -5,13 +5,12 @@ using System.Threading.Tasks;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// A <see cref="IAsyncEnumerable{T}"/> that starts from the beginning when ended.
-/// An empty source ends rather than cycling over nothing.
+/// An <see cref="IAsyncEnumerable{T}"/> that starts again from the beginning when it has ended. An empty source just ends.
 /// </summary>
 public sealed class Cycled<T>(IAsyncEnumerable<T> enumerable) : IAsyncEnumerable<T>
 {
     /// <summary>
-    /// The given items, starting over when ended.
+    /// The given items, starting again from the beginning when they have ended.
     /// </summary>
     public Cycled(params T[] items) : this(items.AsAsyncEnumerable())
     { }
@@ -45,7 +44,7 @@ public sealed class Cycled<T>(IAsyncEnumerable<T> enumerable) : IAsyncEnumerable
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> that starts from the beginning when ended.
+    /// An <see cref="IAsyncEnumerable{T}"/> that starts again from the beginning when it has ended.
     /// </summary>
     public static IAsyncEnumerable<T> AsCycled<T>(this IAsyncEnumerable<T> source) => new Cycled<T>(source);
 }

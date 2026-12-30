@@ -23,17 +23,17 @@ public interface IAsyncOptional<TValue>
     ValueTask<bool> Has(CancellationToken cancellation = default);
 
     /// <summary>
-    /// Act on the value when it is there.
+    /// Acts on the value if there is one.
     /// </summary>
     IAsyncOptional<TValue> IfHas(Func<TValue, CancellationToken, ValueTask> then);
 
     /// <summary>
-    /// Act when no value is there.
+    /// Acts if there is no value.
     /// </summary>
     IAsyncOptional<TValue> IfNot(Func<CancellationToken, ValueTask> then);
 
     /// <summary>
-    /// Access the value. Throws when there is none.
+    /// Access the value. Throws if there is none.
     /// </summary>
     ValueTask<TValue> Value(CancellationToken cancellation = default);
 }

@@ -4,13 +4,13 @@ using System.IO;
 namespace Tonga.Scalar
 {
     /// <summary>
-    /// Scalar that will raise error or return fallback if value is null.
+    /// Scalar that throws an exception or returns a fallback if the value is null.
     /// </summary>
     /// <typeparam name="T">type of return value</typeparam>
     public class NullRejecting<T> : ScalarEnvelope<T>
     {
         /// <summary>
-        /// A scalar with a fallback if value is null.
+        /// A scalar that throws if the value is null.
         /// </summary>
         /// <param name="origin">the original</param>
         public NullRejecting(T origin) : this(
@@ -19,7 +19,7 @@ namespace Tonga.Scalar
         { }
 
         /// <summary>
-        /// A scalar with a fallback if value is null.
+        /// A scalar that throws if the value is null.
         /// </summary>
         /// <param name="origin">the original</param>
         /// <param name="ex">error to raise if null</param>
@@ -30,7 +30,7 @@ namespace Tonga.Scalar
         { }
 
         /// <summary>
-        /// A scalar with a fallback if value is null.
+        /// A scalar with a fallback if the value is null.
         /// </summary>
         /// <param name="origin">the original</param>
         /// <param name="fallback">the fallback value</param>
@@ -41,7 +41,7 @@ namespace Tonga.Scalar
         { }
 
         /// <summary>
-        /// A scalar with a fallback if value is null.
+        /// A scalar with a fallback if the value is null.
         /// </summary>
         /// <param name="origin">the original scalar</param>
         /// <param name="fallback">the fallback value</param>
@@ -52,7 +52,7 @@ namespace Tonga.Scalar
         { }
 
         /// <summary>
-        /// A scalar with a fallback if value is null.
+        /// A scalar with a fallback if the value is null.
         /// </summary>
         /// <param name="origin">the original scalar</param>
         /// <param name="fallback">the fallback</param>
@@ -65,14 +65,14 @@ namespace Tonga.Scalar
     public static partial class ScalarSmarts
     {
         /// <summary>
-        /// A scalar with a fallback if value is null.
+        /// A scalar that throws if the value is null.
         /// </summary>
         /// <param name="origin">the original</param>
         public static IScalar<T> AsNullRejecting<T>(this T origin)
             => new NullRejecting<T>(origin);
 
         /// <summary>
-        /// A scalar with a fallback if value is null.
+        /// A scalar that throws if the value is null.
         /// </summary>
         /// <param name="origin">the original</param>
         /// <param name="ex">error to raise if null</param>
@@ -80,7 +80,7 @@ namespace Tonga.Scalar
             => new NullRejecting<T>(origin, ex);
 
         /// <summary>
-        /// A scalar with a fallback if value is null.
+        /// A scalar with a fallback if the value is null.
         /// </summary>
         /// <param name="origin">the original</param>
         /// <param name="fallback">the fallback value</param>
@@ -88,7 +88,7 @@ namespace Tonga.Scalar
             => new NullRejecting<T>(origin, fallback);
 
         /// <summary>
-        /// A scalar with a fallback if value is null.
+        /// A scalar with a fallback if the value is null.
         /// </summary>
         /// <param name="origin">the original scalar</param>
         /// <param name="fallback">the fallback value</param>
@@ -96,7 +96,7 @@ namespace Tonga.Scalar
             => new NullRejecting<T>(origin, fallback);
 
         /// <summary>
-        /// A scalar with a fallback if value is null.
+        /// A scalar with a fallback if the value is null.
         /// </summary>
         /// <param name="origin">the original scalar</param>
         /// <param name="fallback">the fallback</param>

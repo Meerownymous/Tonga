@@ -1,12 +1,12 @@
 namespace Tonga;
 
 /// <summary>
-/// Pipe that lets input travel through and returns output.
+/// Pipe that takes an input and returns an output.
 /// </summary>
 public interface IPipe<in TIn, out TOut>
 {
     /// <summary>
-    /// Yield output from input.
+    /// Returns the output for an input.
     /// </summary>
     TOut Yield(TIn input);
 }

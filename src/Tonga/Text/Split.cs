@@ -10,7 +10,7 @@ using Tonga.Enumerable;
 namespace Tonga.Text;
 
 /// <summary>
-/// A <see cref="IText"/> which has been splitted at the given string.
+/// An <see cref="IText"/> which is split at the matches of the given regular expression.
 /// </summary>
 public sealed class Split(IText text, IText rgx, bool remBlank = true) : EnumerableEnvelope<string>(
     () =>
@@ -28,7 +28,7 @@ public sealed class Split(IText text, IText rgx, bool remBlank = true) : Enumera
 )
 {
     /// <summary>
-    /// A <see cref="IText"/> which has been splitted at the given string.
+    /// An <see cref="IText"/> which is split at the matches of the given regular expression.
     /// </summary>
     /// <param name="text">text to split</param>
     /// <param name="rgx">regex to use for splitting</param>
@@ -41,7 +41,7 @@ public sealed class Split(IText text, IText rgx, bool remBlank = true) : Enumera
     { }
 
     /// <summary>
-    /// A <see cref="IText"/> which has been splitted at the given string.
+    /// An <see cref="IText"/> which is split at the matches of the given regular expression.
     /// </summary>
     /// <param name="text">text to split</param>
     /// <param name="rgx">regex to use for splitting</param>
@@ -53,7 +53,7 @@ public sealed class Split(IText text, IText rgx, bool remBlank = true) : Enumera
     { }
 
     /// <summary>
-    /// A <see cref="IText"/> which has been splitted at the given string.
+    /// An <see cref="IText"/> which is split at the matches of the given regular expression.
     /// </summary>
     /// <param name="text">text to split</param>
     /// <param name="rgx">regex to use for splitting</param>
@@ -72,7 +72,7 @@ public static partial class TextSmarts
         new Split(text, rgx, remBlank);
 
     /// <summary>
-    /// A <see cref="IText"/> which has been splitted at the given string.
+    /// An <see cref="IText"/> which is split at the matches of the given regular expression.
     /// </summary>
     /// <param name="text">text to split</param>
     /// <param name="rgx">regex to use for splitting</param>
@@ -81,7 +81,7 @@ public static partial class TextSmarts
         new Split(text, rgx, remBlank);
 
     /// <summary>
-    /// A <see cref="IText"/> which has been splitted at the given string.
+    /// An <see cref="IText"/> which is split at the matches of the given regular expression.
     /// </summary>
     /// <param name="text">text to split</param>
     /// <param name="rgx">regex to use for splitting</param>
@@ -90,7 +90,7 @@ public static partial class TextSmarts
         new Split(text, rgx, remBlank);
 
     /// <summary>
-    /// A <see cref="IText"/> which has been splitted at the given string.
+    /// An <see cref="IText"/> which is split at the matches of the given regular expression.
     /// </summary>
     /// <param name="text">text to split</param>
     /// <param name="rgx">regex to use for splitting</param>

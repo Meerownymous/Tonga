@@ -6,12 +6,12 @@ using System.Threading.Tasks;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// Items which do only exist in only one of the async enumerables.
+/// Items that exist in only one of the async enumerables.
 /// </summary>
 public class Divergency<T>(IEnumerable<IAsyncEnumerable<T>> sources, Func<T, bool> match) : IAsyncEnumerable<T>
 {
     /// <summary>
-    /// Items which do only exist in only one of the async enumerables.
+    /// Items that exist in only one of the async enumerables.
     /// </summary>
     public Divergency(params IAsyncEnumerable<T>[] sources) : this(sources, _ => true)
     { }
@@ -51,13 +51,13 @@ public class Divergency<T>(IEnumerable<IAsyncEnumerable<T>> sources, Func<T, boo
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// Items which do only exist in only one of the async enumerables.
+    /// Items that exist in only one of the async enumerables.
     /// </summary>
     public static IAsyncEnumerable<TItem> AsDivergency<TItem>(this IAsyncEnumerable<TItem>[] sources) =>
         new Divergency<TItem>(sources);
 
     /// <summary>
-    /// Items which do only exist in only one of the async enumerables.
+    /// Items that exist in only one of the async enumerables.
     /// </summary>
     public static IAsyncEnumerable<TItem> AsDivergency<TItem>(
         this IAsyncEnumerable<TItem>[] sources, Func<TItem, bool> match
@@ -65,13 +65,13 @@ public static partial class AsyncEnumerableSmarts
         new Divergency<TItem>(sources, match);
 
     /// <summary>
-    /// Items which do only exist in only one of the async enumerables.
+    /// Items that exist in only one of the async enumerables.
     /// </summary>
     public static IAsyncEnumerable<TItem> AsDivergency<TItem>(this IEnumerable<IAsyncEnumerable<TItem>> sources) =>
         new Divergency<TItem>(sources, _ => true);
 
     /// <summary>
-    /// Items which do only exist in only one of the async enumerables.
+    /// Items that exist in only one of the async enumerables.
     /// </summary>
     public static IAsyncEnumerable<TItem> AsDivergency<TItem>(
         this IEnumerable<IAsyncEnumerable<TItem>> sources, Func<TItem, bool> match

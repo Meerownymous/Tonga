@@ -5,8 +5,7 @@ using System.Threading.Tasks;
 namespace Tonga.Optional;
 
 /// <summary>
-/// An async optional which is filled with a value.
-/// The value is materialised when it is awaited, not when the optional is built.
+/// An async optional which is filled with a value. The value is only produced when you await it.
 /// </summary>
 public sealed class AsyncOptFull<TValue> : IAsyncOptional<TValue>
 {

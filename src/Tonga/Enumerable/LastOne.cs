@@ -6,13 +6,13 @@ using Tonga.Text;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Last element in a <see cref="IEnumerable{T}"/>
+/// Last element in an <see cref="IEnumerable{T}"/>
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public sealed class LastOne<T> : ScalarEnvelope<T>
 {
     /// <summary>
-    /// Last element in <see cref="IEnumerable{T}"/> with given Exception thrown on fallback
+    /// Last element in an <see cref="IEnumerable{T}"/>. Throws the given exception if that fails.
     /// </summary>
     /// <param name="source"></param>
     /// <param name="ex"></param>
@@ -23,7 +23,7 @@ public sealed class LastOne<T> : ScalarEnvelope<T>
     { }
 
     /// <summary>
-    /// Last element in a <see cref="IEnumerable{T}"/>.
+    /// Last element in an <see cref="IEnumerable{T}"/>.
     /// </summary>
     /// <param name="source">source enum</param>
     public LastOne(IEnumerable<T> source) : this(
@@ -38,7 +38,7 @@ public sealed class LastOne<T> : ScalarEnvelope<T>
     { }
 
     /// <summary>
-    /// Last element in a <see cref="IEnumerable{T}"/> with a fallback value.
+    /// Last element in an <see cref="IEnumerable{T}"/> with a fallback value.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="fallback">fallback func</param>
@@ -64,7 +64,7 @@ public sealed class LastOne<T> : ScalarEnvelope<T>
     public static partial class EnumerableSmarts
     {
         /// <summary>
-        /// Last element in <see cref="IEnumerable{T}"/> with given Exception thrown on fallback
+        /// Last element in an <see cref="IEnumerable{T}"/>. Throws the given exception if that fails.
         /// </summary>
         /// <param name="source"></param>
         /// <param name="ex"></param>
@@ -72,14 +72,14 @@ public sealed class LastOne<T> : ScalarEnvelope<T>
             => new LastOne<T>(source, ex);
 
         /// <summary>
-        /// Last element in a <see cref="IEnumerable{T}"/>.
+        /// Last element in an <see cref="IEnumerable{T}"/>.
         /// </summary>
         /// <param name="source">source enum</param>
         public static IScalar<T> LastOne<T>(this IEnumerable<T> source)
             => new LastOne<T>(source);
 
         /// <summary>
-        /// Last element in a <see cref="IEnumerable{T}"/> with a fallback value.
+        /// Last element in an <see cref="IEnumerable{T}"/> with a fallback value.
         /// </summary>
         /// <param name="source">source enum</param>
         /// <param name="fallback">fallback func</param>

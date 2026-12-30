@@ -5,12 +5,12 @@ using Tonga.Scalar;
 namespace Tonga.IO
 {
     /// <summary>
-    /// An output that compresses.
+    /// A conduit that compresses.
     /// </summary>
     public sealed class GZipCompressing(IConduit output, CompressionLevel level = CompressionLevel.Optimal) : IConduit
     {
         /// <summary>
-        /// A stream configured to decompressing.
+        /// A stream that is set up for compressing.
         /// </summary>
         public Stream Stream() => new GZipStream(output.Stream(), level, true);
     }

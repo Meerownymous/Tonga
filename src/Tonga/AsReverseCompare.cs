@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace Tonga;
 
 /// <summary>
-/// <see cref="Comparer{T}"/> that can compare reverse to help reversing lists.
+/// <see cref="Comparer{T}"/> that compares in reverse order, to help with reversing lists.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public sealed class AsReverseCompare<T>(Comparer<T> comparer) : Comparer<T>

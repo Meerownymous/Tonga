@@ -5,8 +5,8 @@ namespace Tonga.Scalar;
 /// <summary>
 /// An <see cref="IAsyncScalar{TValue}"/> as a plain <see cref="IScalar{Val}"/>.
 /// <para>
-/// <see cref="Value"/> blocks the calling thread until the source delivers. On a thread with a
-/// synchronization context that runs continuations on that same thread, this deadlocks.
+/// <see cref="Value"/> blocks the calling thread until the source delivers. This deadlocks if a synchronization context runs
+/// continuations on that same thread.
 /// </para>
 /// </summary>
 public sealed class AsSync<T>(IAsyncScalar<T> origin, CancellationToken cancellation) : IScalar<T>

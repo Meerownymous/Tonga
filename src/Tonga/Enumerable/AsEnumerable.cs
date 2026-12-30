@@ -5,14 +5,14 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable
 {
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> out of other objects.
+    /// An <see cref="IEnumerable{T}"/> out of other objects.
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public sealed class AsEnumerable<T>(Func<IEnumerator<T>> source) :
         IEnumerable<T>
     {
         /// <summary>
-        /// A <see cref="IEnumerable{T}"/> out of an array.
+        /// An <see cref="IEnumerable{T}"/> out of an array.
         /// </summary>
         /// <param name="items"></param>
         public AsEnumerable(params T[] items) : this(
@@ -21,14 +21,14 @@ namespace Tonga.Enumerable
         { }
 
         /// <summary>
-        /// A <see cref="IEnumerable{T}"/> out of a <see cref="IEnumerator{T}"/> returned by a <see cref="Func{T}"/>"/>.
+        /// An <see cref="IEnumerable{T}"/> out of an <see cref="IEnumerator{T}"/> returned by a <see cref="Func{T}"/>.
         /// </summary>
         /// <param name="origin">function which retrieves enumerator</param>
         public AsEnumerable(IEnumerable<T> origin) : this(origin.GetEnumerator)
         { }
 
         /// <summary>
-        /// A <see cref="IEnumerable{T}"/> out of a <see cref="IEnumerator{T}"/> returned by a <see cref="Func{T}"/>"/>.
+        /// An <see cref="IEnumerable{T}"/> out of an <see cref="IEnumerator{T}"/> returned by a <see cref="Func{T}"/>.
         /// </summary>
         /// <param name="origin">function which retrieves enumerator</param>
         public AsEnumerable(Func<IEnumerable<T>> origin) : this(
@@ -37,7 +37,7 @@ namespace Tonga.Enumerable
         { }
 
         /// <summary>
-        /// A <see cref="IEnumerable{T}"/> out of a <see cref="IEnumerator{T}"/> returned by a <see cref="Func{T}"/>"/>.
+        /// An <see cref="IEnumerable{T}"/> out of an <see cref="IEnumerator{T}"/> returned by a <see cref="Func{T}"/>.
         /// </summary>
         /// <param name="origin">function which retrieves enumerator</param>
         public AsEnumerable(IEnumerator<T> origin) : this(() => origin)

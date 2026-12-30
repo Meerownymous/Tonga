@@ -6,21 +6,19 @@ using Tonga.Scalar;
 namespace Tonga.Text
 {
     /// <summary>
-    /// A <see cref="IText"/> envelope.
-    /// The envelope can work in live or in sticky mode.
+    /// An envelope for <see cref="IText"/>.
     /// </summary>
     public abstract class TextEnvelope(Func<string> origin) : IText
     {
         /// <summary>
-        /// A <see cref="IText"/> envelope.
-        /// The envelope can work in live or in sticky mode.
+        /// An envelope for <see cref="IText"/>.
         /// </summary>
         /// <param name="origin">How to create the value</param>
         public TextEnvelope(IText origin) : this(origin.Str)
         { }
 
         /// <summary>
-        /// Gives the text as a string.
+        /// Get the text as a string.
         /// </summary>
         /// <returns></returns>
         public String Str() => origin();

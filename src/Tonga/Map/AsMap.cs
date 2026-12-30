@@ -6,7 +6,7 @@ using Tonga.Scalar;
 namespace Tonga.Map;
 
 /// <summary>
-/// A map from string to typed value.
+/// A map from keys to values.
 /// </summary>
 public sealed class AsMap<Key, Value> : IMap<Key, Value>
 {
@@ -14,7 +14,7 @@ public sealed class AsMap<Key, Value> : IMap<Key, Value>
     private readonly Lazy<IDictionary<Key, IPair<Key, Value>>> map;
 
     /// <summary>
-    /// A map from the given KeyValuePairs
+    /// A map from the given key-value pairs.
     /// </summary>
     public AsMap(params (Key key, Value value)[] pairs) : this(
         pairs.AsMapped(
@@ -24,7 +24,7 @@ public sealed class AsMap<Key, Value> : IMap<Key, Value>
     { }
 
     /// <summary>
-    /// A map from the given KeyValuePairs
+    /// A map from the given key-value pairs.
     /// </summary>
     public AsMap(IPair<Key, Value> item, params IPair<Key, Value>[] more) : this(
         more.AsEnumerable()
@@ -58,14 +58,14 @@ public sealed class AsMap<Key, Value> : IMap<Key, Value>
     { }
 
     /// <summary>
-    /// A map from the given dictionary.
+    /// A map from the given key-value pairs.
     /// </summary>
     /// <param name="pairs">map content</param>
     public AsMap(IEnumerable<IPair<Key, Value>> pairs) : this(() => pairs)
     { }
 
     /// <summary>
-    /// A map from the given dictionary.
+    /// A map from the given key-value pairs.
     /// </summary>
     /// <param name="pairs">map content</param>
     public AsMap(Func<IEnumerable<IPair<Key, Value>>> pairs)
@@ -142,14 +142,14 @@ public static partial class MapSmarts
         => new AsMap<Key, Value>(pair);
 
     /// <summary>
-    /// A map from the given key value pairs.
+    /// A map from the given key-value pairs.
     /// </summary>
     /// <param name="entries">enumerable of kvps</param>
     public static IMap<Key, Value> AsMap<Key, Value>(this IEnumerable<IPair<Key, Value>> entries)
         => new AsMap<Key, Value>(entries);
 
     /// <summary>
-    /// A map from the given key value pairs.
+    /// A map from the given key-value pairs.
     /// </summary>
     /// <param name="entries">enumerable of kvps</param>
     public static IMap<Key, Value> AsMap<Key, Value>(this Func<IEnumerable<IPair<Key, Value>>> entries)
@@ -384,9 +384,7 @@ public static partial class MapSmarts
         );
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// A map from the given key-value pairs.
     /// </summary>
     public static IMap<Key,Value> AsMap<Key,Value>(this
         (
@@ -396,9 +394,7 @@ public static partial class MapSmarts
     ) => new AsMap<Key,Value>(pairs.p1, pairs.p2);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// A map from the given key-value pairs.
     /// </summary>
     public static IMap<Key,Value> AsMap<Key,Value>(this
         (
@@ -409,9 +405,7 @@ public static partial class MapSmarts
     ) => new AsMap<Key,Value>(pairs.p1, pairs.p2, pairs.p3);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// A map from the given key-value pairs.
     /// </summary>
     public static IMap<Key,Value> AsMap<Key,Value>(this
         (
@@ -423,9 +417,7 @@ public static partial class MapSmarts
     ) => new AsMap<Key,Value>(pairs.p1, pairs.p2, pairs.p3, pairs.p4);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// A map from the given key-value pairs.
     /// </summary>
     public static IMap<Key,Value> AsMap<Key,Value>(this
         (
@@ -438,9 +430,7 @@ public static partial class MapSmarts
     ) => new AsMap<Key,Value>(pairs.p1, pairs.p2, pairs.p3, pairs.p4, pairs.p5);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// A map from the given key-value pairs.
     /// </summary>
     public static IMap<Key,Value> AsMap<Key,Value>(this
         (
@@ -454,9 +444,7 @@ public static partial class MapSmarts
     ) => new AsMap<Key,Value>(pairs.p1, pairs.p2, pairs.p3, pairs.p4, pairs.p5, pairs.p6);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// A map from the given key-value pairs.
     /// </summary>
     public static IMap<Key,Value> AsMap<Key,Value>(this
         (
@@ -471,9 +459,7 @@ public static partial class MapSmarts
     ) => new AsMap<Key,Value>(pairs.p1, pairs.p2, pairs.p3, pairs.p4, pairs.p5, pairs.p6 ,pairs.p7);
 
     /// <summary>
-    /// A map which matches a version.
-    /// It matches the version range, not the exact version.
-    /// This means if you have two pairs inside: 1.0 and 3.0, and your key is 2.0, the version 1.0 is matched.
+    /// A map from the given key-value pairs.
     /// </summary>
     public static IMap<Key,Value> AsMap<Key,Value>(this
         (

@@ -5,19 +5,19 @@ using System;
 namespace Tonga.Text;
 
 /// <summary>
-/// An <see cref="IText"/> without whitespaces / control characters or defined letters or a defined text on both sides.
+/// An <see cref="IText"/> without whitespace, control characters, given letters or a given text on both sides.
 /// </summary>
 public sealed class Trimmed : TextEnvelope
 {
     /// <summary>
-    /// A <see cref="string"/> trimmed (removed whitespaces) on both sides.
+    /// A <see cref="string"/> without whitespace on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     public Trimmed(string text) : this(text.AsText())
     { }
 
     /// <summary>
-    /// An <see cref="IText"/> trimmed (removed whitespaces) on both sides.
+    /// An <see cref="IText"/> without whitespace on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     public Trimmed(IText text) : this(
@@ -27,7 +27,7 @@ public sealed class Trimmed : TextEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="string"/> trimmed with a <see cref="char"/>[] on both sides.
+    /// A <see cref="string"/> without the characters of a <see cref="char"/>[] on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="trimText">text that trims the text</param>
@@ -35,7 +35,7 @@ public sealed class Trimmed : TextEnvelope
     { }
 
     /// <summary>
-    /// An <see cref="IText"/> trimmed with a <see cref="char"/>[] on both sides.
+    /// An <see cref="IText"/> without the characters of a <see cref="char"/>[] on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="trimText">text that trims the text</param>
@@ -43,7 +43,7 @@ public sealed class Trimmed : TextEnvelope
     { }
 
     /// <summary>
-    /// An <see cref="IText"/> trimmed with an IScalar&lt;<see cref="char"/>[]&gt; on both sides.
+    /// An <see cref="IText"/> without the characters that a function returns on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="trimText">text that trims the text</param>
@@ -53,7 +53,7 @@ public sealed class Trimmed : TextEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="string"/> from which a <see cref="string"/> is removed on both sides.
+    /// A <see cref="string"/> without a given <see cref="string"/> on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="removeText">text that is removed from the text</param>
@@ -61,7 +61,7 @@ public sealed class Trimmed : TextEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="string"/> from which an <see cref="IText"/> is removed on both sides.
+    /// A <see cref="string"/> without a given <see cref="IText"/> on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="removeText">text that is removed from the text</param>
@@ -69,7 +69,7 @@ public sealed class Trimmed : TextEnvelope
     { }
 
     /// <summary>
-    /// An <see cref="IText"/> from which a <see cref="string"/> is removed on both sides.
+    /// An <see cref="IText"/> without a given <see cref="string"/> on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="removeText">text that is removed from the text</param>
@@ -77,7 +77,7 @@ public sealed class Trimmed : TextEnvelope
     { }
 
     /// <summary>
-    /// An <see cref="IText"/> from which an IScalar&lt;<see cref="IText"/>&gt; is removed on both sides.
+    /// An <see cref="IText"/> without a given <see cref="IText"/> on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="ignoreCase">Trim by disregarding case.</param>
@@ -129,61 +129,61 @@ public sealed class Trimmed : TextEnvelope
 public static partial class TextSmarts
 {
     /// <summary>
-    /// A <see cref="string"/> trimmed (removed whitespaces) on both sides.
+    /// A <see cref="string"/> without whitespace on both sides.
     /// </summary>
     /// <param name="str">text to trim</param>
     public static IText AsTrimmed(this string str) => new Trimmed(str);
 
     /// <summary>
-    /// An <see cref="IText"/> trimmed (removed whitespaces) on both sides.
+    /// An <see cref="IText"/> without whitespace on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     public static IText AsTrimmed(this IText text) => new Trimmed(text);
 
     /// <summary>
-    /// A <see cref="string"/> trimmed with a <see cref="char"/>[] on both sides.
+    /// A <see cref="string"/> without the characters of a <see cref="char"/>[] on both sides.
     /// </summary>
     /// <param name="str">text to trim</param>
     /// <param name="trimText">text that trims the text</param>
     public static IText AsTrimmed(this string str, char[] trimText) => new Trimmed(str, trimText);
 
     /// <summary>
-    /// An <see cref="IText"/> trimmed with a <see cref="char"/>[] on both sides.
+    /// An <see cref="IText"/> without the characters of a <see cref="char"/>[] on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="trimText">text that trims the text</param>
     public static IText AsTrimmed(this IText text, char[] trimText) => new Trimmed(text, trimText);
 
     /// <summary>
-    /// An <see cref="IText"/> trimmed with an IScalar&lt;<see cref="char"/>[]&gt; on both sides.
+    /// An <see cref="IText"/> without the characters that a function returns on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="trimText">text that trims the text</param>
     public static IText AsTrimmed(this IText text, Func<char[]> trimText) => new Trimmed(text, trimText);
 
     /// <summary>
-    /// A <see cref="string"/> from which a <see cref="string"/> is removed on both sides.
+    /// A <see cref="string"/> without a given <see cref="string"/> on both sides.
     /// </summary>
     /// <param name="str">text to trim</param>
     /// <param name="removeText">text that is removed from the text</param>
     public static IText AsTrimmed(this string str, string removeText) => new Trimmed(str, removeText);
 
     /// <summary>
-    /// A <see cref="string"/> from which an <see cref="IText"/> is removed on both sides.
+    /// A <see cref="string"/> without a given <see cref="IText"/> on both sides.
     /// </summary>
     /// <param name="str">text to trim</param>
     /// <param name="removeText">text that is removed from the text</param>
     public static IText AsTrimmed(this string str, IText removeText) => new Trimmed(str, removeText);
 
     /// <summary>
-    /// An <see cref="IText"/> from which a <see cref="string"/> is removed on both sides.
+    /// An <see cref="IText"/> without a given <see cref="string"/> on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="removeText">text that is removed from the text</param>
     public static IText AsTrimmed(this IText text, string removeText) => new Trimmed(text, removeText.AsText());
 
     /// <summary>
-    /// An <see cref="IText"/> from which an IScalar&lt;<see cref="IText"/>&gt; is removed on both sides.
+    /// An <see cref="IText"/> without a given <see cref="IText"/> on both sides.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="ignoreCase">Trim by disregarding case.</param>

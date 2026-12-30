@@ -6,8 +6,7 @@ using System.Threading.Tasks;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// A filtered <see cref="IAsyncEnumerable{T}"/>.
-/// Pass a filter function which will be applied to all items.
+/// A filtered <see cref="IAsyncEnumerable{T}"/>. The given filter function is applied to all items.
 /// </summary>
 public sealed class Filtered<T>(Func<T, CancellationToken, ValueTask<bool>> pass, IAsyncEnumerable<T> src) :
     IAsyncEnumerable<T>

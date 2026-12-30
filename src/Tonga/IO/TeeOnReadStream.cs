@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace Tonga.IO;
 
 /// <summary>
-/// <see cref="Stream"/> that copies input to <see cref="IConduit"/> while reading.
+/// <see cref="Stream"/> that copies input to another stream while reading.
 /// </summary>
 public sealed class TeeOnReadStream(Stream src, Stream tgt) : Stream
 {

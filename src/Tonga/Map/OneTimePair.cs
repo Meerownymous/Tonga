@@ -3,8 +3,7 @@ using System;
 namespace Tonga.Map
 {
     /// <summary>
-    /// Pair that allows retrieving its value only one time.
-    /// Useful for testing of sticky objects.
+    /// Pair whose value can only be retrieved once. Useful for testing sticky objects.
     /// </summary>
     public sealed class OneTimePair<K, V> : IPair<K, V>
     {
@@ -12,8 +11,7 @@ namespace Tonga.Map
         private int accesses;
 
         /// <summary>
-        /// Pair that allows retrieving its value only one time.
-        /// Useful for testing of sticky objects.
+        /// Pair whose value can only be retrieved once. Useful for testing sticky objects.
         /// </summary>
         public OneTimePair(IPair<K, V> origin)
         {
@@ -41,15 +39,13 @@ namespace Tonga.Map
     public static partial class MapSmarts
     {
         /// <summary>
-        /// Pair that allows retrieving its value only one time.
-        /// Useful for testing of sticky objects.
+        /// Pair whose value can only be retrieved once. Useful for testing sticky objects.
         /// </summary>
         public static IPair<Key, Value> AsOneTimePair<Key, Value>(this IPair<Key, Value> origin) =>
             new OneTimePair<Key, Value>(origin);
 
         /// <summary>
-        /// Pair that allows retrieving its value only one time.
-        /// Useful for testing of sticky objects.
+        /// Pair whose value can only be retrieved once. Useful for testing sticky objects.
         /// </summary>
         public static IPair<Key, Value> AsOneTimePair<Key, Value>(this Key key, Func<Value> value) =>
             new OneTimePair<Key, Value>(new AsPair<Key, Value>(key, value));

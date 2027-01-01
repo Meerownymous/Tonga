@@ -10,7 +10,7 @@ namespace Tonga.IO;
 public sealed class Zip(string path) : IConduit
 {
     /// <summary>
-    /// The Zipped Files as a Stream
+    /// The zipped files as a stream.
     /// </summary>
     /// <returns></returns>
     public Stream Stream()

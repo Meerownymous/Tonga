@@ -17,7 +17,7 @@ public sealed class DirectoryContent : IEnumerable<string>
     private readonly Lazy<string> directoryPath;
 
     /// <summary>
-    /// include all files from sub directories
+    /// include all files from subdirectories
     /// </summary>
     private readonly Lazy<bool> recursive;
 
@@ -143,7 +143,7 @@ public sealed class DirectoryContent : IEnumerable<string>
     }
 
     /// <summary>
-    /// Enumerate directory and file paths as string.
+    /// Enumerates directory and file paths as strings.
     /// </summary>
     /// <returns></returns>
     public IEnumerator<string> GetEnumerator() =>

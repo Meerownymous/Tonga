@@ -3,7 +3,7 @@ using System;
 namespace Tonga.Tap;
 
 /// <summary>
-/// Tap that does something if condition is false.
+/// Tap that does something if the condition is false.
 /// </summary>
 public sealed class IfNo(Func<bool> condition, Action act) : TapEnvelope(
     new Conditional(condition, () => { }, act)

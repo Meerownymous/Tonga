@@ -1,12 +1,12 @@
 namespace Tonga;
 
 /// <summary>
-/// Input to be attached to a dictionary.
+/// Input that can be added to a dictionary.
 /// </summary>
 public interface IMapInput<Key, Value>
 {
     /// <summary>
-    /// Apply the input to a dictionary.
+    /// Adds the input to a dictionary.
     /// </summary>
     /// <param name="dict"></param>
     /// <returns>Updated dictionary</returns>

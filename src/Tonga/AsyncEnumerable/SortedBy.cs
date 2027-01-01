@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// A <see cref="IAsyncEnumerable{T}"/> sorted by a key extracted from each item.
+/// An <see cref="IAsyncEnumerable{T}"/> sorted by a key extracted from each item.
 /// </summary>
 public sealed class SortedBy<T, TKey>(
     Func<T, TKey> subjectExtraction,
@@ -15,13 +15,13 @@ public sealed class SortedBy<T, TKey>(
 ) : IAsyncEnumerable<T> where TKey : IComparable<TKey>
 {
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> sorted by a key, compared by default.
+    /// An <see cref="IAsyncEnumerable{T}"/> sorted by a key, with the default comparer.
     /// </summary>
     public SortedBy(Func<T, TKey> swap, IAsyncEnumerable<T> src) : this(swap, Comparer<TKey>.Default, src)
     { }
 
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> sorted by a key.
+    /// An <see cref="IAsyncEnumerable{T}"/> sorted by a key.
     /// </summary>
     public SortedBy(Func<T, TKey> swap, Comparison<TKey> compare, IAsyncEnumerable<T> src) : this(
         swap, Comparer<TKey>.Create(compare), src
@@ -46,14 +46,14 @@ public sealed class SortedBy<T, TKey>(
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> sorted by a key, compared by default.
+    /// An <see cref="IAsyncEnumerable{T}"/> sorted by a key, with the default comparer.
     /// </summary>
     public static IAsyncEnumerable<T> AsSortedBy<T, TKey>(this IAsyncEnumerable<T> src, Func<T, TKey> swap)
         where TKey : IComparable<TKey> =>
         new SortedBy<T, TKey>(swap, src);
 
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> sorted by a key.
+    /// An <see cref="IAsyncEnumerable{T}"/> sorted by a key.
     /// </summary>
     public static IAsyncEnumerable<T> AsSortedBy<T, TKey>(
         this IAsyncEnumerable<T> src, Func<T, TKey> swap, Comparer<TKey> cmp

@@ -9,8 +9,7 @@ using Tonga.Scalar;
 namespace Tonga.IO;
 
 /// <summary>
-/// Content of a file in a zip archive
-/// is tolerant to slash style
+/// Content of a file in a zip archive. Accepts different styles of slashes in the path.
 /// </summary>
 public sealed class UnzippedFile(IConduit zip, string targetPath, bool leaveOpen = true) : IConduit
 {

@@ -5,7 +5,7 @@ using Tonga.Enumerable;
 namespace Tonga.Pipe;
 
 /// <summary>
-/// Multiplexer which outputs based on condition.
+/// Pipe that picks its output by the first condition that matches.
 /// </summary>
 public class Mux<TInput, TOutput>(
     IEnumerable<(Func<TInput, bool> condition, Func<TInput, TOutput> consequence)> paths,
@@ -13,7 +13,7 @@ public class Mux<TInput, TOutput>(
 ) : IPipe<TInput, TOutput>
 {
     /// <summary>
-    /// Multiplexer which outputs based on condition.
+    /// Pipe that picks its output by the first condition that matches.
     /// </summary>
     public Mux(
         (Func<TInput, bool> condition, Func<TInput, TOutput> consequence)[] paths,
@@ -23,21 +23,21 @@ public class Mux<TInput, TOutput>(
     ){ }
 
     /// <summary>
-    /// Multiplexer which outputs based on condition.
+    /// Pipe that picks its output by the first condition that matches.
     /// </summary>
     public Mux(params (Func<TInput, bool> condition, Func<TInput, TOutput> consequence)[] paths) : this(
         paths, noMatch => throw new ArgumentException($"Cannot find a matching case for the input ({noMatch})")
     ){ }
 
     /// <summary>
-    /// Multiplexer which outputs based on condition.
+    /// Pipe that picks its output by the first condition that matches.
     /// </summary>
     public Mux(IEnumerable<(Func<TInput, bool> condition, Func<TInput, TOutput> consequence)> paths) : this(
        paths, noMatch => throw new ArgumentException($"Cannot find a matching case for the input ({noMatch})")
     ){ }
 
     /// <summary>
-    /// Multiplexer which outputs based on condition.
+    /// Pipe that picks its output by the first condition that matches.
     /// </summary>
     public Mux(IEnumerable<(IFact fact, Func<TInput, TOutput> consequence)> paths, Func<TInput, TOutput> fbk) : this(
         new Mapped<
@@ -52,7 +52,7 @@ public class Mux<TInput, TOutput>(
     ){ }
 
     /// <summary>
-    /// Multiplexer which outputs based on condition.
+    /// Pipe that picks its output by the first condition that matches.
     /// </summary>
     public Mux(params (IFact fact, Func<TInput, TOutput> consequence)[] paths) : this(
         paths,
@@ -60,7 +60,7 @@ public class Mux<TInput, TOutput>(
     ){ }
 
     /// <summary>
-    /// Multiplexer which outputs based on condition.
+    /// Pipe that picks its output by the first condition that matches.
     /// </summary>
     public Mux(IEnumerable<(IFact fact, Func<TInput, TOutput> consequence)> paths) : this(
         paths,
@@ -68,7 +68,7 @@ public class Mux<TInput, TOutput>(
     ){ }
 
     /// <summary>
-    /// Multiplexer which outputs based on condition.
+    /// Pipe that picks its output by the first condition that matches.
     /// </summary>
     public Mux(IEnumerable<(IFact fact, Func<TOutput> consequence)> factPaths, Func<TOutput> fbk) : this(
         new Mapped<
@@ -83,7 +83,7 @@ public class Mux<TInput, TOutput>(
     ){ }
 
     /// <summary>
-    /// Multiplexer which outputs based on condition.
+    /// Pipe that picks its output by the first condition that matches.
     /// </summary>
     public Mux((IFact fact, Func<TOutput> consequence)[] paths, Func<TOutput> fbk) : this(
         new Mapped<
@@ -98,7 +98,7 @@ public class Mux<TInput, TOutput>(
     ){ }
 
     /// <summary>
-    /// Multiplexer which outputs based on condition.
+    /// Pipe that picks its output by the first condition that matches.
     /// </summary>
     public Mux((IFact fact, TOutput consequence)[] fixedFactPaths, Func<TOutput> fbk) : this(
         new Mapped<
@@ -113,7 +113,7 @@ public class Mux<TInput, TOutput>(
     ){ }
 
     /// <summary>
-    /// Multiplexer which outputs based on condition.
+    /// Pipe that picks its output by the first condition that matches.
     /// </summary>
     public Mux(params (IFact fact, TOutput consequence)[] paths) : this(
         fixedFactPaths: paths,
@@ -121,7 +121,7 @@ public class Mux<TInput, TOutput>(
     ){ }
 
     /// <summary>
-    /// Multiplexer which outputs based on condition.
+    /// Pipe that picks its output by the first condition that matches.
     /// </summary>
     public Mux(params (IFact fact, Func<TOutput> consequence)[] paths) : this(
         factPaths: new AsEnumerable<(IFact condition, Func<TOutput> consequence)>(paths),

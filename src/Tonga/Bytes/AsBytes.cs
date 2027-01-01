@@ -14,7 +14,7 @@ namespace Tonga.Bytes;
 public sealed class AsBytes(Func<Byte[]> bytes) : IBytes
 {
     /// <summary>
-    /// Bytes out of a input.
+    /// Bytes out of an input.
     /// </summary>
     /// <param name="source">the input</param>
     public AsBytes(IConduit source) : this(new ConduitAsBytes(source))
@@ -22,7 +22,7 @@ public sealed class AsBytes(Func<Byte[]> bytes) : IBytes
     }
 
     /// <summary>
-    /// Bytes out of a input.
+    /// Bytes out of an input.
     /// </summary>
     /// <param name="source">the input</param>
     /// <param name="max">max buffer size</param>
@@ -141,7 +141,7 @@ public sealed class AsBytes(Func<Byte[]> bytes) : IBytes
     }
 
     /// <summary>
-    /// Bytes out of Text.
+    /// Bytes out of a Text.
     /// </summary>
     /// <param name="text">a text</param>
     public AsBytes(IText text) : this(text, Encoding.UTF8)
@@ -149,7 +149,7 @@ public sealed class AsBytes(Func<Byte[]> bytes) : IBytes
     }
 
     /// <summary>
-    /// Bytes out of Text.
+    /// Bytes out of a Text.
     /// </summary>
     /// <param name="text">a text</param>
     /// <param name="encoding">encoding of the string</param>
@@ -159,7 +159,7 @@ public sealed class AsBytes(Func<Byte[]> bytes) : IBytes
     }
 
     /// <summary>
-    /// Bytes out of Exception object.
+    /// Bytes out of an Exception object.
     /// </summary>
     /// <param name="error">exception to serialize</param>
     public AsBytes(Exception error) : this(
@@ -169,7 +169,7 @@ public sealed class AsBytes(Func<Byte[]> bytes) : IBytes
     }
 
     /// <summary>
-    /// Bytes out of IBytes object.
+    /// Bytes out of an IBytes object.
     /// </summary>
     /// <param name="bytes">bytes</param>
     public AsBytes(IBytes bytes) : this(bytes.Raw)
@@ -177,7 +177,7 @@ public sealed class AsBytes(Func<Byte[]> bytes) : IBytes
     }
 
     /// <summary>
-    /// Bytes out of byte array.
+    /// Bytes out of a byte array.
     /// </summary>
     /// <param name="bytes">byte aray</param>
     public AsBytes(params Byte[] bytes) : this(() => bytes)
@@ -233,7 +233,7 @@ public sealed class AsBytes(Func<Byte[]> bytes) : IBytes
     }
 
     /// <summary>
-    /// Get the content as byte array.
+    /// Get the content as a byte array.
     /// </summary>
     /// <returns>content as byte array</returns>
     public byte[] Raw() => bytes();

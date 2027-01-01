@@ -51,13 +51,13 @@ namespace Tonga.Map
     public static partial class MapSmarts
     {
         /// <summary>
-        /// A map whose keys and values are sticky per value once retrieved for the first time time.
+        /// Map that builds a value when it is first asked for and keeps it.
         /// </summary>
         public static IMap<Key,Value> AsSticky<Key, Value>(this IMap<Key, Value> origin) =>
             new Sticky<Key, Value>(origin);
 
         /// <summary>
-        /// A map whose keys and values are sticky per value once retrieved for the first time time.
+        /// Map that builds a value when it is first asked for and keeps it.
         /// </summary>
         public static IMap<Key, Value> AsSticky<Key, Value>(this Func<IMap<Key, Value>> origin) =>
             new Sticky<Key, Value>(origin);

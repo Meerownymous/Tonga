@@ -4,7 +4,7 @@ using System.Threading;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// A <see cref="IAsyncEnumerable{T}"/> that repeats one element infinitely.
+/// An <see cref="IAsyncEnumerable{T}"/> that repeats one element infinitely.
 /// </summary>
 public sealed class Endless<T>(T elm) : IAsyncEnumerable<T>
 {

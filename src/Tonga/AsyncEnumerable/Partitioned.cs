@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// Async enumerable partitioned by a given size.
+/// Async enumerable split into partitions of a given size.
 /// </summary>
 public sealed class Partitioned<T>(int size, IAsyncEnumerable<T> items) : IAsyncEnumerable<IAsyncEnumerable<T>>
 {
@@ -34,7 +34,7 @@ public sealed class Partitioned<T>(int size, IAsyncEnumerable<T> items) : IAsync
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// Async enumerable partitioned by a given size.
+    /// Async enumerable split into partitions of a given size.
     /// </summary>
     public static IAsyncEnumerable<IAsyncEnumerable<T>> AsPartitioned<T>(this IAsyncEnumerable<T> items, int size) =>
         new Partitioned<T>(size, items);

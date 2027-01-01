@@ -5,21 +5,21 @@ using System;
 namespace Tonga.Pipe;
 
 /// <summary>
-/// Pipe that will retry if it fails.
+/// Pipe that retries if it fails.
 /// </summary>
 /// <typeparam name="In">type of input</typeparam>
 /// <typeparam name="Out">type of output</typeparam>
 public sealed class Retry<In, Out>(Func<In, Out> yield, Func<Int32, Boolean> exit) : IPipe<In, Out>
 {
     /// <summary>
-    /// Function that will retry if it fails.
+    /// Function that retries if it fails.
     /// </summary>
     /// <param name="yield">func to retry</param>
     public Retry(Func<In, Out> yield) : this(yield, 3)
     { }
 
     /// <summary>
-    /// Function that will retry if it fails.
+    /// Function that retries if it fails.
     /// </summary>
     /// <param name="yield">func to retry</param>
     /// <param name="attempts">how often to retry</param>
@@ -61,14 +61,14 @@ public static partial class PipeSmarts
         new Retry<In, Out>(yield, exit);
 
     /// <summary>
-    /// Function that will retry if it fails.
+    /// Function that retries if it fails.
     /// </summary>
     /// <param name="yield">func to retry</param>
     public static IPipe<In, Out> RetryOnError<In, Out>(Func<In, Out> yield) =>
         new Retry<In, Out>(yield, 3);
 
     /// <summary>
-    /// Function that will retry if it fails.
+    /// Function that retries if it fails.
     /// </summary>
     /// <param name="yield">func to retry</param>
     /// <param name="attempts">how often to retry</param>

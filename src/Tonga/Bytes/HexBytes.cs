@@ -8,7 +8,7 @@ using Tonga.Text;
 namespace Tonga.Bytes;
 
 /// <summary>
-/// Bytes from Hex String
+/// Bytes from a hex string.
 /// </summary>
 public sealed class HexBytes(Func<string> origin) : IBytes
 {
@@ -30,14 +30,14 @@ public sealed class HexBytes(Func<string> origin) : IBytes
 
 
     /// <summary>
-    /// Bytes from Hex String
+    /// Bytes from a hex string.
     /// </summary>
     /// <param name="origin">The string in Hex format</param>
     public HexBytes(string origin) : this(() => origin)
     { }
 
     /// <summary>
-    /// Bytes from Hex String
+    /// Bytes from a hex string.
     /// </summary>
     /// <param name="origin">The string in Hex format</param>
     public HexBytes(IText origin) : this(origin.Str)

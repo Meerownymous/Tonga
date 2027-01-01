@@ -7,16 +7,14 @@ using Tonga.Scalar;
 namespace Tonga.IO
 {
     /// <summary>
-    /// Temporary file.
-    /// The temporary file is deleted when the object is disposed.
+    /// Temporary file. It is deleted when the object is disposed.
     /// </summary>
     public sealed class TempFile(Func<string> path) : IScalar<String>, IDisposable
     {
         private readonly Lazy<string> path = new(path);
 
         /// <summary>
-        /// Temporary file with given extension.
-        /// The temporary file is deleted when the object is disposed.
+        /// Temporary file with the given extension. It is deleted when the object is disposed.
         /// </summary>
         /// <param name="extension">The file extension for the temprary file</param>
         public TempFile(string extension) : this(() =>
@@ -44,13 +42,12 @@ namespace Tonga.IO
         { }
 
         /// <summary>
-        /// Temporary file's path.
-        /// The first call create the temporary file.
+        /// Path of the temporary file. The first call creates the file.
         /// </summary>
         public string Value() => path.Value;
 
         /// <summary>
-        /// Delete the temporary file.
+        /// Deletes the temporary file.
         /// </summary>
         public void Dispose() => File.Delete(path.Value);
     }

@@ -6,7 +6,7 @@ using System.Threading;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Enumerable which memoizes already visited items.
+/// Enumerable which remembers items it has already read.
 /// </summary>
 public class Sticky<T>(Func<IEnumerator<T>> source) : IEnumerable<T>
 {
@@ -15,19 +15,19 @@ public class Sticky<T>(Func<IEnumerator<T>> source) : IEnumerable<T>
     private readonly List<T> copy = [];
 
     /// <summary>
-    /// Enumerable which memoizes already visited items.
+    /// Enumerable which remembers items it has already read.
     /// </summary>
     public Sticky(IEnumerable<T> source) : this(() => source)
     { }
 
     /// <summary>
-    /// Enumerable which memoizes already visited items.
+    /// Enumerable which remembers items it has already read.
     /// </summary>
     public Sticky(Func<IEnumerable<T>> source) : this(() => source().GetEnumerator())
     { }
 
     /// <summary>
-    /// Enumerable which memoizes already visited items.
+    /// Enumerable which remembers items it has already read.
     /// </summary>
     public Sticky(IEnumerator<T> source) : this(() => source)
     { }
@@ -62,22 +62,22 @@ public class Sticky<T>(Func<IEnumerator<T>> source) : IEnumerable<T>
 public static partial class EnumerableSmarts
 {
     /// <summary>
-    /// Enumerable which memoizes already visited items.
+    /// Enumerable which remembers items it has already read.
     /// </summary>
     public static IEnumerable<T> AsSticky<T>(this IEnumerable<T> source) => new Sticky<T>(source);
 
     /// <summary>
-    /// Enumerable which memoizes already visited items.
+    /// Enumerable which remembers items it has already read.
     /// </summary>
     public static IEnumerable<T> AsSticky<T>(this Func<IEnumerable<T>> source) => new Sticky<T>(source);
 
     /// <summary>
-    /// Enumerable which memoizes already visited items.
+    /// Enumerable which remembers items it has already read.
     /// </summary>
     public static IEnumerable<T> AsSticky<T>(this IEnumerator<T> source) => new Sticky<T>(source);
 
     /// <summary>
-    /// Enumerable which memoizes already visited items.
+    /// Enumerable which remembers items it has already read.
     /// </summary>
     public static IEnumerable<T> AsSticky<T>(this Func<IEnumerator<T>> source) => new Sticky<T>(source);
 }

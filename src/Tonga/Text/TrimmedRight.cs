@@ -6,19 +6,19 @@ using Tonga.Scalar;
 namespace Tonga.Text;
 
 /// <summary>
-/// An <see cref="IText"/> without whitespaces / control characters or defined letters or a defined text on the left side.
+/// An <see cref="IText"/> without whitespace, control characters, given letters or a given text on the left side.
 /// </summary>
 public sealed class TrimmedRight : TextEnvelope
 {
     /// <summary>
-    /// A <see cref="string"/> trimmed (removed whitespaces) on the right side.
+    /// A <see cref="string"/> without whitespace on the right side.
     /// </summary>
     /// <param name="text">text to trim</param>
     public TrimmedRight(string text) : this(text.AsText())
     { }
 
     /// <summary>
-    /// An <see cref="IText"/> trimmed (removed whitespaces) on the right side.
+    /// An <see cref="IText"/> without whitespace on the right side.
     /// </summary>
     /// <param name="text">text to trim</param>
     public TrimmedRight(IText text) : this(
@@ -28,7 +28,7 @@ public sealed class TrimmedRight : TextEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="string"/> trimmed with a <see cref="char"/>[] on the right side.
+    /// A <see cref="string"/> without the characters of a <see cref="char"/>[] on the right side.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="trimText">text that trims the text</param>
@@ -36,7 +36,7 @@ public sealed class TrimmedRight : TextEnvelope
     { }
 
     /// <summary>
-    /// An <see cref="IText"/> trimmed with a <see cref="char"/>[] on the right side.
+    /// An <see cref="IText"/> without the characters of a <see cref="char"/>[] on the right side.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="trimText">text that trims the text</param>
@@ -44,7 +44,7 @@ public sealed class TrimmedRight : TextEnvelope
     { }
 
     /// <summary>
-    /// An <see cref="IText"/> trimmed with an IScalar&lt;<see cref="char"/>[]&gt; on the right side.
+    /// An <see cref="IText"/> without the characters that a function returns on the right side.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="trimText">text that trims the text</param>
@@ -54,7 +54,7 @@ public sealed class TrimmedRight : TextEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="string"/> from which a <see cref="string"/> is removed on the right side.
+    /// A <see cref="string"/> without a given <see cref="string"/> on the right side.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="removeText">text that is removed from the text</param>
@@ -62,7 +62,7 @@ public sealed class TrimmedRight : TextEnvelope
     { }
 
     /// <summary>
-    /// A <see cref="string"/> from which an <see cref="IText"/> is removed on the right side.
+    /// A <see cref="string"/> without a given <see cref="IText"/> on the right side.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="removeText">text that is removed from the text</param>
@@ -70,7 +70,7 @@ public sealed class TrimmedRight : TextEnvelope
     { }
 
     /// <summary>
-    /// An <see cref="IText"/> from which a <see cref="string"/> is removed on the right side.
+    /// An <see cref="IText"/> without a given <see cref="string"/> on the right side.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="removeText">text that is removed from the text</param>
@@ -78,7 +78,7 @@ public sealed class TrimmedRight : TextEnvelope
     { }
 
     /// <summary>
-    /// An <see cref="IText"/> from which an IScalar&lt;<see cref="IText"/>&gt; is removed on the right side.
+    /// An <see cref="IText"/> without a given <see cref="IText"/> on the right side.
     /// </summary>
     /// <param name="text">text to trim</param>
     /// <param name="removeText">text that is removed from the text</param>
@@ -115,20 +115,20 @@ public sealed class TrimmedRight : TextEnvelope
 public static partial class TextSmarts
 {
             /// <summary>
-        /// A <see cref="string"/> trimmed (removed whitespaces) on the right side.
+            /// A <see cref="string"/> without whitespace on the right side.
         /// </summary>
         /// <param name="text">text to trim</param>
         public static IText AsTrimmedRight(this string text) => new TrimmedRight(text);
 
         /// <summary>
-        /// An <see cref="IText"/> trimmed (removed whitespaces) on the right side.
+        /// An <see cref="IText"/> without whitespace on the right side.
         /// </summary>
         /// <param name="text">text to trim</param>
         public static IText AsTrimmedRight(this IText text) =>
             new TrimmedRight(text);
 
         /// <summary>
-        /// A <see cref="string"/> trimmed with a <see cref="char"/>[] on the right side.
+        /// A <see cref="string"/> without the characters of a <see cref="char"/>[] on the right side.
         /// </summary>
         /// <param name="text">text to trim</param>
         /// <param name="trimText">text that trims the text</param>
@@ -136,7 +136,7 @@ public static partial class TextSmarts
             new TrimmedRight(text, trimText);
 
         /// <summary>
-        /// An <see cref="IText"/> trimmed with a <see cref="char"/>[] on the right side.
+        /// An <see cref="IText"/> without the characters of a <see cref="char"/>[] on the right side.
         /// </summary>
         /// <param name="text">text to trim</param>
         /// <param name="trimText">text that trims the text</param>
@@ -144,7 +144,7 @@ public static partial class TextSmarts
             new TrimmedRight(text, trimText);
 
         /// <summary>
-        /// An <see cref="IText"/> trimmed with an IScalar&lt;<see cref="char"/>[]&gt; on the right side.
+        /// An <see cref="IText"/> without the characters that a function returns on the right side.
         /// </summary>
         /// <param name="text">text to trim</param>
         /// <param name="trimText">text that trims the text</param>
@@ -152,7 +152,7 @@ public static partial class TextSmarts
             new TrimmedRight(text, trimText);
 
         /// <summary>
-        /// A <see cref="string"/> from which a <see cref="string"/> is removed on the right side.
+        /// A <see cref="string"/> without a given <see cref="string"/> on the right side.
         /// </summary>
         /// <param name="text">text to trim</param>
         /// <param name="removeText">text that is removed from the text</param>
@@ -160,7 +160,7 @@ public static partial class TextSmarts
             new TrimmedRight(text, removeText);
 
         /// <summary>
-        /// A <see cref="string"/> from which an <see cref="IText"/> is removed on the right side.
+        /// A <see cref="string"/> without a given <see cref="IText"/> on the right side.
         /// </summary>
         /// <param name="text">text to trim</param>
         /// <param name="removeText">text that is removed from the text</param>
@@ -168,7 +168,7 @@ public static partial class TextSmarts
             new TrimmedRight(text, removeText);
 
         /// <summary>
-        /// An <see cref="IText"/> from which a <see cref="string"/> is removed on the right side.
+        /// An <see cref="IText"/> without a given <see cref="string"/> on the right side.
         /// </summary>
         /// <param name="text">text to trim</param>
         /// <param name="removeText">text that is removed from the text</param>
@@ -176,7 +176,7 @@ public static partial class TextSmarts
             new TrimmedRight(text, removeText);
 
         /// <summary>
-        /// An <see cref="IText"/> from which an IScalar&lt;<see cref="IText"/>&gt; is removed on the right side.
+        /// An <see cref="IText"/> without a given <see cref="IText"/> on the right side.
         /// </summary>
         /// <param name="text">text to trim</param>
         /// <param name="removeText">text that is removed from the text</param>
@@ -184,7 +184,7 @@ public static partial class TextSmarts
             new TrimmedRight(text, removeText);
 
         /// <summary>
-        /// An <see cref="IText"/> from which an IScalar&lt;<see cref="IText"/>&gt; is removed on the right side.
+        /// An <see cref="IText"/> without a given <see cref="IText"/> on the right side.
         /// </summary>
         /// <param name="text">text to trim</param>
         /// <param name="removeText">text that is removed from the text</param>

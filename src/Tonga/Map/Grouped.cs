@@ -6,7 +6,7 @@ using Tonga.List;
 namespace Tonga.Map
 {
     /// <summary>
-    /// Groups a list to Keys and Lists of Values according to the given Functions
+    /// Groups a list into keys and lists of values with the given functions.
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <typeparam name="Key"></typeparam>
@@ -18,25 +18,13 @@ namespace Tonga.Map
         /// </summary>
         /// <param name="src">Source Enumerable</param>
         /// <param name="key">Function to convert Source Type to Key Type</param>
-        /// <param name="value">Function to Convert Source Type to Key Týpe</param>
+        /// <param name="value">Function to convert Source Type to Value Type</param>
         public Grouped(IEnumerable<T> src, System.Func<T, Key> key, System.Func<T, Value> value) : base(
             new AsMap<Key, IList<Value>>(() =>
-            {
-                IMap<Key, IList<Value>> temp = new Empty<Key, IList<Value>>();
-                var fix = src.ToArray();
-                foreach (var entry in fix)
-                {
-                    temp =
-                        temp.With(
-                            (key.Invoke(entry),
-                                new AsList<Value>(
-                                    fix.AsMapped(value)
-                                )
-                            ).AsPair()
-                        );
-                }
-                return temp.Pairs();
-            })
+                src
+                    .GroupBy(key, value)
+                    .AsMapped(group => (group.Key, (IList<Value>)new AsList<Value>(group)).AsPair())
+            )
         )
         { }
     }
@@ -48,7 +36,7 @@ namespace Tonga.Map
         /// </summary>
         /// <param name="src">Source Enumerable</param>
         /// <param name="key">Function to convert Source Type to Key Type</param>
-        /// <param name="value">Function to Convert Source Type to Key Týpe</param>
+        /// <param name="value">Function to convert Source Type to Value Type</param>
         public static IMap<Key, IList<Value>> AsGrouped<T, Key, Value>(
             this IEnumerable<T> src,
             System.Func<T, Key> key,

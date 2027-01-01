@@ -6,7 +6,7 @@ using Tonga.Text;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Element from position in a <see cref="IEnumerable{T}"/>.
+/// Element from position in an <see cref="IEnumerable{T}"/>.
 /// </summary>
 /// <typeparam name="T">type of element</typeparam>
 public sealed class ItemAt<T>(
@@ -47,7 +47,7 @@ public sealed class ItemAt<T>(
 )
 {
     /// <summary>
-    /// Element at position in <see cref="IEnumerable{T}"/> with given Exception thrown on fallback
+    /// Element at a position in an <see cref="IEnumerable{T}"/>. Throws the given exception if that fails.
     /// </summary>
     /// <param name="source"></param>
     /// <param name="position"></param>
@@ -60,7 +60,7 @@ public sealed class ItemAt<T>(
     { }
 
     /// <summary>
-    /// Element at a position in a <see cref="IEnumerable{T}"/> with a fallback value.
+    /// Element at a position in an <see cref="IEnumerable{T}"/> with a fallback value.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="position">position</param>
@@ -73,7 +73,7 @@ public sealed class ItemAt<T>(
     { }
 
     /// <summary>
-    /// Element from position in a <see cref="IEnumerable{T}"/>.
+    /// Element from position in an <see cref="IEnumerable{T}"/>.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="position">position of item</param>
@@ -108,7 +108,7 @@ public sealed class ItemAt<T>(
 public static partial class EnumerableSmarts
 {
     /// <summary>
-    /// Element at position in <see cref="IEnumerable{T}"/> with given Exception thrown on fallback
+    /// Element at a position in an <see cref="IEnumerable{T}"/>. Throws the given exception if that fails.
     /// </summary>
     /// <param name="source"></param>
     /// <param name="position"></param>
@@ -117,7 +117,7 @@ public static partial class EnumerableSmarts
         => new ItemAt<T>(source, position, ex);
 
     /// <summary>
-    /// Element at a position in a <see cref="IEnumerable{T}"/> with a fallback value.
+    /// Element at a position in an <see cref="IEnumerable{T}"/> with a fallback value.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="position">position</param>
@@ -126,7 +126,7 @@ public static partial class EnumerableSmarts
         => new ItemAt<T>(source, position, fallback);
 
     /// <summary>
-    /// Element from position in a <see cref="IEnumerable{T}"/>.
+    /// Element from position in an <see cref="IEnumerable{T}"/>.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="position">position of item</param>

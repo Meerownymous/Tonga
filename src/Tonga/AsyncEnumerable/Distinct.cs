@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// Multiple async enumerables merged together, so that every entry is unique.
+/// Multiple async enumerables merged together, without duplicates.
 /// </summary>
 public sealed class Distinct<T>(IAsyncEnumerable<IAsyncEnumerable<T>> enumerables, IEqualityComparer<T> comparison) :
     IAsyncEnumerable<T>

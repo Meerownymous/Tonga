@@ -5,19 +5,18 @@ using System.Threading;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// A <see cref="IAsyncEnumerable{T}"/> limited to an item maximum.
-/// Reads no more items than the limit.
+/// An <see cref="IAsyncEnumerable{T}"/> limited to a maximum number of items. Reads no more items than the limit.
 /// </summary>
 public sealed class Head<T>(IAsyncEnumerable<T> source, Func<int> limit) : IAsyncEnumerable<T>
 {
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> limited to one item.
+    /// An <see cref="IAsyncEnumerable{T}"/> limited to one item.
     /// </summary>
     public Head(IAsyncEnumerable<T> enumerable) : this(enumerable, 1)
     { }
 
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> limited to an item maximum.
+    /// An <see cref="IAsyncEnumerable{T}"/> limited to a maximum number of items.
     /// </summary>
     public Head(IAsyncEnumerable<T> enumerable, int limit) : this(enumerable, () => limit)
     { }
@@ -45,19 +44,19 @@ public sealed class Head<T>(IAsyncEnumerable<T> source, Func<int> limit) : IAsyn
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> limited to one item.
+    /// An <see cref="IAsyncEnumerable{T}"/> limited to one item.
     /// </summary>
     public static IAsyncEnumerable<T> AsHead<T>(this IAsyncEnumerable<T> enumerable) =>
         new Head<T>(enumerable);
 
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> limited to an item maximum.
+    /// An <see cref="IAsyncEnumerable{T}"/> limited to a maximum number of items.
     /// </summary>
     public static IAsyncEnumerable<T> AsHead<T>(this IAsyncEnumerable<T> enumerable, int limit) =>
         new Head<T>(enumerable, limit);
 
     /// <summary>
-    /// A <see cref="IAsyncEnumerable{T}"/> limited to an item maximum.
+    /// An <see cref="IAsyncEnumerable{T}"/> limited to a maximum number of items.
     /// </summary>
     public static IAsyncEnumerable<T> AsHead<T>(this IAsyncEnumerable<T> enumerable, Func<int> limit) =>
         new Head<T>(enumerable, limit);

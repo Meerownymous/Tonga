@@ -7,7 +7,7 @@ using Tonga.Scalar;
 namespace Tonga.Number;
 
 /// <summary>
-/// Calculated sum of numbers.
+/// Sum of numbers.
 /// </summary>
 public sealed class SumOf : NumberEnvelope
 {

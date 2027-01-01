@@ -8,7 +8,7 @@ using Tonga.Scalar;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Element before or after another element in a <see cref="IEnumerable{T}"/>.
+/// Element before or after another element in an <see cref="IEnumerable{T}"/>.
 /// </summary>
 /// <typeparam name="T">type of element</typeparam>
 public sealed class Sibling<T>(
@@ -86,7 +86,7 @@ public sealed class Sibling<T>(
     where T : IComparable<T>
 {
     /// <summary>
-    /// Next neighbour element in a <see cref="IEnumerable{T}"/>.
+    /// Next neighbour element in an <see cref="IEnumerable{T}"/>.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="item">item to start</param>
@@ -100,7 +100,7 @@ public sealed class Sibling<T>(
     }
 
     /// <summary>
-    /// Next neighbour in a <see cref="IEnumerable{T}"/> with a fallback value.
+    /// Next neighbour in an <see cref="IEnumerable{T}"/> with a fallback value.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="fallback">fallback func</param>
@@ -112,7 +112,7 @@ public sealed class Sibling<T>(
     }
 
     /// <summary>
-    /// Element at a position in a <see cref="IEnumerable{T}"/> with a fallback value.
+    /// Element at a position in an <see cref="IEnumerable{T}"/> with a fallback value.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="relativeposition">requested position relative to the given item</param>
@@ -125,7 +125,7 @@ public sealed class Sibling<T>(
     }
 
     /// <summary>
-    /// Element at a position in a <see cref="IEnumerable{T}"/> with a fallback value.
+    /// Element at a position in an <see cref="IEnumerable{T}"/> with a fallback value.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="relativeposition">requested position relative to the given item</param>
@@ -141,7 +141,7 @@ public static partial class EnumerableSmarts
 {
 
     /// <summary>
-    /// Next neighbour element in a <see cref="IEnumerable{T}"/>.
+    /// Next neighbour element in an <see cref="IEnumerable{T}"/>.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="item">item to start</param>
@@ -150,7 +150,7 @@ public static partial class EnumerableSmarts
         new Sibling<T>(item, source);
 
     /// <summary>
-    /// Next neighbour in a <see cref="IEnumerable{T}"/> with a fallback value.
+    /// Next neighbour in an <see cref="IEnumerable{T}"/> with a fallback value.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="fallback">fallback func</param>
@@ -160,7 +160,7 @@ public static partial class EnumerableSmarts
         new Sibling<T>(item, source, fallback);
 
     /// <summary>
-    /// Element at a position in a <see cref="IEnumerable{T}"/> with a fallback value.
+    /// Element at a position in an <see cref="IEnumerable{T}"/> with a fallback value.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="relativeposition">requested position relative to the given item</param>
@@ -170,7 +170,7 @@ public static partial class EnumerableSmarts
         new Sibling<T>(item, source, relativeposition);
 
     /// <summary>
-    /// Element at a position in a <see cref="IEnumerable{T}"/> with a fallback value.
+    /// Element at a position in an <see cref="IEnumerable{T}"/> with a fallback value.
     /// </summary>
     /// <param name="source">source enum</param>
     /// <param name="relativeposition">requested position relative to the given item</param>

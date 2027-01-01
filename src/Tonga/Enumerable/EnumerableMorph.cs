@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Implicitly morph from various sources to enumerable.
+/// Implicitly turns various sources into an enumerable.
 /// </summary>
 /// <param name="seed"></param>
 /// <typeparam name="T"></typeparam>

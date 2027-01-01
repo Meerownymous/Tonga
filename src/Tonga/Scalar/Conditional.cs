@@ -31,7 +31,7 @@ public sealed class Conditional<Out>(Func<bool> condition, Func<Out> consequent,
     { }
 
     /// <summary>
-    /// A ternary operation using the given input and functions.
+    /// A ternary operation with the given condition and alternatives.
     /// </summary>
     /// <param name="condition">condition</param>
     /// <param name="consequent">consequent</param>
@@ -42,7 +42,7 @@ public sealed class Conditional<Out>(Func<bool> condition, Func<Out> consequent,
     { }
 
     /// <summary>
-    /// A ternary operation using the given input and functions.
+    /// A ternary operation with the given condition and alternatives.
     /// </summary>
     /// <param name="condition">condition</param>
     /// <param name="consequent">consequent</param>
@@ -56,7 +56,7 @@ public sealed class Conditional<Out>(Func<bool> condition, Func<Out> consequent,
 public static partial class ScalarSmarts
 {
     /// <summary>
-    /// A conditional scalar using the given input and functions.
+    /// A conditional scalar with the given condition and alternatives.
     /// </summary>
     /// <param name="condition">condition</param>
     /// <param name="consequent">consequent</param>
@@ -69,7 +69,7 @@ public static partial class ScalarSmarts
         new Conditional<Out>(condition, consequent, alternative);
 
     /// <summary>
-    /// A ternary operation using the given input and functions.
+    /// A ternary operation with the given condition and alternatives.
     /// </summary>
     /// <param name="condition">condition</param>
     /// <param name="consequent">consequent</param>
@@ -78,7 +78,7 @@ public static partial class ScalarSmarts
         => new Conditional<Out>(condition, consequent, alternative);
 
     /// <summary>
-    /// A ternary operation using the given input and functions.
+    /// A ternary operation with the given condition and alternatives.
     /// </summary>
     /// <param name="condition">condition</param>
     /// <param name="consequent">consequent</param>
@@ -87,7 +87,7 @@ public static partial class ScalarSmarts
         => new Conditional<Out>(condition, consequent, alternative);
 
     /// <summary>
-    /// A ternary operation using the given input and functions.
+    /// A ternary operation with the given condition and alternatives.
     /// </summary>
     /// <param name="condition">condition</param>
     /// <param name="consequent">consequent</param>

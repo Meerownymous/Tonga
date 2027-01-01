@@ -5,7 +5,7 @@
 
 Object-oriented primitives for .NET, following the rules of both [Elegant Objects](http://www.elegantobjects.org) volumes.
 
-Tonga is a fork of [Yaapii.Atoms](https://github.com/icarus-consulting/Yaapii.Atoms), and both of them port [Cactoos](https://github.com/yegor256/cactoos) by Yegor Bugayenko from Java to .NET. Tonga carries that further. It builds on `System.Func`, extension methods, tuples and primary constructors, and it changes evaluation, checks and the call form. [Differences to Yaapii.Atoms](#differences-to-yaapiiatoms) lists what moved.
+Tonga is a fork of [Yaapii.Atoms](https://github.com/icarus-consulting/Yaapii.Atoms), and both of them port [Cactoos](https://github.com/yegor256/cactoos) by Yegor Bugayenko from Java to .NET. Tonga carries that further. It builds on `System.Func`, extension methods, tuples and primary constructors, and it changes evaluation, checks and the call form. [Differences to Yaapii.Atoms](#differences-to-yaapiiatoms) lists what changed.
 
 ```
 dotnet add package Tonga
@@ -33,18 +33,18 @@ var names  = adults.AsMapped(p => p.Name);          // a Mapped<Person, string>
 
 Here is what the chain gives you, and what a fluent API usually takes away:
 
-- **Wrap any step.** `AsSticky`, `RetryOnError`, `BackFalling` or `ExceptionSwap` go around any link. The link stays as it is and the rest of the chain does not notice.
+- **Wrap any step.** You can put `AsSticky`, `RetryOnError`, `BackFalling` or `ExceptionSwap` around any link. The link stays as it is, and so does the rest of the chain.
 - **Replace any step.** Each link sits behind an interface with one method. Your test double for an `IText` is a class that returns a string. No mocking framework, no setup.
-- **Extend with your own types.** `MyConfig : MapEnvelope` is accepted wherever an `IMap` is, and it composes with everything here.
+- **Extend with your own types.** You can use your `MyConfig : MapEnvelope` wherever an `IMap` is expected, and combine it with everything here.
 - **Nothing runs until you ask.** Building the chain allocates and computes nothing. The work starts at `Str()`.
 
 ### When it does not fit
 
-Measured as a utility library, LINQ and the BCL win on reach, tooling, framework coverage and runtime optimization. What you gain here shows up in the shape of the surrounding code, while the operations themselves stay ordinary.
+As a utility library, LINQ and the BCL are better: in reach, tooling, framework coverage and runtime optimization. The operations in Tonga are ordinary. What you gain is a better shape of the code around them.
 
-So one question decides it for you: should your domain consist of objects that you decorate, or of data that you pass through functions? Answer with the second one and everything here is in your way.
+So ask yourself one question: should your domain consist of objects that you decorate, or of data that you pass through functions? If your answer is the second one, everything here will be in your way.
 
-Three more things to know before you adopt it: `net10.0` only, no concurrency guards ([What is missing](#what-is-missing)), and a 0.x version, so names still move between releases.
+You should know three more things before you adopt it. It needs `net10.0`. It has no concurrency guards ([What is missing](#what-is-missing)). And it is a 0.x version, so names can still change between releases.
 
 ## Principle
 
@@ -74,11 +74,11 @@ new ItemAt<IText>(
 ).Value().Str();
 ```
 
-Both forms create the same objects. We call the extensions `…Smarts` (`EnumerableSmarts`, `TextSmarts`, `IOSmarts`, …), and they arrive with the `using` of their namespace.
+Both forms create the same objects. We call the extensions `…Smarts` (`EnumerableSmarts`, `TextSmarts`, `IOSmarts`, …), and you get them with the `using` of their namespace.
 
 ## When code runs
 
-**Building objects runs nothing. Code runs when you make a materializing call.** Every type has one, named after what it hands back:
+**Building objects runs nothing. Code runs when you make a materializing call.** Every type has one, named after what it returns:
 
 | Type | Materializes with |
 |---|---|
@@ -101,9 +101,9 @@ var text =
 var content = text.Str();   // the request happens here
 ```
 
-Composition costs you close to nothing. Each step in a chain is one allocation that holds a reference to the step before it. Build ten decorators and never materialize them, and you paid ten allocations for no work. Build a chain in a branch that turns out to be unused, and the allocations are the whole bill.
+Composition costs you almost nothing. Each step in a chain is one allocation that holds a reference to the step before it. If you build ten decorators and never materialize them, you only pay for ten allocations. The same goes for a chain in a branch that turns out to be unused.
 
-**The `As` prefix marks composition.** A call named `As…` wraps and returns, and it computes nothing:
+**The `As` prefix marks composition.** A call named `As…` wraps the object and returns the wrapper. It computes nothing:
 
 ```csharp
 text.AsUpper()              // an uppercase text — nothing uppercased yet
@@ -113,7 +113,7 @@ conduit.AsText()            // a text over a stream — nothing read yet
 items.AsSticky()            // a buffered sequence — the buffer is still empty
 ```
 
-Calls without the prefix hand you a different abstraction and defer in the same way. `items.Length()` is an `IScalar<long>` that counts on `Value()`. `items.Contains(…)` is an `IFact` that searches on `IsTrue()`:
+Calls without the prefix return a different abstraction, and they are just as lazy. `items.Length()` is an `IScalar<long>` that counts on `Value()`. `items.Contains(…)` is an `IFact` that searches on `IsTrue()`:
 
 ```csharp
 var count = items.Length();   // nothing counted
@@ -133,7 +133,7 @@ foreach (var name in names) { … }       // mapping and filtering run per item
 
 So `AsHead(3)` reads three items, and `HasAtLeast(3)` stops after three.
 
-A few operations need every item before they can hand out the first one. `AsSorted`, `AsSortedBy` and `AsReversed` copy the source into a list and sort or reverse it, and that work lands on the first step of the iteration:
+A few operations need every item before they can return the first one. `AsSorted`, `AsSortedBy` and `AsReversed` copy the source into a list and sort or reverse it, and that work happens in the first step of the iteration:
 
 ```csharp
 var sorted = items.AsSorted();   // nothing read, nothing compared
@@ -142,9 +142,9 @@ var e = sorted.GetEnumerator();
 e.MoveNext();                    // the whole source is read and sorted here
 ```
 
-They stay lazy in the sense that matters for composition, because building the chain still runs nothing. What you pay for is the first `MoveNext`, which costs you the whole sequence. `Maximum`, `Minimum`, `AsReduced` and `Length` behave the same way and drain the source when you call `Value()`.
+They are still lazy where it matters for composition, because building the chain runs nothing. The first `MoveNext` is the expensive one, because it reads the whole sequence. `Maximum`, `Minimum`, `AsReduced` and `Length` are similar: they read the whole source when you call `Value()`.
 
-**Maps are lazy.** Constructing one runs nothing. The first access builds the key index. A value you set up with a lambda runs when somebody asks for that key, and asking for one key leaves the others untouched:
+**Maps are lazy.** Constructing one runs nothing. The first access builds the key index. If you set up a value with a lambda, it runs when somebody asks for that key. The lambdas of all other keys don't run:
 
 ```csharp
 var config =
@@ -156,9 +156,9 @@ var config =
 var host = config["host"];     // ReadSecretFromVault has not been called
 ```
 
-`Keys()` builds the index and materializes no value. `Lazy(key)` hands you a `Func<Value>` and defers the lookup too.
+`Keys()` builds the index but materializes no value. `Lazy(key)` returns a `Func<Value>`, and even the lookup waits until you call it.
 
-**To keep a result, close the chain with `AsSticky`.** It buffers what it wraps and serves later reads from that buffer:
+**To keep a result, close the chain with `AsSticky`.** It buffers what it wraps, and later reads come from that buffer:
 
 ```csharp
 var names =
@@ -168,7 +168,7 @@ var names =
         .AsSticky();           // computed once, on first enumeration
 ```
 
-You have `AsSticky` for enumerables, lists, maps and scalars. Put it at the end of a chain and the chain buffers once. Leave it out and every pass recomputes. [Evaluation without default caching](#evaluation-without-default-caching) says why we leave that to you.
+There is an `AsSticky` for enumerables, lists, maps and scalars. If you put it at the end of a chain, the chain buffers once. If you leave it out, every pass computes everything again. [Evaluation without default caching](#evaluation-without-default-caching) explains why we leave that to you.
 
 ## Compared to LINQ
 
@@ -199,7 +199,7 @@ You have `AsSticky` for enumerables, lists, maps and scalars. Put it at the end 
 | `Count() >= n` | `HasAtLeast` | stops as soon as the answer is known |
 | `Count() > n` | `HasMoreThan` | stops as soon as the answer is known |
 | `Count() < n` | `HasLessThan` | stops as soon as the answer is known |
-| `DefaultIfEmpty` | `AsBackFalling` | takes a fallback source, not a fallback value |
+| `DefaultIfEmpty` | `AsBackFalling` | the fallback is a source, in LINQ it is a value |
 | `ToList` | `AsList` / `AsSticky` | |
 | `ToDictionary` | `AsDictionary` | |
 | — | `AsCycled`, `AsEndless`, `AsRepeated` | |
@@ -208,11 +208,11 @@ You have `AsSticky` for enumerables, lists, maps and scalars. Put it at the end 
 | — | `Sibling` | neighbour of an item |
 | — | `OnEach` | lambda invoked while advancing |
 
-Careful with `AsSingle`. It constructs a one-item sequence and has nothing to do with LINQ's `Single()`.
+Be careful with `AsSingle`. It constructs a one-item sequence and has nothing to do with LINQ's `Single()`.
 
 ### Text
 
-LINQ has no counterpart here, so the left column shows how you write it otherwise.
+LINQ has nothing like this for text, so the left column shows how you'd write it in plain .NET.
 
 | .NET | Tonga |
 |---|---|
@@ -241,13 +241,13 @@ LINQ has no counterpart here, so the left column shows how you write it otherwis
 
 ### Difference in return type
 
-A LINQ method returns a value. A Tonga object returns an object that produces the value once you ask for it. `AsFiltered` returns a sequence that filters while you enumerate it. `Length` returns an `IScalar<long>`. The chain stays unevaluated until you call `.Value()` or `.Str()`, and up to that moment you can decorate it further.
+A LINQ method returns a value. A Tonga object returns an object that produces the value once you ask for it. `AsFiltered` returns a sequence that filters while you enumerate it. `Length` returns an `IScalar<long>`. Nothing in the chain is evaluated until you call `.Value()` or `.Str()`, and until then you can keep decorating it.
 
 ## Evaluation without default caching
 
-Buffer by default and you pay for it per decorator. Each envelope keeps its own `List<T>`, its own lock and its own end flag, so a chain of four allocates four complete copies of your data and four locks, where one buffer at the end would have done the job. The cost grows linearly with decorator depth, and on a single pass every one of those buffers is filled and then never read again.
+If a library buffers by default, you pay for it with every decorator. Each envelope keeps its own `List<T>`, its own lock and its own end flag. So a chain of four allocates four complete copies of your data and four locks, although one buffer at the end would be enough. The cost grows linearly with the number of decorators. And if you only read the data once, each of those buffers is filled and never read again.
 
-So Tonga evaluates lazily. `EnumerableEnvelope` passes through and allocates nothing, and you place a buffer where you need one:
+So Tonga evaluates lazily. `EnumerableEnvelope` just passes the items through and allocates nothing, and you add a buffer where you need one:
 
 ```csharp
 var names =
@@ -257,35 +257,35 @@ var names =
         .AsSticky();          // one buffer, where the data is read more than once
 ```
 
-You are the only one who knows the access pattern. The library cannot tell whether you read an intermediate result once or ten times, so we leave that decision with you.
+Only you know how the data is read. The library can't tell whether you read an intermediate result once or ten times, so we leave that decision to you.
 
 ## Fluent API and EO principles
 
-Start from this premise: an extension that wraps is a constructor call without `new`. At runtime it is one allocation and one call, exactly what the nested form costs. It creates no extra object, no indirection and no copy.
+It starts with a simple idea: an extension that wraps is a constructor call without `new`. At runtime it is one allocation and one call, exactly the same as in the nested form. It creates no extra object, no indirection and no copy.
 
 ```csharp
 public static IEnumerable<Out> AsMapped<In, Out>(this IEnumerable<In> src, Func<In, Out> fnc) =>
     new Mapped<In, Out>(fnc, src);
 ```
 
-So the rule EO puts on constructors applies to extensions as well: **wrapping only, no code execution.** The body holds one `new` call and nothing else — no condition, no loop, no computation, no state.
+So the rule EO puts on constructors applies to extensions as well: **wrapping only, no code execution.** The body is one `new` call and nothing else: no condition, no loop, no computation, no state.
 
 That rule has four consequences:
 
-- **No hidden behaviour.** Whatever `AsMapped` does, it does it in `Mapped`. The extension adds nothing.
+- **No hidden behaviour.** Everything `AsMapped` does happens in `Mapped`. The extension adds nothing.
 - **Nothing is done ahead of time.** The call allocates the object, and evaluation still waits until you ask for the value.
 - **No coupling.** `new Mapped<…>(…)` stays equally available. The tests in this repository use both forms.
-- **Nothing to override.** The extension decides nothing, so inheritance has no behaviour to concern itself with.
+- **Nothing to override.** The extension decides nothing, so it has no behaviour that you'd want to change in a subclass.
 
-EO forbids static methods because they carry behaviour that belongs to no object: logic without state and without identity, which you cannot replace, decorate or test by substitution. An extension under the rule above carries no behaviour at all. The behaviour lives in `Mapped<In, Out>`, a class you can decorate and replace.
+EO forbids static methods because their behaviour belongs to no object. It is logic without state and without identity, and you can't replace it, decorate it or test it by substitution. An extension that follows the rule above has no behaviour at all. The behaviour lives in `Mapped<In, Out>`, a class you can decorate and replace.
 
-What separates the two forms is reading order and type inference. You read the nested form from the inside out, and it puts the last step first. You also spell out the type arguments there, because constructors do not infer them. The chained form follows execution order and infers the types for you.
+The two forms differ in reading order and type inference. You read the nested form from the inside out, and the last step comes first. You also have to write out the type arguments there, because constructors don't infer them. The chained form follows execution order and infers the types for you.
 
 ### Rule for new smarts
 
-Write the body as `new X(…)`. Anything beyond that belongs in the class. You may call another wrapper as long as that one follows the rule too — that is how `AsScalars` is composed of `AsMapped` and `AsScalar`.
+Write the body as `new X(…)`. Everything else belongs in the class. You may call another wrapper as long as that one follows the rule too — that is how `AsScalars` is composed of `AsMapped` and `AsScalar`.
 
-Watch out for a missing `new`, because the compiler stays quiet about it. `AsStream(this byte[] bytes) => AsStream(bytes)` called itself and ran into endless recursion.
+Watch out for a missing `new`, because the compiler doesn't warn you. `AsStream(this byte[] bytes) => AsStream(bytes)` called itself and ran into endless recursion.
 
 ## Checks are decorators
 
@@ -301,7 +301,7 @@ new NullRejecting<string>(value).Value()           // checks while evaluating
 text.AsStrict("red", "green", "blue").Str()        // checks against allowed values
 ```
 
-The check is part of the object, so you cannot use the object without it. For conditions with no value attached, take `IFact` with `Check`:
+The check is part of the object, so you cannot use the object without it. If a condition doesn't belong to a value, use `IFact` with `Check`:
 
 ```csharp
 new Check(
@@ -310,33 +310,33 @@ new Check(
 ).IsTrue();
 ```
 
-We have no standalone check objects. An interface of the shape
+We have no standalone check objects. Cactoos and its ports have them, with an interface like this:
 
 ```csharp
 public interface IFail { void Go(); }
 ```
 
-with implementations named `FailNull`, `FailWhen` or `FailZero`, the way Cactoos and its ports carry them, we rejected for three reasons.
+The implementations have names such as `FailNull`, `FailWhen` or `FailZero`. We rejected them for three reasons.
 
-**They are procedures.** The only method returns `void`. An object whose purpose is a side effect gives you no behaviour to query, only an effect. Call that a procedure in class syntax.
+**They are procedures.** The only method returns `void`. If the only purpose of an object is a side effect, there is nothing you can ask it for. It is a procedure written as a class.
 
 **They are named after activities.** `FailWhen` and `FailNull` are imperatives. EO names an object for what it is.
 
-**They stand beside the value they guard.** You construct such an object, you call `Go()`, and afterwards you continue with the original value. The check is a separate step, and somebody will leave it out.
+**They are separate from the value they check.** You construct such an object, you call `Go()`, and then you continue with the original value. The check is an extra step, and somebody will forget it.
 
 ## One stream interface
 
-Cactoos has `Input` and `Output` because Java splits streams into two hierarchies, `InputStream` and `OutputStream`. A Java type therefore states its direction.
+Cactoos has `Input` and `Output` because Java splits streams into two hierarchies, `InputStream` and `OutputStream`. So a Java type tells you its direction.
 
-.NET does not split them. `System.IO.Stream` is one class covering both directions, and what a given stream permits is a runtime property: `CanRead`, `CanWrite`, `CanSeek`. Read-only streams exist — `File.OpenRead`, `new MemoryStream(buffer, writable: false)` — and they are the same type with `CanWrite` set to false.
+.NET does not split them. `System.IO.Stream` is one class for both directions, and you only find out at runtime what a stream allows: `CanRead`, `CanWrite`, `CanSeek`. Read-only streams exist — `File.OpenRead`, `new MemoryStream(buffer, writable: false)` — and they are the same type with `CanWrite` set to false.
 
-Port the two Java interfaces to .NET and they collapse into the same declaration, with the same member and the same return type under a different name, and either of them hands you a `Stream` that may read, write or both. So Tonga has one interface:
+If we port the two Java interfaces to .NET, we get the same declaration twice. The member and the return type are the same, only the name is different. Both give you a `Stream` that may read, write or both. So Tonga has one interface:
 
 ```csharp
 public interface IConduit { Stream Stream(); }
 ```
 
-You read the direction from the stream, which is where .NET keeps it.
+The stream itself tells you its direction, as always in .NET.
 
 ## Core abstractions
 
@@ -366,13 +366,13 @@ You read the direction from the stream, which is where .NET keeps it.
 | Call form | nested constructors | constructors or a `…Smarts` chain |
 | Target | `netstandard2.0`, `net461` | `net10.0` |
 
-Objects that Atoms buffered for you recompute on every pass here. So wherever you enumerate a sequence more than once, an `AsSticky` belongs.
+Atoms buffered these objects for you, but here they compute everything again on every pass. So add an `AsSticky` wherever you enumerate a sequence more than once.
 
-Do not expect an automatic migration path. Names have changed (`AsString` → `Str`, `ManyOf` → `AsEnumerable`, `TextOf` → `AsText`, `First` → `FirstOne`, `None` → `Empty`), and the evaluation behaviour is inverted.
+There is no automatic way to migrate. Names have changed (`AsString` → `Str`, `ManyOf` → `AsEnumerable`, `TextOf` → `AsText`, `First` → `FirstOne`, `None` → `Empty`). Evaluation is the other way round: lazy by default, where Atoms is sticky.
 
 ## What is missing
 
-We have no synchronizing decorators. Objects in Tonga are not guarded for concurrent access, and `Sticky` is the only class that holds a lock. Share one between threads and the synchronization is yours to arrange outside.
+We have no synchronizing decorators. Objects in Tonga are not guarded for concurrent access, and `Sticky` is the only class that holds a lock. If you share an object between threads, you have to synchronize the access yourself.
 
 ## License
 

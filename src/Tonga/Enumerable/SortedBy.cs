@@ -7,7 +7,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// A <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
+/// An <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
 /// </summary>
 public sealed class SortedBy<T, TKey>(
     Func<T, TKey> subjectExtraction,
@@ -16,7 +16,7 @@ public sealed class SortedBy<T, TKey>(
 ) : IEnumerable<T> where TKey : IComparable<TKey>
 {
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> with the given items sorted by default.
+    /// An <see cref="IEnumerable{T}"/> of the given items, sorted with the default comparer.
     /// </summary>
     /// <param name="swap">func to swap the type to a sortable type</param>
     /// <param name="src">enumerable to sort</param>
@@ -28,7 +28,7 @@ public sealed class SortedBy<T, TKey>(
     { }
 
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
+    /// An <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
     /// </summary>
     /// <param name="swap">func to swap the type to a sortable type</param>
     /// <param name="src">enumerable to sort</param>
@@ -40,7 +40,7 @@ public sealed class SortedBy<T, TKey>(
     { }
 
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
+    /// An <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
     /// </summary>
     public SortedBy(Func<T, TKey> swap, Comparison<TKey> compare, IEnumerable<T> src) : this(
         swap,
@@ -72,19 +72,19 @@ public sealed class SortedBy<T, TKey>(
 }
 
 /// <summary>
-/// A <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
+/// An <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
 /// </summary>
 public static partial class EnumerableSmarts
 {
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> with the given items sorted by default.
+    /// An <see cref="IEnumerable{T}"/> of the given items, sorted with the default comparer.
     /// </summary>
     public static IEnumerable<T> AsSortedBy<T, TKey>(this T[] src, Func<T, TKey> swap) where TKey : IComparable<TKey> =>
         new SortedBy<T, TKey>(swap, src);
 
 
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
+    /// An <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
     /// </summary>
     /// <param name="swap">func to swap the type to a sortable type</param>
     /// <param name="src">enumerable to sort</param>
@@ -92,7 +92,7 @@ public static partial class EnumerableSmarts
         new SortedBy<T, TKey>(swap, src);
 
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
+    /// An <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
     /// </summary>
     /// <param name="swap">func to swap the type to a sortable type</param>
     /// <param name="cmp">comparer</param>

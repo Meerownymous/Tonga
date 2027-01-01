@@ -5,7 +5,7 @@ using System.Text;
 namespace Tonga.Text;
 
 /// <summary>
-/// A <see cref="IText"/> whose characters have been rotated.
+/// An <see cref="IText"/> whose characters have been rotated.
 /// </summary>
 public sealed class Rotated(IText text, int shift) : TextEnvelope(() =>
     {
@@ -33,7 +33,7 @@ public sealed class Rotated(IText text, int shift) : TextEnvelope(() =>
 public static partial class TextSmarts
 {
     /// <summary>
-    /// A <see cref="IText"/> whose characters have been rotated.
+    /// An <see cref="IText"/> whose characters have been rotated.
     /// </summary>
     public static IText AsRotated(this IText text, int shift) => new Rotated(text, shift);
 }

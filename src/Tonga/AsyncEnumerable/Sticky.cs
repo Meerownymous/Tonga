@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// Async enumerable which memoizes already visited items.
-/// The source is read at most once, no matter how often the result is enumerated.
+/// Async enumerable which remembers items it has already read. The source is read only once, no matter how often you
+/// enumerate the result.
 /// <para>
 /// Because the source is read once, the first enumeration decides which
 /// <see cref="CancellationToken"/> it sees. Later enumerations are served from the memo and
@@ -26,13 +26,13 @@ public class Sticky<T>(Func<CancellationToken, IAsyncEnumerator<T>> source) : IA
     private bool ended;
 
     /// <summary>
-    /// Async enumerable which memoizes already visited items.
+    /// Async enumerable which remembers items it has already read.
     /// </summary>
     public Sticky(IAsyncEnumerable<T> source) : this(source.GetAsyncEnumerator)
     { }
 
     /// <summary>
-    /// Async enumerable which memoizes already visited items.
+    /// Async enumerable which remembers items it has already read.
     /// </summary>
     public Sticky(Func<IAsyncEnumerable<T>> source) : this(
         cancellation => source().GetAsyncEnumerator(cancellation)
@@ -40,7 +40,7 @@ public class Sticky<T>(Func<CancellationToken, IAsyncEnumerator<T>> source) : IA
     { }
 
     /// <summary>
-    /// Async enumerable which memoizes already visited items.
+    /// Async enumerable which remembers items it has already read.
     /// </summary>
     public Sticky(IAsyncEnumerator<T> source) : this(_ => source)
     { }
@@ -99,17 +99,17 @@ public class Sticky<T>(Func<CancellationToken, IAsyncEnumerator<T>> source) : IA
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// Async enumerable which memoizes already visited items.
+    /// Async enumerable which remembers items it has already read.
     /// </summary>
     public static IAsyncEnumerable<T> AsSticky<T>(this IAsyncEnumerable<T> source) => new Sticky<T>(source);
 
     /// <summary>
-    /// Async enumerable which memoizes already visited items.
+    /// Async enumerable which remembers items it has already read.
     /// </summary>
     public static IAsyncEnumerable<T> AsSticky<T>(this Func<IAsyncEnumerable<T>> source) => new Sticky<T>(source);
 
     /// <summary>
-    /// Async enumerable which memoizes already visited items.
+    /// Async enumerable which remembers items it has already read.
     /// </summary>
     public static IAsyncEnumerable<T> AsSticky<T>(this IAsyncEnumerator<T> source) => new Sticky<T>(source);
 }

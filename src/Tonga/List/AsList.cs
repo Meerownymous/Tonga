@@ -7,7 +7,7 @@ using Tonga.Scalar;
 namespace Tonga.List;
 
 /// <summary>
-/// A readonly list.
+/// A read-only list.
 /// </summary>
 /// <typeparam name="T">type of items</typeparam>
 public sealed class AsList<T>(Func<IEnumerable<T>> origin) : IList<T>

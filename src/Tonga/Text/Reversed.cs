@@ -5,7 +5,7 @@ using System;
 namespace Tonga.Text;
 
 /// <summary>
-/// A <see cref="IText"/> which has been reversed.
+/// An <see cref="IText"/> which has been reversed.
 /// </summary>
 public sealed class Reversed(IText text) : TextEnvelope(() =>
     {
@@ -24,7 +24,7 @@ public sealed class Reversed(IText text) : TextEnvelope(() =>
 public static partial class TextSmarts
 {
     /// <summary>
-    /// A <see cref="IText"/> which has been reversed.
+    /// An <see cref="IText"/> which has been reversed.
     /// </summary>
     public static IText AsReversed(this IText text) => new Reversed(text);
 }

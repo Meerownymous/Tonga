@@ -7,7 +7,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable
 {
     /// <summary>
-    /// Ensures that <see cref="IEnumerable{T}" /> is not empty/>
+    /// Ensures that an <see cref="IEnumerable{T}" /> is not empty.
     /// </summary>
     /// <typeparam name="T">Type of the enumerable</typeparam>
     public sealed class AssertNotEmpty<T>(IEnumerable<T> origin, Exception ex) : IEnumerable<T>
@@ -16,7 +16,7 @@ namespace Tonga.Enumerable
             new AsEnumerable<T>(() => Produced(origin, ex));
 
         /// <summary>
-        /// Ensures that <see cref="IEnumerable{T}" /> is not empty/>
+        /// Ensures that an <see cref="IEnumerable{T}" /> is not empty.
         /// </summary>
         /// <param name="origin">Enumerable</param>
         public AssertNotEmpty(IEnumerable<T> origin) : this(
@@ -45,18 +45,18 @@ namespace Tonga.Enumerable
     }
 
     /// <summary>
-    /// Ensures that <see cref="IEnumerable{T}" /> is not empty/>
+    /// Ensures that an <see cref="IEnumerable{T}" /> is not empty.
     /// </summary>
     public static partial class EnumerableSmarts
     {
         /// <summary>
-        /// Ensures that <see cref="IEnumerable{T}" /> is not empty/>
+        /// Ensures that an <see cref="IEnumerable{T}" /> is not empty.
         /// </summary>
         /// <param name="origin">Enumerable</param>
         public static IEnumerable<T> AssertNotEmpty<T>(this IEnumerable<T> origin) => new AssertNotEmpty<T>(origin);
 
         /// <summary>
-        /// Ensures that <see cref="IEnumerable{T}" /> is not empty/>
+        /// Ensures that an <see cref="IEnumerable{T}" /> is not empty.
         /// </summary>
         /// <param name="origin">Enumerable</param>
         /// <param name="ex">Execption to be thrown if empty</param>

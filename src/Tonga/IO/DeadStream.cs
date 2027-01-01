@@ -8,12 +8,12 @@ using System.IO;
 namespace Tonga.IO
 {
     /// <summary>
-    /// Stream with killed methods.
+    /// Stream whose methods do nothing.
     /// </summary>
     public sealed class DeadStream : Stream
     {
         /// <summary>
-        /// Stream with killed methods.
+        /// Stream whose methods do nothing.
         /// </summary>
         public DeadStream()
         { }

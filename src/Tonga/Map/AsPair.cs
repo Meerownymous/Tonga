@@ -6,7 +6,7 @@ using Tonga.Scalar;
 namespace Tonga.Map
 {
     /// <summary>
-    /// Key-value pair matching a key type to specified type value.
+    /// Key-value pair with a typed key and a typed value.
     /// </summary>
     public sealed class AsPair<TKey, TValue> : IPair<TKey, TValue>
     {
@@ -15,7 +15,7 @@ namespace Tonga.Map
         private readonly bool isLazy;
 
         /// <summary>
-        /// Key-value pair matching a key type to specified type value.
+        /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public AsPair(TKey key, Func<TValue> value) : this(
             () => new KeyValuePair<TKey, Func<TValue>>(key, value),
@@ -24,7 +24,7 @@ namespace Tonga.Map
         {   }
 
         /// <summary>
-        /// Key-value pair matching a key type to specified type value.
+        /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public AsPair(TKey key, TValue value) : this(
             () => new KeyValuePair<TKey, Func<TValue>>(key, () => value),
@@ -33,13 +33,13 @@ namespace Tonga.Map
         { }
 
         /// <summary>
-        /// Key-value pair matching a key type to specified type value.
+        /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public AsPair(IScalar<KeyValuePair<TKey, TValue>> kvp) : this(kvp.Value)
         { }
 
         /// <summary>
-        /// Key-value pair matching a key type to specified type value.
+        /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public AsPair(Func<KeyValuePair<TKey, TValue>> kvp) : this(() =>
             {
@@ -71,43 +71,43 @@ namespace Tonga.Map
     public static partial class MapSmarts
     {
         /// <summary>
-        /// Key-value pair matching a key type to specified type value.
+        /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public static IPair<TKey, TValue> AsPair<TKey, TValue>(this (TKey key, Func<TValue> value) pair)
             => new AsPair<TKey, TValue>(pair.key, pair.value);
 
         /// <summary>
-        /// Key-value pair matching a key type to specified type value.
+        /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public static IPair<TKey, TValue> AsPair<TKey, TValue>(this (TKey key, TValue value) pair)
             => new AsPair<TKey, TValue>(pair.key, pair.value);
 
         /// <summary>
-        /// Key-value pair matching a key type to specified type value.
+        /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public static IPair<TKey, TValue> AsPair<TKey, TValue>(this TKey key, Func<TValue> value)
             => new AsPair<TKey, TValue>(key, value);
 
         /// <summary>
-        /// Key-value pair matching a key type to specified type value.
+        /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public static IPair<TKey, TKey> AsPair<TKey>(this TKey key, Action act)
             => new PairWithoutValue<TKey>(key, act);
 
         /// <summary>
-        /// Key-value pair matching a key type to specified type value.
+        /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public static IPair<TKey, TValue> AsPair<TKey, TValue>(this IScalar<KeyValuePair<TKey, TValue>> kvp)
             => new AsPair<TKey, TValue>(kvp);
 
         /// <summary>
-        /// Key-value pair matching a key type to specified type value.
+        /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public static IPair<TKey, TValue> AsPair<TKey, TValue>(this KeyValuePair<TKey, TValue> kvp)
             => new AsPair<TKey, TValue>(kvp);
 
         /// <summary>
-        /// Key-value pair matching a key type to specified type value.
+        /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public static IPair<TKey, TValue> AsPair<TKey, TValue>(this Func<KeyValuePair<TKey, TValue>> kvp)
             => new AsPair<TKey, TValue>(kvp);

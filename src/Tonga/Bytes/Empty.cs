@@ -14,7 +14,7 @@ public sealed class Empty : IBytes
     { }
 
     /// <summary>
-    /// Get the content as byte array.
+    /// Get the content as a byte array.
     /// </summary>
     /// <returns>content as byte array</returns>
     public byte[] Raw() => [];

@@ -6,7 +6,7 @@ using Tonga.Fact;
 namespace Tonga.Number;
 
 /// <summary>
-/// Checks if two Numbers are similar with a given accuracy
+/// Checks if two numbers are similar within a given accuracy.
 /// </summary>
 public sealed class IsSimilar(INumber first, INumber second, int accuracy = 0) : FactEnvelope(() =>
     {

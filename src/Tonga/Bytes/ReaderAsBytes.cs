@@ -74,7 +74,7 @@ public sealed class ReaderAsBytes : IBytes, IDisposable
     }
 
     /// <summary>
-    /// Get the content as byte array.
+    /// Get the content as a byte array.
     /// </summary>
     /// <returns>content as a byte array.</returns>
     public byte[] Raw() => this.bytes.Value;

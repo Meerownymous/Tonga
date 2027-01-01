@@ -4,14 +4,14 @@ using System.Collections.Generic;
 namespace Tonga.Map
 {
     /// <summary>
-    /// Simplified map building.
+    /// Envelope for maps.
     /// </summary>
     public abstract class MapEnvelope<Key, Value> : IMap<Key, Value>
     {
         private readonly IMap<Key, Value> origin;
 
         /// <summary>
-        /// Simplified map building.
+        /// Envelope for maps.
         /// </summary>
         public MapEnvelope(IMap<Key, Value> origin)
         {

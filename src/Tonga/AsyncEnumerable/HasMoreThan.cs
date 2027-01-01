@@ -6,8 +6,7 @@ using Tonga.Fact;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// Tells if an async enumerable has more than the specified items.
-/// Reads no more items than needed to decide.
+/// Tells if an async enumerable has more items than the given number. Reads no more items than needed to decide.
 /// </summary>
 public sealed class HasMoreThan<T>(int amount, IAsyncEnumerable<T> source) : AsyncFactEnvelope(
     async cancellation =>
@@ -33,7 +32,7 @@ public sealed class HasMoreThan<T>(int amount, IAsyncEnumerable<T> source) : Asy
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// Tells if an async enumerable has more than the specified items.
+    /// Tells if an async enumerable has more items than the given number.
     /// </summary>
     public static IAsyncFact HasMoreThan<T>(this IAsyncEnumerable<T> source, int amount) =>
         new HasMoreThan<T>(amount, source);

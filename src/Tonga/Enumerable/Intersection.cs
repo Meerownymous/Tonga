@@ -80,7 +80,7 @@ namespace Tonga.Enumerable
             new Intersection<T>(a, b, compare);
 
         /// <summary>
-        /// Union objects in two enumerables.
+        /// Intersection of two enumerables.
         /// </summary>
         public static IEnumerable<T> AsIntersection<T>(this IEnumerable<T> a, IEnumerable<T> b) =>
             new Intersection<T>(a, b);

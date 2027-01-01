@@ -1,7 +1,7 @@
 namespace Tonga.Pipe;
 
 /// <summary>
-/// Ternary pipe yielding based on a condition.
+/// Pipe whose output depends on a condition.
 /// </summary>
 public sealed class Conditional<In, Out>(
     System.Func<In, bool> condition,
@@ -12,7 +12,7 @@ public sealed class Conditional<In, Out>(
 )
 {
     /// <summary>
-    /// Ternary pipe yielding based on a condition.
+    /// Pipe whose output depends on a condition.
     /// </summary>
     public Conditional(
         IFact condition,
@@ -26,7 +26,7 @@ public sealed class Conditional<In, Out>(
     { }
 
     /// <summary>
-    /// Ternary pipe yielding based on a condition.
+    /// Pipe whose output depends on a condition.
     /// </summary>
     public Conditional(
         IFact condition,
@@ -40,7 +40,7 @@ public sealed class Conditional<In, Out>(
     { }
 
     /// <summary>
-    /// Ternary pipe yielding based on a condition.
+    /// Pipe whose output depends on a condition.
     /// </summary>
     public Conditional(
         System.Func<In, bool> condition,

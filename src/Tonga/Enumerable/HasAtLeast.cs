@@ -5,8 +5,7 @@ using Tonga.Fact;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Tells if an enumerable has at least the specified item count.
-/// Reads no more items than needed to decide.
+/// Tells if an enumerable has at least the given number of items. Reads no more items than needed to decide.
 /// </summary>
 public sealed class HasAtLeast(int amount, IEnumerable source) : FactEnvelope(
     () =>
@@ -24,7 +23,7 @@ public sealed class HasAtLeast(int amount, IEnumerable source) : FactEnvelope(
 public static partial class EnumerableSmarts
 {
     /// <summary>
-    /// Tells if an enumerable has at least the specified item count.
+    /// Tells if an enumerable has at least the given number of items.
     /// </summary>
     public static IFact HasAtLeast(this IEnumerable source, int amount) => new HasAtLeast(amount, source);
 }

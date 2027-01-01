@@ -7,12 +7,12 @@ using Tonga.Text;
 namespace Tonga.IO.Error
 {
     /// <summary>
-    /// When a resource cannot be found.
+    /// Exception for a resource that cannot be found.
     /// </summary>
     public class ResourceNotFoundException : Exception
     {
         /// <summary>
-        /// Tell which one was searched for and which are available.
+        /// Tells which resource was searched for and which ones are available.
         /// </summary>
         /// <param name="missing">the missing one</param>
         /// <param name="container">the searched container</param>

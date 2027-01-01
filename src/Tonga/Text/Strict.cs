@@ -10,7 +10,7 @@ using Tonga.Scalar;
 namespace Tonga.Text;
 
 /// <summary>
-/// A strict text which can only be one of the specified valid texts.
+/// A strict text which can only be one of the given valid texts.
 /// </summary>
 public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<StringComparison> stringComparer) : TextEnvelope(
     () => {
@@ -33,7 +33,7 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
 )
 {
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts, ignoring case.
+    /// A strict text which can only be one of the given valid texts, ignoring case.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="valid">The valid texts</param>
@@ -44,7 +44,7 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
     { }
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts, ignoring case.
+    /// A strict text which can only be one of the given valid texts, ignoring case.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="valid">The valid texts</param>
@@ -56,7 +56,7 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
     { }
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts.
+    /// A strict text which can only be one of the given valid texts.
     /// </summary>
     public Strict(string candidate, bool ignoreCase, params string[] valid) : this(
         candidate, ignoreCase, valid.AsEnumerable()
@@ -64,7 +64,7 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
     { }
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts.
+    /// A strict text which can only be one of the given valid texts.
     /// </summary>
     public Strict(string candidate, bool ignoreCase, IEnumerable<string> valid) : this(
         candidate.AsText(),
@@ -74,7 +74,7 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
     { }
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts, ignoring case.
+    /// A strict text which can only be one of the given valid texts, ignoring case.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="valid">The valid texts</param>
@@ -84,7 +84,7 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
     { }
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts.
+    /// A strict text which can only be one of the given valid texts.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="ignoreCase">Ignore case in the canidate and valid texts</param>
@@ -97,7 +97,7 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
     { }
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts, ignoring case.
+    /// A strict text which can only be one of the given valid texts, ignoring case.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="valid">The valid texts</param>
@@ -105,7 +105,7 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
     { }
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts.
+    /// A strict text which can only be one of the given valid texts.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="ignoreCase">Ignore case in the canidate and valid texts</param>
@@ -118,7 +118,7 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
     { }
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts, ignoring case.
+    /// A strict text which can only be one of the given valid texts, ignoring case.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="valid">The valid texts</param>
@@ -130,7 +130,7 @@ public sealed class Strict(IText candidate, IEnumerable<IText> valid, Func<Strin
     { }
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts.
+    /// A strict text which can only be one of the given valid texts.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="ignoreCase">Ignore case in the canidate and valid texts</param>
@@ -161,7 +161,7 @@ public static partial class TextSmarts
         => new Strict(candidate, valid, stringComparer);
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts, ignoring case.
+    /// A strict text which can only be one of the given valid texts, ignoring case.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="valid">The valid texts</param>
@@ -169,7 +169,7 @@ public static partial class TextSmarts
         new Strict(candidate, valid);
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts, ignoring case.
+    /// A strict text which can only be one of the given valid texts, ignoring case.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="valid">The valid texts</param>
@@ -177,19 +177,19 @@ public static partial class TextSmarts
         new Strict(candidate, valid);
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts.
+    /// A strict text which can only be one of the given valid texts.
     /// </summary>
     public static IText AsStrict(this string candidate, bool ignoreCase, params string[] valid) =>
         new Strict(candidate, ignoreCase, valid);
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts.
+    /// A strict text which can only be one of the given valid texts.
     /// </summary>
     public static IText AsStrict(this string candidate, bool ignoreCase, IEnumerable<string> valid) =>
         new Strict(candidate, ignoreCase, valid);
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts, ignoring case.
+    /// A strict text which can only be one of the given valid texts, ignoring case.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="valid">The valid texts</param>
@@ -197,7 +197,7 @@ public static partial class TextSmarts
         new Strict(candidate, valid);
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts.
+    /// A strict text which can only be one of the given valid texts.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="ignoreCase">Ignore case in the canidate and valid texts</param>
@@ -206,7 +206,7 @@ public static partial class TextSmarts
         new Strict(candidate, ignoreCase, valid);
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts, ignoring case.
+    /// A strict text which can only be one of the given valid texts, ignoring case.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="valid">The valid texts</param>
@@ -214,7 +214,7 @@ public static partial class TextSmarts
         new Strict(candidate, valid);
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts.
+    /// A strict text which can only be one of the given valid texts.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="ignoreCase">Ignore case in the canidate and valid texts</param>
@@ -223,7 +223,7 @@ public static partial class TextSmarts
         new Strict(candidate, ignoreCase, valid);
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts, ignoring case.
+    /// A strict text which can only be one of the given valid texts, ignoring case.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="valid">The valid texts</param>
@@ -231,7 +231,7 @@ public static partial class TextSmarts
         new Strict(candidate, valid);
 
     /// <summary>
-    /// A strict text which can only be one of the specified valid texts.
+    /// A strict text which can only be one of the given valid texts.
     /// </summary>
     /// <param name="candidate">The canidate to check for valid texts</param>
     /// <param name="ignoreCase">Ignore case in the canidate and valid texts</param>

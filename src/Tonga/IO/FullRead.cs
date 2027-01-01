@@ -6,7 +6,7 @@ using Tonga.Tap;
 namespace Tonga.IO;
 
 /// <summary>
-/// Reads all content of a given input and then resets it.
+/// Reads the whole given input. Then it closes the input, or resets it if it should stay open.
 /// </summary>
 public sealed class FullRead(Func<Stream> source, bool flush = true, bool close = true) : ITap
 {
@@ -46,13 +46,13 @@ public sealed class FullRead(Func<Stream> source, bool flush = true, bool close 
 public static partial class IOSmarts
 {
     /// <summary>
-    /// Reads all content of a given input and then resets it.
+    /// Reads the whole given input. Then it closes the input, or resets it if it should stay open.
     /// </summary>
     public static ITap FullRead(this IConduit conduit, bool flush = true, bool close = true) =>
         new FullRead(conduit, flush, close);
 
     /// <summary>
-    /// Reads all content of a given input and then resets it.
+    /// Reads the whole given input. Then it closes the input, or resets it if it should stay open.
     /// </summary>
     public static ITap FullRead(this Stream stream, bool flush = true, bool close = true) =>
         new FullRead(stream, flush, close);

@@ -1,7 +1,7 @@
 namespace Tonga.Map
 {
     /// <summary>
-    /// Simplification of Pair-building.
+    /// Envelope for pairs.
     /// </summary>
     public abstract class PairEnvelope<TKey, TValue>(IPair<TKey, TValue> origin) : IPair<TKey, TValue>
     {

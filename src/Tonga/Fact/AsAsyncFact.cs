@@ -5,18 +5,18 @@ using System.Threading.Tasks;
 namespace Tonga.Fact;
 
 /// <summary>
-/// An awaited condition as a fact.
+/// An awaited condition as an async fact.
 /// </summary>
 public sealed class AsAsyncFact(Func<CancellationToken, ValueTask<bool>> condition) : IAsyncFact
 {
     /// <summary>
-    /// An awaited condition as a fact.
+    /// An awaited condition as an async fact.
     /// </summary>
     public AsAsyncFact(Func<ValueTask<bool>> condition) : this(_ => condition())
     { }
 
     /// <summary>
-    /// A ready condition as a fact.
+    /// A ready condition as an async fact.
     /// </summary>
     public AsAsyncFact(bool condition) : this(_ => new ValueTask<bool>(condition))
     { }
@@ -36,7 +36,7 @@ public sealed class AsAsyncFact(Func<CancellationToken, ValueTask<bool>> conditi
 public static partial class AsFactSmarts
 {
     /// <summary>
-    /// An awaited condition as a fact.
+    /// An awaited condition as an async fact.
     /// </summary>
     public static IAsyncFact AsFact(this Func<ValueTask<bool>> condition) => new AsAsyncFact(condition);
 

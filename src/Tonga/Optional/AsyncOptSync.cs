@@ -5,8 +5,8 @@ using System.Threading.Tasks;
 namespace Tonga.Optional;
 
 /// <summary>
-/// A sync <see cref="IOptional{TValue}"/> as an <see cref="IAsyncOptional{TValue}"/>.
-/// The sync optional is consulted when this one is awaited, not when it is built.
+/// A sync <see cref="IOptional{TValue}"/> as an <see cref="IAsyncOptional{TValue}"/>. The sync optional is only asked when
+/// you await this one.
 /// </summary>
 public sealed class AsyncOptSync<TValue> : IAsyncOptional<TValue>
 {
@@ -47,7 +47,7 @@ public sealed class AsyncOptSync<TValue> : IAsyncOptional<TValue>
 
         if (has)
         {
-            // asking for the value is what materialises it, so only ask when something wants it
+            // Asking for the value is what produces it, so we only ask if something needs it.
             if (this.acts)
                 await this.ifHas(optional.Value(), cancellation);
         }

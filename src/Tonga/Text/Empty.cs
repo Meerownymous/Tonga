@@ -5,7 +5,7 @@ using System;
 namespace Tonga.Text
 {
     /// <summary>
-    /// A blank text.
+    /// An empty text.
     /// </summary>
     public sealed class Empty() : IText
     {

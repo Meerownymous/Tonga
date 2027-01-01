@@ -4,13 +4,13 @@ using Tonga.Pipe;
 namespace Tonga.Scalar
 {
     /// <summary>
-    /// <see cref="IScalar{T}"/> which will retry multiple times before throwing an exception.
+    /// <see cref="IScalar{T}"/> which retries multiple times before it throws an exception.
     /// </summary>
     /// <typeparam name="T"></typeparam>
     public sealed class RetryOnError<T> : ScalarEnvelope<T>
     {
         /// <summary>
-        /// <see cref="IScalar{T}"/> which will retry multiple times before throwing an exception.
+        /// <see cref="IScalar{T}"/> which retries multiple times before it throws an exception.
         /// </summary>
         /// <param name="origin">func to retry when needed</param>
         /// <param name="attempts">how often to retry</param>
@@ -21,7 +21,7 @@ namespace Tonga.Scalar
         { }
 
         /// <summary>
-        /// <see cref="IScalar{T}"/> which will retry multiple times before throwing an exception.
+        /// <see cref="IScalar{T}"/> which retries multiple times before it throws an exception.
         /// </summary>
         /// <param name="scalar">scalar to retry when needed</param>
         /// <param name="attempts">how often to retry</param>
@@ -46,7 +46,7 @@ namespace Tonga.Scalar
     public static partial class ScalarSmarts
     {
         /// <summary>
-        /// <see cref="IScalar{T}"/> which will retry multiple times before throwing an exception.
+        /// <see cref="IScalar{T}"/> which retries multiple times before it throws an exception.
         /// </summary>
         /// <param name="scalar">func to retry when needed</param>
         /// <param name="attempts">how often to retry</param>
@@ -54,7 +54,7 @@ namespace Tonga.Scalar
             => new RetryOnError<T>(scalar, attempts);
 
         /// <summary>
-        /// <see cref="IScalar{T}"/> which will retry multiple times before throwing an exception.
+        /// <see cref="IScalar{T}"/> which retries multiple times before it throws an exception.
         /// </summary>
         /// <param name="scalar">scalar to retry when needed</param>
         /// <param name="attempts">how often to retry</param>
@@ -62,7 +62,8 @@ namespace Tonga.Scalar
             => new RetryOnError<T>(scalar, attempts);
 
         /// <summary>
-        /// <see cref="IScalar{T}"/> which will retry until the given condition <see cref="Func{In, Out}"/> matches before throwing an exception.
+        /// <see cref="IScalar{T}"/> which retries until the given condition <see cref="Func{In, Out}"/> matches, and then
+        /// throws an exception.
         /// </summary>
         /// <param name="scalar">scalar to retry when needed</param>
         /// <param name="exit"></param>

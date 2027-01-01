@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 namespace Tonga.AsyncEnumerable;
 
 /// <summary>
-/// Mapped content of an <see cref="IAsyncEnumerable{T}"/> to another type using the given function.
+/// Content of an <see cref="IAsyncEnumerable{T}"/>, mapped to another type with the given function.
 /// </summary>
 /// <typeparam name="In">type of input elements</typeparam>
 /// <typeparam name="Out">type of mapped elements</typeparam>
@@ -32,7 +32,7 @@ public sealed class Mapped<In, Out>(Func<In, int, CancellationToken, ValueTask<O
     { }
 
     /// <summary>
-    /// Mapped content of an <see cref="IAsyncEnumerable{T}"/> using an awaited function.
+    /// Content of an <see cref="IAsyncEnumerable{T}"/>, mapped with an awaited function.
     /// </summary>
     public Mapped(Func<In, ValueTask<Out>> fnc, IAsyncEnumerable<In> src) : this(
         (item, _, _) => fnc(item),
@@ -41,7 +41,7 @@ public sealed class Mapped<In, Out>(Func<In, int, CancellationToken, ValueTask<O
     { }
 
     /// <summary>
-    /// Mapped content of an <see cref="IAsyncEnumerable{T}"/> using an awaited function.
+    /// Content of an <see cref="IAsyncEnumerable{T}"/>, mapped with an awaited function.
     /// </summary>
     public Mapped(Func<In, int, ValueTask<Out>> fnc, IAsyncEnumerable<In> src) : this(
         (item, index, _) => fnc(item, index),
@@ -62,25 +62,25 @@ public sealed class Mapped<In, Out>(Func<In, int, CancellationToken, ValueTask<O
 public static partial class AsyncEnumerableSmarts
 {
     /// <summary>
-    /// Mapped content of an <see cref="IAsyncEnumerable{T}"/> to another type.
+    /// Content of an <see cref="IAsyncEnumerable{T}"/>, mapped to another type.
     /// </summary>
     public static IAsyncEnumerable<Out> AsMapped<In, Out>(this IAsyncEnumerable<In> src, Func<In, Out> fnc) =>
         new Mapped<In, Out>(fnc, src);
 
     /// <summary>
-    /// Mapped content of an <see cref="IAsyncEnumerable{T}"/> to another type, with index.
+    /// Content of an <see cref="IAsyncEnumerable{T}"/>, mapped to another type, with index.
     /// </summary>
     public static IAsyncEnumerable<Out> AsMapped<In, Out>(this IAsyncEnumerable<In> src, Func<In, int, Out> fnc) =>
         new Mapped<In, Out>(fnc, src);
 
     /// <summary>
-    /// Mapped content of an <see cref="IAsyncEnumerable{T}"/> using an awaited function.
+    /// Content of an <see cref="IAsyncEnumerable{T}"/>, mapped with an awaited function.
     /// </summary>
     public static IAsyncEnumerable<Out> AsMapped<In, Out>(this IAsyncEnumerable<In> src, Func<In, ValueTask<Out>> fnc) =>
         new Mapped<In, Out>(fnc, src);
 
     /// <summary>
-    /// Mapped content of an <see cref="IAsyncEnumerable{T}"/> using an awaited function, with index.
+    /// Content of an <see cref="IAsyncEnumerable{T}"/>, mapped with an awaited function, with index.
     /// </summary>
     public static IAsyncEnumerable<Out> AsMapped<In, Out>(
         this IAsyncEnumerable<In> src, Func<In, int, ValueTask<Out>> fnc

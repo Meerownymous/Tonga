@@ -8,8 +8,7 @@ using Tonga.Scalar;
 namespace Tonga.IO;
 
 /// <summary>
-/// A zip input mapped from a given zip input
-/// Maps the zip entry paths according to the given mapping function
+/// A zip archive whose entry paths are changed by the given mapping function.
 /// </summary>
 public sealed class ZipMappedPaths(Func<string, string> mapping, IConduit zip) : IConduit
 {

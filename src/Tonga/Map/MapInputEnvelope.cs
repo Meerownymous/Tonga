@@ -1,14 +1,14 @@
 namespace Tonga.Map
 {
     /// <summary>
-    /// Envelope for LookupInput.
+    /// Envelope for map inputs.
     /// </summary>
     public sealed class MapInputEnvelope<Key,Value> : IMapInput<Key,Value>
     {
         private readonly IMapInput<Key, Value> origin;
 
         /// <summary>
-        /// Envelope for LookupInput.
+        /// Envelope for map inputs.
         /// </summary>
         public MapInputEnvelope(IMapInput<Key,Value> origin)
         {

@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 namespace Tonga.IO
 {
     /// <summary>
-    /// Digest Envelope
+    /// Envelope for digests.
     /// </summary>
     public abstract class DigestEnvelope(IConduit source, System.Func<HashAlgorithm> algorithmFactory) : IBytes
     {

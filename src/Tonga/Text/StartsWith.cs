@@ -16,7 +16,7 @@ public sealed class StartsWith(IText text, IText start) : FactEnvelope(() =>
 })
 {
     /// <summary>
-    /// Tells if a <see cref="IText"/> starts with a given <see cref="string"/>
+    /// Tells if an <see cref="IText"/> starts with a given <see cref="string"/>
     /// </summary>
     public StartsWith(IText text, string start) : this(
         text,
@@ -28,13 +28,13 @@ public sealed class StartsWith(IText text, IText start) : FactEnvelope(() =>
 public static partial class TextSmarts
 {
     /// <summary>
-    /// Tells if a <see cref="IText"/> starts with a given <see cref="string"/>
+    /// Tells if an <see cref="IText"/> starts with a given <see cref="string"/>
     /// </summary>
     public static IFact AsStartsWith(this IText text, string start) =>
         new StartsWith(text, start);
 
     /// <summary>
-    /// Tells if a <see cref="IText"/> starts with a given <see cref="string"/>
+    /// Tells if an <see cref="IText"/> starts with a given <see cref="string"/>
     /// </summary>
     public static IFact AsStartsWith(this IText text, IText start) =>
         new StartsWith(text, start);

@@ -8,20 +8,20 @@ using Tonga.List;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// A <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
+/// An <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
 /// </summary>
 /// <typeparam name="T">type of elements</typeparam>
 public sealed class Sorted<T>(Comparer<T> cmp, IEnumerable<T> src) : IEnumerable<T>
 {
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> with the given items sorted by default.
+    /// An <see cref="IEnumerable{T}"/> of the given items, sorted with the default comparer.
     /// </summary>
     /// <param name="src">enumerable to sort</param>
     public Sorted(params T[] src) : this(Comparer<T>.Default, src)
     { }
 
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
+    /// An <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
     /// </summary>
     /// <param name="src">enumerable to sort</param>
     public Sorted(IEnumerable<T> src) : this(Comparer<T>.Default, src)
@@ -47,24 +47,24 @@ public sealed class Sorted<T>(Comparer<T> cmp, IEnumerable<T> src) : IEnumerable
 }
 
 /// <summary>
-/// A <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
+/// An <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
 /// </summary>
 public static partial class EnumerableSmarts
 {
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> with the given items sorted by default.
+    /// An <see cref="IEnumerable{T}"/> of the given items, sorted with the default comparer.
     /// </summary>
     public static IEnumerable<T> AsSorted<T>(this T[] src) where T : IComparable<T> =>
         new Sorted<T>(src);
 
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
+    /// An <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
     /// </summary>
     public static IEnumerable<T> AsSorted<T>(this IEnumerable<T> src) where T : IComparable<T> =>
         new Sorted<T>(src);
 
     /// <summary>
-    /// A <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
+    /// An <see cref="IEnumerable{T}"/> sorted by the given <see cref="Comparer{T}"/>.
     /// </summary>
     public static IEnumerable<T> AsSorted<T>(this IEnumerable<T> src, Comparer<T> cmp) =>
         new Sorted<T>(cmp, src);

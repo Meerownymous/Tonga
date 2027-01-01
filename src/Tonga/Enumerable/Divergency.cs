@@ -7,7 +7,7 @@ using System.Runtime.CompilerServices;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Items which do only exist in only one of the enumerables.
+/// Items that exist in only one of the enumerables.
 /// </summary>
 /// <typeparam name="T"></typeparam>
 public class Divergency<T>(IEnumerable<IEnumerable<T>> sources, Func<T, bool> match) : IEnumerable<T>
@@ -16,7 +16,7 @@ public class Divergency<T>(IEnumerable<IEnumerable<T>> sources, Func<T, bool> ma
         new AsEnumerable<T>(() => Produced(sources.Select(s => s.AsFiltered(match))));
 
     /// <summary>
-    /// Items which do only exist in only one of the enumerables.
+    /// Items that exist in only one of the enumerables.
     /// </summary>
     public Divergency(params IEnumerable<T>[] sources) : this(sources, _ => true) { }
 
@@ -60,7 +60,7 @@ public class Divergency<T>(IEnumerable<IEnumerable<T>> sources, Func<T, bool> ma
 public static partial class EnumerableSmarts
 {
     /// <summary>
-    /// Items which do only exist in only one of the enumerables.
+    /// Items that exist in only one of the enumerables.
     /// </summary>
     public static IEnumerable<TItem> AsDivergency<TItem>(
         this IEnumerable<TItem>[] sources
@@ -68,7 +68,7 @@ public static partial class EnumerableSmarts
         new Divergency<TItem>(sources);
 
     /// <summary>
-    /// Items which do only exist in only one of the enumerables.
+    /// Items that exist in only one of the enumerables.
     /// </summary>
     public static IEnumerable<TItem> AsDivergency<TItem>(
         this IEnumerable<TItem>[] sources,
@@ -77,7 +77,7 @@ public static partial class EnumerableSmarts
         new Divergency<TItem>(sources, match);
 
     /// <summary>
-    /// Items which do only exist in only one of the enumerables.
+    /// Items that exist in only one of the enumerables.
     /// </summary>
     public static IEnumerable<TItem> AsDivergency<TItem>(
         this IEnumerable<IEnumerable<TItem>> sources
@@ -85,7 +85,7 @@ public static partial class EnumerableSmarts
         new Divergency<TItem>(sources);
 
     /// <summary>
-    /// Items which do only exist in only one of the enumerables.
+    /// Items that exist in only one of the enumerables.
     /// </summary>
     public static IEnumerable<TItem> AsDivergency<TItem>(
         this IEnumerable<IEnumerable<TItem>> sources,

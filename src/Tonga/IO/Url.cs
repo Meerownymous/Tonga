@@ -5,12 +5,12 @@ using System;
 namespace Tonga.IO
 {
     /// <summary>
-    /// www <see cref="Uri"/> from a <see cref="string"/> which checks for format.
+    /// Web <see cref="Uri"/> from a <see cref="string"/>. Checks the format.
     /// </summary>
     public sealed class Url(string src) : IScalar<Uri>
     {
         /// <summary>
-        /// Get the uri.
+        /// Get the Uri.
         /// </summary>
         /// <returns></returns>
         public Uri Value()

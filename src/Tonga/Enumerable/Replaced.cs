@@ -7,7 +7,7 @@ using System.Collections.Generic;
 namespace Tonga.Enumerable;
 
 /// <summary>
-/// Items are replaced if they match a condition.
+/// Async enumerable whose items are replaced if they match a condition.
 /// </summary>
 /// <typeparam name="T">type of items in enumerable</typeparam>
 public sealed class Replaced<T>(IEnumerable<T> origin, Func<T, bool> condition, T replacement) : IEnumerable<T>
@@ -16,7 +16,7 @@ public sealed class Replaced<T>(IEnumerable<T> origin, Func<T, bool> condition, 
         new AsEnumerable<T>(() => Produced(origin, condition, replacement));
 
     /// <summary>
-    /// Items are replaced if they match a condition.
+    /// Async enumerable whose items are replaced if they match a condition.
     /// </summary>
     /// <param name="origin">enumerable</param>
     /// <param name="index">index at which to replace the item</param>
@@ -51,18 +51,18 @@ public sealed class Replaced<T>(IEnumerable<T> origin, Func<T, bool> condition, 
 }
 
 /// <summary>
-/// Items are replaced if they match a condition.
+/// Async enumerable whose items are replaced if they match a condition.
 /// </summary>
 public static partial class EnumerableSmarts
 {
     /// <summary>
-    /// A <see cref="IEnumerable"/> whose items are replaced if they match a condition.
+    /// An <see cref="IEnumerable"/> whose items are replaced if they match a condition.
     /// </summary>
     public static IEnumerable<T> AsReplaced<T>(this IEnumerable<T> origin, Func<T, bool> condition, T replacement) =>
         new Replaced<T>(origin, condition, replacement);
 
     /// <summary>
-    /// Item at a given index is replaced.
+    /// Async enumerable whose item at a given index is replaced.
     /// </summary>
     public static IEnumerable<T> AsReplaced<T>(this IEnumerable<T> origin, int index, T replacement) =>
         new Replaced<T>(origin, index, replacement);

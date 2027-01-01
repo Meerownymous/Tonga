@@ -51,7 +51,7 @@ namespace Tonga.Enumerable
         { }
 
         /// <summary>
-        /// The greatest item in the given items.
+        /// The greatest of the given items.
         /// </summary>
         /// <param name="items">list of items</param>
         public Maximum(params T[] items) : this(
@@ -92,7 +92,7 @@ namespace Tonga.Enumerable
             => new Maximum<T>(items);
 
         /// <summary>
-        /// The greatest item in the given items.
+        /// The greatest of the given items.
         /// </summary>
         /// <param name="items">list of items</param>
         public static IScalar<T> Maximum<T>(this T[] items)

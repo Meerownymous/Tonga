@@ -5,8 +5,8 @@ namespace Tonga.Fact;
 /// <summary>
 /// An <see cref="IAsyncFact"/> as a plain <see cref="IFact"/>.
 /// <para>
-/// Checking blocks the calling thread until the source answers. On a thread with a
-/// synchronization context that runs continuations on that same thread, this deadlocks.
+/// Checking blocks the calling thread until the source answers. This deadlocks if a synchronization context runs
+/// continuations on that same thread.
 /// </para>
 /// </summary>
 public sealed class AsSync(IAsyncFact origin, CancellationToken cancellation) : IFact

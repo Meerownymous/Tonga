@@ -1,29 +1,11 @@
-### Please check if the PR fulfills these requirements
-- [ ] I made sure that my code builds
-- [ ] I merged master into this branch before pushing
-- [ ] The commit message follows our guidelines
-- [ ] Tests for the changes have been added (for bug fixes / features)
-- [ ] Docs have been added / updated (for bug fixes / features)
+<!-- 150 words for the whole description. -->
 
-### What kind of change does this PR introduce? (check one with "x")
-- [ ] Bugfix
-- [ ] Feature
-- [ ] Code style update (formatting, local variables)
-- [ ] Refactoring (no functional changes, no API changes)
-- [ ] Build related changes
-- [ ] CI related changes
-- [ ] Other... Please describe:
+## Goal
 
-### What is the current behavior? (You can also link to an open issue here)
-<!-- Describe the current behavior or link to an open issue -->
+## What
 
-### What is the new behavior?
-<!-- Describe the new behavior -->
+## Why
 
-### Does this PR introduce a breaking change? (check one with "x")
-- [ ] Yes
-- [ ] No
+## Verified
 
-### If this PR contains a breaking change, please describe the impact and migration path for existing applications
-
-###  Other information
+- 

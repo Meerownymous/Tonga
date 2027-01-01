@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Holds a text to its form and its limits.
+
+usage: prose-check adr FILE... | readme FILE | issue FILE | pr FILE | title TEXT | commit TEXT
+
+A repo adds the words that begin no order, such as its name, in .prose-check-words
+(one a line, in the current directory) or in PROSE_CHECK_WORDS (separated by spaces).
+"""
+import os
+import re
+import sys
+
+SENTENCE_WORDS = 25
+FORMS = {
+    "adr": (["Decision", "Why", "Consequences"], 250, ["Format", "Measured"]),
+    "issue": (["Goal", "Why", "Today", "Done when"], 150, []),
+    "pr": (["Goal", "What", "Why", "Verified"], 150, []),
+}
+UNSAID = {
+    r"\bsave (?=\w+ tests?\b)": "except",
+    r"\b(?:unchecked|unmeasured):": "'Not tested: …' or 'We didn't measure …'",
+    r", for (?=(?:no|only|nothing)\b)": "because",
+    r"\balso if\b": "even if",
+    r"\bin place of\b": "instead of",
+    r"\b(?:orders?|routes?|logins?|names?|users?|items?) alone\b": "only",
+}
+README_SENTENCES = 4
+TITLE_WORDS = 15
+COMMIT_WORDS = 20
+NO_VERBS = {"a", "an", "the", "every", "each", "no", "this", "that", "these", "those", "one", "all", "its", "our", "we"}
+NO_VERBS |= {added.lower() for added in os.environ.get("PROSE_CHECK_WORDS", "").split()}
+if os.path.exists(".prose-check-words"):
+    NO_VERBS |= {added.lower() for added in open(".prose-check-words", encoding="utf-8").read().split()}
+README_CODE_WIDTH = 72
+BLOCK = "\n\n@@block@@\n\n"
+
+
+def prose(text, mark=""):
+    """The text with front matter, code, tables, links and headings left out, the given mark in place of each block."""
+    text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+    text = re.sub(r"```.*?```", mark, text, flags=re.S)
+    text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
+    text = re.sub(r"(^>.*\n)+", mark + "\n", text, flags=re.M)
+    text = re.sub(r"(^\s*\|.*\n)+", mark + "\n", text, flags=re.M)
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"`[^`]*`", "code", text)
+    return text
+
+
+def sections(text):
+    """The body under each `## Heading`, the text ahead of the first under ''."""
+    parts = re.split(r"^## +(.+?)\s*$", text, flags=re.M)
+    found = {"": parts[0]}
+    found.update(zip(parts[1::2], parts[2::2]))
+    return found
+
+
+def sentences(body):
+    body = re.sub(r"^#+ .*$", "", body, flags=re.M)
+    body = re.sub(r"^\s*[-*] ", ". ", body, flags=re.M)
+    return [s.strip() for s in re.split(r"(?<=[.!?:;])\s+|\n\s*\n", body) if re.search(r"\w", s)]
+
+
+def words(body):
+    return len(re.findall(r"[\w'’-]+", re.sub(r"^#+ .*$", "", body, flags=re.M)))
+
+
+def long_sentences(body):
+    return [s for s in sentences(body) if words(s) > SENTENCE_WORDS]
+
+
+def unsaid_phrases(body):
+    """Phrases that nobody says to a colleague, with what to write there."""
+    return [
+        f"nobody says '{found.group().strip(' ,')}', write {better}"
+        for phrase, better in UNSAID.items()
+        for found in re.finditer(phrase, body, flags=re.I)
+    ]
+
+
+def form_faults(kind, text):
+    blocks, limit, free = FORMS[kind]
+    found = sections(prose(text))
+    faults = [f"the block '## {block}' is missing" for block in blocks if block not in found]
+    counted = sum(words(body) for name, body in found.items() if name not in free)
+    if counted > limit:
+        faults.append(f"{counted} words, the limit is {limit}")
+    for name, body in found.items():
+        if name not in free:
+            faults += [f"a sentence of {words(s)} words: {s[:60]}…" for s in long_sentences(body)]
+        if kind != "adr":
+            faults += unsaid_phrases(body)
+    return faults
+
+
+def readme_faults(text):
+    faults = [
+        f"a line of code of {len(line)} characters, the limit is {README_CODE_WIDTH}: {line.strip()[:50]}…"
+        for block in re.findall(r"```.*?```", text, flags=re.S)
+        for line in block.split("\n")
+        if len(line) > README_CODE_WIDTH
+    ]
+    faults += [f"the heading '{numbered}' is numbered" for numbered in re.findall(r"^#+ \d+\. .*$", text, flags=re.M)]
+    for name, body in sections(prose(re.sub(r"^###+ ", "## ", text, flags=re.M), BLOCK)).items():
+        for stretch in body.split(BLOCK):
+            count = len(re.findall(r"[.!?](\s|$)", re.sub(r"^#+ .*$", "", stretch, flags=re.M)))
+            if count > README_SENTENCES:
+                faults.append(
+                    f"'{name or 'the opening'}' has {count} sentences in a row, the limit is {README_SENTENCES}"
+                )
+            faults += [f"'{name}': a sentence of {words(s)} words: {s[:60]}…" for s in long_sentences(stretch)]
+    return faults
+
+
+def title_faults(title, limit=TITLE_WORDS):
+    """What keeps a title of an issue, a pull request or a commit from being an order of the given words at most."""
+    text = re.sub(r"\(#\d+\)", "", title)
+    first = (re.findall(r"[\w'’-]+", text) or [""])[0].lower()
+    faults = [] if words(text) <= limit else [f"{words(text)} words, the limit is {limit}"]
+    if first in NO_VERBS or (first.endswith("s") and not first.endswith("ss")):
+        faults.append(f"'{first}' begins no order: the title begins with its verb, as in 'Add', 'Record', 'Share'")
+    return faults
+
+
+def main(kind, paths):
+    failed = False
+    for path in paths:
+        text = open(path, encoding="utf-8").read()
+        for fault in readme_faults(text) if kind == "readme" else form_faults(kind, text):
+            failed = True
+            print(f"{path}: {fault}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 3 or sys.argv[1] not in (*FORMS, "readme", "title", "commit"):
+        sys.exit(__doc__)
+    if sys.argv[1] in ("title", "commit"):
+        faults = title_faults(" ".join(sys.argv[2:]), TITLE_WORDS if sys.argv[1] == "title" else COMMIT_WORDS)
+        print("\n".join(f"{sys.argv[1]}: {fault}" for fault in faults)) if faults else None
+        sys.exit(1 if faults else 0)
+    sys.exit(main(sys.argv[1], sys.argv[2:]))

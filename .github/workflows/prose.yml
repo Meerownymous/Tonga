@@ -1,0 +1,83 @@
+name: prose
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  description:
+    # An edit of the title alone leaves the text as it was, so it is checked no second time.
+    if: github.event.action != 'edited' || github.event.changes.body
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # The body reaches the script as a file, so no word of it is read as a command.
+      BODY: ${{ github.event.issue.body || github.event.pull_request.body }}
+      KIND: ${{ github.event_name == 'issues' && 'issue' || 'pr' }}
+      NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+      - run: |
+          if ! scripts/prose-check "$KIND" "$RUNNER_TEMP/body.md" > "$RUNNER_TEMP/faults.txt"; then
+            # The log shows the faults too, for the token of a fork may not comment.
+            cat "$RUNNER_TEMP/faults.txt"
+            { echo "This text leaves the form of our templates:"; echo; sed "s|^$RUNNER_TEMP/body.md: |- |" "$RUNNER_TEMP/faults.txt"; } > "$RUNNER_TEMP/comment.md"
+            gh "$KIND" comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
+            exit 1
+          fi
+
+  title:
+    # An edit of the text alone leaves the title as it was, so it is checked no second time.
+    if: github.event.action != 'edited' || github.event.changes.title
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # The title reaches the script as an argument, so no word of it is read as a command.
+      TITLE: ${{ github.event.issue.title || github.event.pull_request.title }}
+      KIND: ${{ github.event_name == 'issues' && 'issue' || 'pr' }}
+      NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if ! scripts/prose-check title "$TITLE" > "$RUNNER_TEMP/faults.txt"; then
+            # The log shows the faults too, for the token of a fork may not comment.
+            cat "$RUNNER_TEMP/faults.txt"
+            { echo "This title leaves the form of our templates:"; echo; sed "s|^title: |- |" "$RUNNER_TEMP/faults.txt"; } > "$RUNNER_TEMP/comment.md"
+            gh "$KIND" comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/comment.md"
+            exit 1
+          fi
+
+  commits:
+    # An edit of the title or the text leaves the commits as they were; a new base changes which are its own.
+    # The commits on the base came before the pull request and are not checked, so nothing old turns red.
+    if: github.event_name == 'pull_request' && (github.event.action != 'edited' || github.event.changes.base)
+    runs-on: ubuntu-latest
+    env:
+      BASE: ${{ github.event.pull_request.base.sha }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          commits=$(git rev-list --reverse "$BASE..$HEAD")
+          failed=0
+          for commit in $commits; do
+            # The title reaches the script as an argument, so no word of it is read as a command.
+            subject=$(git log -1 --format=%s "$commit")
+            if ! faults=$(scripts/prose-check commit "$subject"); then
+              # A commit is no text of the pull request, so the faults go to the log and to no comment.
+              echo "$commit $subject"
+              echo "$faults" | sed "s|^commit: |  - |"
+              failed=1
+            fi
+          done
+          exit "$failed"

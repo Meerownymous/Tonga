@@ -123,11 +123,7 @@ public static partial class MapSmarts
     /// A map from the given keys and values.
     /// </summary>
     public static IMap<Key, Value> AsMap<Key, Value>(this (Key key, Value value)[] pairs)
-        => new AsMap<Key, Value>(
-            pairs.AsMapped(
-                pair => new AsPair<Key, Value>(pair.key, pair.value)
-            )
-        );
+        => new AsMap<Key, Value>(pairs);
 
     /// <summary>
     /// A map from the given keys and values.

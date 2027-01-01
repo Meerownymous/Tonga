@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace Tonga.Enumerable;
 
@@ -18,6 +19,13 @@ public class Divergency<T>(IEnumerable<IEnumerable<T>> sources, Func<T, bool> ma
     /// Items that exist in only one of the enumerables.
     /// </summary>
     public Divergency(params IEnumerable<T>[] sources) : this(sources, _ => true) { }
+
+    /// <summary>
+    /// Unfiltered items that only one of the enumerables holds.
+    /// </summary>
+    [OverloadResolutionPriority(-1)]
+    public Divergency(IEnumerable<IEnumerable<T>> sources) : this(sources, _ => true)
+    { }
 
     public IEnumerator<T> GetEnumerator() => result.GetEnumerator();
 
@@ -74,7 +82,7 @@ public static partial class EnumerableSmarts
     public static IEnumerable<TItem> AsDivergency<TItem>(
         this IEnumerable<IEnumerable<TItem>> sources
     ) =>
-        new Divergency<TItem>(sources.ToArray());
+        new Divergency<TItem>(sources);
 
     /// <summary>
     /// Items that exist in only one of the enumerables.
@@ -83,5 +91,5 @@ public static partial class EnumerableSmarts
         this IEnumerable<IEnumerable<TItem>> sources,
         Func<TItem, bool> match
     ) =>
-        new Divergency<TItem>(sources.ToArray(), match);
+        new Divergency<TItem>(sources, match);
 }

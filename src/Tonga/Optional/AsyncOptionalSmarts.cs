@@ -1,5 +1,4 @@
 using System;
-using System.Threading;
 using System.Threading.Tasks;
 
 namespace Tonga.Optional;
@@ -15,7 +14,7 @@ public static partial class AsyncOptionalSmarts
     public static IAsyncOptional<TValue> IfHas<TValue>(
         this IAsyncOptional<TValue> origin, Func<TValue, ValueTask> then
     ) =>
-        origin.IfHas((item, _) => then(item));
+        new IfHas<TValue>(origin, then);
 
     /// <summary>
     /// Acts on the value if there is one.
@@ -23,11 +22,7 @@ public static partial class AsyncOptionalSmarts
     public static IAsyncOptional<TValue> IfHas<TValue>(
         this IAsyncOptional<TValue> origin, Action<TValue> then
     ) =>
-        origin.IfHas((item, _) =>
-        {
-            then(item);
-            return default;
-        });
+        new IfHas<TValue>(origin, then);
 
     /// <summary>
     /// Acts if there is no value.
@@ -35,7 +30,7 @@ public static partial class AsyncOptionalSmarts
     public static IAsyncOptional<TValue> IfNot<TValue>(
         this IAsyncOptional<TValue> origin, Func<ValueTask> then
     ) =>
-        origin.IfNot(_ => then());
+        new IfNot<TValue>(origin, then);
 
     /// <summary>
     /// Acts if there is no value.
@@ -43,11 +38,7 @@ public static partial class AsyncOptionalSmarts
     public static IAsyncOptional<TValue> IfNot<TValue>(
         this IAsyncOptional<TValue> origin, Action then
     ) =>
-        origin.IfNot(_ =>
-        {
-            then();
-            return default;
-        });
+        new IfNot<TValue>(origin, then);
 
     /// <summary>
     /// A sync <see cref="IOptional{TValue}"/> as an async one. The sync optional is only asked when you await the result.

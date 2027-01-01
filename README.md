@@ -11,7 +11,7 @@ Tonga is a fork of [Yaapii.Atoms](https://github.com/icarus-consulting/Yaapii.At
 dotnet add package Tonga
 ```
 
-You need `net9.0`.
+You need `net10.0`.
 
 ## Why Tonga
 
@@ -44,7 +44,7 @@ As a utility library, LINQ and the BCL are better: in reach, tooling, framework 
 
 So ask yourself one question: should your domain consist of objects that you decorate, or of data that you pass through functions? If your answer is the second one, everything here will be in your way.
 
-You should know three more things before you adopt it. It needs `net9.0`. It has no concurrency guards ([What is missing](#what-is-missing)). And it is a 0.x version, so names can still change between releases.
+You should know three more things before you adopt it. It needs `net10.0`. It has no concurrency guards ([What is missing](#what-is-missing)). And it is a 0.x version, so names can still change between releases.
 
 ## Principle
 
@@ -364,7 +364,7 @@ The stream itself tells you its direction, as always in .NET.
 | Checks | `IFail` in the `Error` namespace | decorators on the checked value |
 | Predicates | `IScalar<bool>` | `IFact` |
 | Call form | nested constructors | constructors or a `…Smarts` chain |
-| Target | `netstandard2.0`, `net461` | `net9.0` |
+| Target | `netstandard2.0`, `net461` | `net10.0` |
 
 Atoms buffered these objects for you, but here they compute everything again on every pass. So add an `AsSticky` wherever you enumerate a sequence more than once.
 

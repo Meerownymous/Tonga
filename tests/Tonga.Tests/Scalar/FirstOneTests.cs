@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using Tonga.Enumerable;
 using Xunit;
@@ -49,5 +50,22 @@ public sealed class FirstOneTests
                 .FirstOne()
                 .Value()
         );
+    }
+
+    [Fact]
+    public void HandsSourceToFallbackWhenNothingMatches()
+    {
+        Assert.Equal(
+            2,
+            new[] { 1, 2 }.FirstOne(number => number > 5, source => System.Linq.Enumerable.Count(source)).Value()
+        );
+    }
+
+    [Fact]
+    public void KeepsFunctionAsFallbackValue()
+    {
+        Func<IEnumerable<object>, object> fallback = _ => "called";
+
+        Assert.Same(fallback, new FirstOne<object>(_ => false, new object[] { 1 }, fallback).Value());
     }
 }

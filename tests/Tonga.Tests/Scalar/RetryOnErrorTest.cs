@@ -25,5 +25,19 @@ namespace Tonga.Tests.Scalar
             );
         }
 
+        [Fact]
+        public void RetriesUntilExitMatches()
+        {
+            var attempts = 0;
+            var scalar =
+                new AsScalar<int>(() =>
+                {
+                    attempts++;
+                    throw new ArgumentException("Fails each time");
+                }).AsRetrying(attempt => attempt >= 2);
+            Record.Exception(() => scalar.Value());
+
+            Assert.Equal(2, attempts);
+        }
     }
 }

@@ -49,6 +49,19 @@ namespace Tonga.Map
         { }
 
         /// <summary>
+        /// Map that runs an action for a missing key and then throws an <see cref="ArgumentException"/>.
+        /// </summary>
+        public BackFalling(IMap<Key, Value> map, Action<Key> fallback) : this(
+            map,
+            key =>
+            {
+                fallback(key);
+                throw new ArgumentException($"Key '{key}' does not exist in the map.");
+            }
+        )
+        { }
+
+        /// <summary>
         /// Map which gets a value from a fallback function if it has none.
         /// </summary>
         /// <param name="map">Map returning existing values</param>
@@ -120,11 +133,7 @@ namespace Tonga.Map
         /// <param name="map">Map returning existing values</param>
         /// <param name="fallback">Fallback generating missing values</param>
         public static IMap<Key, Value> AsBackFalling<Key, Value>(this IMap<Key, Value> map, Action<Key> fallback)
-            => new BackFalling<Key, Value>(map, fallback: key =>
-            {
-                fallback(key);
-                throw new ArgumentException($"Key '{key}' does not exist in the map.");
-            });
+            => new BackFalling<Key, Value>(map, fallback);
 
         /// <summary>
         /// Map which gets a value from a fallback function if it has none.

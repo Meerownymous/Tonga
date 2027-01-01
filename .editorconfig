@@ -36,3 +36,11 @@ indent_size = 2
 # JSON files
 # [*.json]
 # indent_size = 2
+
+[*.cs]
+# The objects are basic building blocks, and each is known by its own name: And, Trimmed.
+dotnet_diagnostic.SNIP4001_InterfaceNoun.severity = none
+
+[src/Tonga/{Map/OneTimePair,IO/LoggingOnReadStream,AsyncEnumerable/Sticky}.cs]
+# These objects exist to remember what was read.
+dotnet_diagnostic.SNIP1030_MutableState.severity = none

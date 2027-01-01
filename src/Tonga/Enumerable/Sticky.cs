@@ -12,7 +12,6 @@ public class Sticky<T>(Func<IEnumerator<T>> source) : IEnumerable<T>
 {
     private readonly Lock exclusive = new();
     private readonly Lazy<IEnumerator<T>> source = new(source);
-    private bool ended;
     private readonly List<T> copy = [];
 
     /// <summary>
@@ -35,61 +34,27 @@ public class Sticky<T>(Func<IEnumerator<T>> source) : IEnumerable<T>
 
     public IEnumerator<T> GetEnumerator()
     {
-        if (!ended)
+        var index = 0;
+        while (this.Has(index))
         {
-            foreach (var item in Partial())
-            {
-                yield return item;
-            }
-        }
-        else
-        {
-            foreach (var item in Full())
-            {
-                yield return item;
-            }
+            yield return this.copy[index];
+            index++;
         }
     }
 
     IEnumerator IEnumerable.GetEnumerator() => this.GetEnumerator();
 
-    private IEnumerable<T> Partial()
+    private bool Has(int index)
     {
-        var i = 0;
-        var enumerator = this.source.Value;
-        while (true)
+        lock (this.exclusive)
         {
-            bool hasValue;
-            lock (exclusive)
+            var has = index < this.copy.Count;
+            if (!has && this.source.Value.MoveNext())
             {
-                if (i >= copy.Count)
-                {
-                    hasValue = enumerator.MoveNext();
-                    if (hasValue)
-                        copy.Add(enumerator.Current);
-                }
-                else
-                {
-                    hasValue = true;
-                }
+                this.copy.Add(this.source.Value.Current);
+                has = true;
             }
-
-            if (hasValue)
-                yield return copy[i];
-            else
-            {
-                this.ended = true;
-                break;
-            }
-            i++;
-        }
-    }
-
-    private IEnumerable<T> Full()
-    {
-        foreach(var item in this.copy)
-        {
-            yield return item;
+            return has;
         }
     }
 }

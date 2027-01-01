@@ -67,7 +67,7 @@ namespace Tonga.Scalar
         /// </summary>
         /// <param name="scalar">scalar to retry when needed</param>
         /// <param name="exit"></param>
-        public static IScalar<T> AsRetrying<T>(IScalar<T> scalar, Func<Int32, Boolean> exit)
+        public static IScalar<T> AsRetrying<T>(this IScalar<T> scalar, Func<Int32, Boolean> exit)
             => new RetryOnError<T>(scalar, exit);
     }
 }

@@ -229,7 +229,7 @@ public static partial class IOSmarts
     /// <param name="source">a input</param>
     /// <param name="enc">encoding of the input</param>
     public static StreamReader AsStreamReader(this IConduit source, Encoding enc) =>
-        new AsStreamReader(source.AsStream(), enc);
+        new AsStreamReader(source, enc);
 
     /// <summary>
     /// A <see cref="StreamReader"/> out of a <see cref="Stream"/>.

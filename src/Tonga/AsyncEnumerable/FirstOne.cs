@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using Tonga.Scalar;
@@ -100,7 +101,16 @@ public sealed class FirstOne<T>(
     /// First element in an <see cref="IAsyncEnumerable{T}"/> with a fallback function.
     /// </summary>
     public FirstOne(IAsyncEnumerable<T> src, Func<IAsyncEnumerable<T>, T> fallback) : this(
-        _ => true, src, (_, e) => fallback(e)
+        _ => true, src, fallback
+    )
+    { }
+
+    /// <summary>
+    /// First matching element, or what the fallback makes of the source.
+    /// </summary>
+    [OverloadResolutionPriority(-1)]
+    public FirstOne(Func<T, bool> condition, IAsyncEnumerable<T> src, Func<IAsyncEnumerable<T>, T> fallback) : this(
+        condition, src, (_, source) => fallback(source)
     )
     { }
 
@@ -180,7 +190,7 @@ public static partial class AsyncEnumerableSmarts
     public static IAsyncScalar<T> FirstOne<T>(
         this IAsyncEnumerable<T> src, Func<T, bool> condition, Func<IAsyncEnumerable<T>, T> fallback
     ) =>
-        new FirstOne<T>(condition, src, (_, e) => fallback(e));
+        new FirstOne<T>(condition, src, fallback);
 
     /// <summary>
     /// First matching element in an <see cref="IAsyncEnumerable{T}"/> with a fallback function.

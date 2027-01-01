@@ -50,6 +50,12 @@ namespace Tonga.Map
         )
         { }
 
+        /// <summary>
+        /// Pair with the key and the value of a KeyValuePair.
+        /// </summary>
+        public AsPair(KeyValuePair<TKey, TValue> kvp) : this(() => kvp)
+        { }
+
         private AsPair(Func<KeyValuePair<TKey, Func<TValue>>> kvp, bool isLazy)
         {
             this.entry = new(kvp);
@@ -86,11 +92,7 @@ namespace Tonga.Map
         /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public static IPair<TKey, TKey> AsPair<TKey>(this TKey key, Action act)
-            => new AsPair<TKey, TKey>(key, () =>
-            {
-                act();
-                throw new ArgumentException("An action has been performed which returned no value.");
-            });
+            => new PairWithoutValue<TKey>(key, act);
 
         /// <summary>
         /// Key-value pair with a typed key and a typed value.
@@ -102,7 +104,7 @@ namespace Tonga.Map
         /// Key-value pair with a typed key and a typed value.
         /// </summary>
         public static IPair<TKey, TValue> AsPair<TKey, TValue>(this KeyValuePair<TKey, TValue> kvp)
-            => new AsPair<TKey, TValue>(() => kvp);
+            => new AsPair<TKey, TValue>(kvp);
 
         /// <summary>
         /// Key-value pair with a typed key and a typed value.

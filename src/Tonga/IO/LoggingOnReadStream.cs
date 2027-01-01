@@ -35,7 +35,7 @@ namespace Tonga.IO
             int size;
             if (this.Read(buf, 0, buf.Length) == 0)
             {
-                size = 0;
+                size = -1;
             }
             else
             {

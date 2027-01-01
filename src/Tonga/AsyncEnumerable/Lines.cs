@@ -32,6 +32,14 @@ public sealed class Lines(Func<CancellationToken, ValueTask<TextReader>> source,
     public Lines(IText source, bool skipEmpty = false) : this(source.Str, skipEmpty)
     { }
 
+    /// <summary>
+    /// Lines of a reader that is disposed after the first read.
+    /// </summary>
+    public Lines(TextReader source, bool skipEmpty = false) : this(
+        _ => new ValueTask<TextReader>(source), skipEmpty
+    )
+    { }
+
     public async IAsyncEnumerator<string> GetAsyncEnumerator(CancellationToken cancellation = default)
     {
         var reader = await source(cancellation);
@@ -68,5 +76,5 @@ public static partial class AsyncEnumerableSmarts
     /// Lines in a given <see cref="TextReader"/>, read asynchronously.
     /// </summary>
     public static IAsyncEnumerable<string> AsAsyncLines(this TextReader source, bool skipEmpty = false) =>
-        new Lines(_ => new ValueTask<TextReader>(source), skipEmpty);
+        new Lines(source, skipEmpty);
 }

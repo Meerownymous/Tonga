@@ -16,7 +16,7 @@ namespace Tonga.Enumerable
         /// </summary>
         /// <param name="items"></param>
         public AsEnumerable(params T[] items) : this(
-            () => new Enumerator.Array<T>(items)
+            () => Each(items)
         )
         { }
 
@@ -51,6 +51,14 @@ namespace Tonga.Enumerable
         }
 
         IEnumerator IEnumerable.GetEnumerator() => this.GetEnumerator();
+
+        private static IEnumerator<T> Each(T[] items)
+        {
+            foreach (var item in items)
+            {
+                yield return item;
+            }
+        }
     }
 
     public static partial class EnumerableSmarts

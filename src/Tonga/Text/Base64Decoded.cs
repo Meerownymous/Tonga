@@ -36,7 +36,7 @@ namespace Tonga.Text
     /// A Base64 <see cref="string"/> as a decoded <see cref="IText"/>.
         /// </summary>
         /// <param name="str">string to decode</param>
-        public static Base64Decoded AsBase64Decoded(this String str) => new(str.AsText());
+        public static Base64Decoded AsBase64Decoded(this String str) => new(str);
 
         /// <summary>
         /// An <see cref="IText"/> decoded from a Base64 <see cref="IText"/>.
